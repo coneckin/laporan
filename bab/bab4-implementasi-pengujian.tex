@@ -3,10 +3,10 @@
 \section{Implementasi Modul Aplikasi Android (Paket A)}
 Pada sisi aplikasi Android (\texttt{app/src/main/java/coneckin/id/biz/id/}), implementasi difokuskan pada pemenuhan operasi CRUD penuh, penguatan keamanan lokal, dan peningkatan keterujian kode (\textit{testability}):
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Pemisahan Logika Murni:} Logika pengelolaan akun, pemetaan galat login, pemilihan portal, cache konfigurasi, antrean laporan, dan pengelola PIN dipisahkan ke dalam \texttt{AccountRepository.kt}, \texttt{LoginMapping.kt}, \texttt{PortalSelection.kt}, \texttt{Models.kt}, \texttt{Remote.kt}, \texttt{Reporter.kt}, serta \texttt{AppPin.kt} sehingga dapat diuji cepat di JVM.
-  \item \textbf{Fitur Ubah Akun, Validasi Duplikat, dan Ekspor/Impor:} Layar utama pada \texttt{MainActivity.kt} dilengkapi ikon sunting pada setiap kartu akun yang membuka layar \textit{Ubah Akun} terisi data lama melalui \texttt{AccountStore}. Fungsi \texttt{findAccountConflict()} dan \texttt{mergeImported()} pada \texttt{Models.kt} mencegah duplikasi nama akun maupun isi kredensial pada penambahan, penyuntingan, serta impor cadangan JSON.
-  \item \textbf{Penguatan Keamanan Akses Lokal dan R8:} \texttt{PinManager} pada \texttt{AppPin.kt} mengamankan PIN menggunakan \texttt{PBKDF2WithHmacSHA256} (100.000 iterasi, salt acak 16-byte per perangkat, migrasi otomatis dari hash SHA-256 lama) disertai pembatasan 5 kali salah percobaan dengan jeda kunci 30 detik. Verifikasi PIN/biometrik diterapkan per sesi aplikasi (\texttt{sessionVerified}), autentikasi biometrik ditingkatkan ke \texttt{BIOMETRIC\_STRONG} pada \texttt{AppLock.kt}, serta tersedia pemulihan \textit{Lupa PIN} (verifikasi kunci layar perangkat atau reset akun bila perangkat tidak memiliki kunci layar). Pada build rilis, minifikasi R8 (\texttt{isMinifyEnabled = true} dan \texttt{isShrinkResources = true}) menghasilkan berkas APK sebesar 2,25~MB (2.357.843 byte).
-  \item \textbf{Konfigurasi JaCoCo:} Berkas \texttt{app/build.gradle.kts} menambahkan task \texttt{createDebugUnitTestCoverageReport} dan \texttt{verifyLogicCoverage} dengan batas minimal \textit{line coverage} sebesar 80\% pada 37 kelas logika inti.
+  \item \textbf{Pemisahan Logika Murni:} Logika pengelolaan akun, pemetaan galat login, pemilihan portal, cache konfigurasi, antrean laporan, pengelola PIN, kriptografi cadangan, kebijakan notifikasi portal, dan kebijakan pembaruan aplikasi dipisahkan ke dalam \texttt{AccountRepository.kt}, \texttt{LoginMapping.kt}, \texttt{PortalSelection.kt}, \texttt{Models.kt}, \texttt{Remote.kt}, \texttt{Reporter.kt}, \texttt{AppPin.kt}, \texttt{BackupCrypto.kt}, \texttt{PortalNotifyPolicy.kt}, dan \texttt{UpdatePolicy.kt} sehingga dapat diuji cepat di JVM.
+  \item \textbf{Fitur Ubah Akun, Validasi Duplikat, dan Cadangan Terenkripsi:} Layar utama pada \texttt{MainActivity.kt} dilengkapi ikon sunting pada setiap kartu akun yang membuka layar \textit{Ubah Akun} terisi data lama melalui \texttt{AccountStore}. Fungsi \texttt{findAccountConflict()} dan \texttt{mergeImported()} pada \texttt{Models.kt} mencegah duplikasi nama maupun isi kredensial, sementara \texttt{BackupCrypto.kt} mengenkripsi berkas ekspor dengan PBKDF2WithHmacSHA256 dan AES-256 GCM memakai kata sandi pengguna. Layar tambah akun juga membersihkan default host agar pengguna mengisi alamat portal sesuai panduan web.
+  \item \textbf{Deteksi Portal Otomatis, In-App Update, Keamanan Akses, dan R8:} \texttt{PortalMonitor.kt} menyediakan notifikasi login cepat opsional berbasis \texttt{ConnectivityManager} tanpa \textit{foreground service}. \texttt{AppUpdater.kt} memungkinkan pembaruan aplikasi langsung di dalam aplikasi dengan validasi redirect HTTPS, pemeriksaan paket, versi, dan sertifikat penandatangan APK melalui \texttt{FileProvider}. \texttt{PinManager} pada \texttt{AppPin.kt} mengamankan PIN menggunakan \texttt{PBKDF2WithHmacSHA256} (100.000 iterasi, salt acak 16-byte) disertai validasi input kosong, jeda kunci 30 detik setelah 5 kali gagal, pemulihan \textit{Lupa PIN} via kunci layar HP, verifikasi per sesi, dan \texttt{BIOMETRIC\_STRONG} pada \texttt{AppLock.kt}. Minifikasi R8 (\texttt{isMinifyEnabled = true} dan \texttt{isShrinkResources = true}) menghasilkan berkas APK sebesar 2,32~MB (2.436.656 byte).
+  \item \textbf{Konfigurasi JaCoCo dan Lint:} Berkas \texttt{app/build.gradle.kts} menambahkan task \texttt{createDebugUnitTestCoverageReport} dan \texttt{verifyLogicCoverage} dengan batas minimal \textit{line coverage} sebesar 80\% pada 65 kelas logika inti, serta terverifikasi lolos \texttt{lintDebug} tanpa galat.
 \end{itemize}
 
 \begin{figure}[H]
@@ -19,7 +19,7 @@ Pada sisi aplikasi Android (\texttt{app/src/main/java/coneckin/id/biz/id/}), imp
 \section{Implementasi Layanan API Server (Paket B)}
 Pada direktori \texttt{server/}, kode monolitik dipecah menjadi tiga modul terstruktur:
 \begin{itemize}[leftmargin=*]
-  \item \textbf{\texttt{lib.js}:} Menyediakan validator \texttt{normalizeHost}, \texttt{isValidObjectId}, \texttt{parseReport}, \texttt{parsePortalCreate}, \texttt{parsePortalUpdate}, \texttt{parseConfigUpdate}, \texttt{parseReportQuery}, \texttt{summarizeReports}, \texttt{redact}, \texttt{rateLimit}, \texttt{requireAdmin}, dan \texttt{publicCors}.
+  \item \textbf{\texttt{lib.js}:} Menyediakan validator \texttt{normalizeHost}, \texttt{isValidObjectId}, \texttt{parseReport}, \texttt{parsePortalCreate}, \texttt{parsePortalUpdate}, \texttt{parseConfigUpdate}, \texttt{parseReportQuery}, \texttt{summarizeReports}, \texttt{redact}, \texttt{rateLimit}, \texttt{requireAdmin}, \texttt{publicCors}, \texttt{parseAllowedOrigins}, \texttt{isAllowedAdminOrigin}, dan \texttt{adminCors}.
   \item \textbf{\texttt{app.js}:} Pabrik aplikasi \texttt{createApp(...)} berbasis injeksi dependensi serta fungsi inisialisasi indeks dan data awal \texttt{prepareDatabase(database)}.
   \item \textbf{\texttt{server.js}:} Titik masuk produksi yang menghubungkan MongoDB (\texttt{DB\_NAME=coneckin\_db}), mengelola cache rilis GitHub selama 10 menit, dan menjalankan server HTTP Express 5.
 \end{itemize}
@@ -44,26 +44,26 @@ Pengujian dilakukan pada tiga lapisan berbeda: pengujian unit JVM Android, pengu
 \toprule
 \textbf{Lapisan Pengujian} & \textbf{Jumlah Skenario} & \textbf{Line Coverage} & \textbf{Status} \\
 \midrule
-Android JVM Unit Test (JaCoCo) & 90 tes & 97,02\% (358/369 baris) & LULUS \\
+Android JVM Unit Test (JaCoCo) & 111 tes & 97,20\% (556/572 baris) & LULUS \\
 Android Instrumented Test (\texttt{AndroidKeyStore}) & 11 tes & Terverifikasi AVD & LULUS \\
-Server API Express (\texttt{app.js} + \texttt{lib.js}) & 39 tes & 96,53\% & LULUS \\
+Server API Express (\texttt{app.js} + \texttt{lib.js}) & 42 tes & 96,84\% & LULUS \\
 \midrule
-\textbf{Total Pengujian Otomatis} & \textbf{140 tes} & \textbf{$>$ 96\%} & \textbf{LULUS} \\
+\textbf{Total Pengujian Otomatis} & \textbf{164 tes} & \textbf{$>$ 96\%} & \textbf{LULUS} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Rincian cakupan pengujian pada tiap lapisan meliputi:
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Android JVM Unit Test (90 tes):} Meliputi \texttt{AccountOpsTest} (26), \texttt{AccountRepositoryTest} (12), \texttt{PortalSelectionTest} (9), \texttt{ReportQueueTest} (9), \texttt{AppPinTest} (6), \texttt{LoginMappingTest} (6), \texttt{RemoteCacheStoreTest} (6), \texttt{RemoteTest} (6), \texttt{ModelsTest} (5), dan \texttt{ReporterTest} (5). Seluruhnya lulus dengan cakupan 97,02\% (358/369 baris pada 37 kelas logika) sehingga jauh melampaui syarat minimal 80\%.
+  \item \textbf{Android JVM Unit Test (111 tes):} Meliputi \texttt{AccountOpsTest} (26), \texttt{AccountRepositoryTest} (12), \texttt{PortalSelectionTest} (9), \texttt{ReportQueueTest} (9), \texttt{BackupCryptoTest} (8), \texttt{AppPinTest} (7), \texttt{PortalNotifyPolicyTest} (7), \texttt{LoginMappingTest} (6), \texttt{RemoteCacheStoreTest} (6), \texttt{RemoteTest} (6), \texttt{AppUpdaterTest} (5), \texttt{ModelsTest} (5), dan \texttt{ReporterTest} (5). Seluruhnya lulus dengan cakupan 97,20\% (556/572 baris pada 65 kelas logika) sehingga jauh melampaui syarat minimal 80\%.
   \item \textbf{Android Instrumented Test (11 tes):} Dijalankan melalui \texttt{./gradlew connectedDebugAndroidTest} pada emulator Android (selesai dalam 19 detik, \texttt{BUILD SUCCESSFUL}). Pengujian mencakup 8 skenario pada \texttt{CryptoManagerInstrumentedTest} (enkripsi-dekripsi AES-256 GCM, keunikan IV acak, deteksi modifikasi \textit{ciphertext}, dan penanganan input tidak valid), 2 skenario pada \texttt{AccountStoreInstrumentedTest} (siklus simpan, baca, ubah, dan hapus akun terenkripsi), serta 1 skenario \texttt{ExampleInstrumentedTest}.
-  \item \textbf{Server API Node.js (39 tes):} Meliputi \texttt{server/test/lib.test.js} dan \texttt{server/test/app.test.js} menggunakan injeksi basis data tiruan dalam memori. Seluruh jalur publik, validasi galat (\texttt{400}, \texttt{401}, \texttt{404}, \texttt{409}, \texttt{413}, \texttt{429}, \texttt{500}, \texttt{503}), otorisasi token admin, CRUD penuh (\texttt{portals}, \texttt{config}, \texttt{reports}), serta header CORS teruji dengan cakupan baris 96,53\% (\texttt{lib.js} 100,00\%, \texttt{app.js} 93,98\%).
+  \item \textbf{Server API Node.js (42 tes):} Meliputi \texttt{server/test/lib.test.js} dan \texttt{server/test/app.test.js} menggunakan injeksi basis data tiruan dalam memori. Seluruh jalur publik, validasi galat (\texttt{400}, \texttt{401}, \texttt{404}, \texttt{409}, \texttt{413}, \texttt{429}, \texttt{500}, \texttt{503}), otorisasi token admin, CRUD penuh (\texttt{portals}, \texttt{config}, \texttt{reports}), serta CORS baca publik, serta CORS Dashboard Web Admin teruji dengan cakupan baris 96,84\% (\texttt{lib.js} 100,00\%, \texttt{app.js} 94,08\%).
 \end{enumerate}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{images/jacoco-coverage.png}
-  \caption{Ringkasan laporan JaCoCo Android pada task \texttt{createDebugUnitTestCoverageReport} (95,80\% saat tangkapan layar awal diambil; meningkat menjadi 97,02\% setelah penambahan \texttt{PinManager}).}
+  \caption{Ringkasan laporan JaCoCo Android pada task \texttt{createDebugUnitTestCoverageReport} (95,80\% saat tangkapan layar awal diambil; meningkat menjadi 97,20\% setelah penambahan modul keamanan PIN, cadangan terenkripsi, notifikasi portal, dan in-app update).}
   \label{fig:jacoco-coverage}
 \end{figure}
 
@@ -100,9 +100,9 @@ UT-04 & Penanganan saat WiFi tidak aktif & Menampilkan pesan \texttt{NO\_WIFI} d
 UT-05 & Verifikasi \texttt{BIOMETRIC\_STRONG} saat login & Dialog kunci perangkat/biometrik muncul sebelum login & Lulus \\
 UT-06 & Fallback login manual via WebView & Membuka halaman portal saat form tidak standar & Lulus \\
 UT-07 & Ubah akun dan penghapusan akun aktif & Data terbarui; akun aktif dialihkan otomatis bila terhapus & Lulus \\
-UT-08 & Keamanan PIN PBKDF2, \textit{lockout}, \& Lupa PIN & Terkunci 30 detik setelah 5 kali salah; reset aman bekerja & Lulus \\
-UT-09 & Ekspor dan impor cadangan akun JSON & Akun terimpor tanpa duplikasi dengan ID baru yang aman & Lulus \\
-UT-10 & Pipeline CI/CD dan ukuran APK R8 & Tes \& coverage $>80\%$ hijau; APK rilis ringkas 2,25~MB & Lulus \\
+UT-08 & Keamanan PIN PBKDF2, \textit{lockout}, \& Lupa PIN & Input kosong dicegat alert; terkunci 30s setelah 5x salah; reset via kunci layar & Lulus \\
+UT-09 & Ekspor/impor terenkripsi AES-256 GCM & Berkas terenkripsi kata sandi; impor bebas duplikat dengan ID baru & Lulus \\
+UT-10 & In-app update, notifikasi portal, \& build R8 & HTTPS + verifikasi tanda tangan APK; coverage $>80\%$; APK rilis 2,32~MB & Lulus \\
 \bottomrule
 \end{tabular}
 \end{table}
