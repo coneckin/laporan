@@ -1,0 +1,18 @@
+\subsubsection{Normalisasi Host di Server (lib.js)}\label{sec:j-normalize}
+\lstinputlisting[language=JavaScript,firstline=26,lastline=32,firstnumber=26,caption={Cuplikan \texttt{lib.js} baris 26--32}]{kode/lib.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Normalisasi Host di Server (lib.js)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Normalisasi Host di Server (lib.js)}\label{tab:baris-j-normalize}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Nilai apa pun dari klien. \\
+\textbf{Proses} & Memeriksa tipe, memangkas, menyeragamkan huruf kecil, memeriksa panjang dan pola. \\
+\textbf{Keluaran} & Host bersih, atau \texttt{null}. \\ \midrule
+Baris 26 & Komentar fungsi. \\
+Baris 27 & Deklarasi \texttt{normalizeHost(\allowbreak{}input)}. \\
+Baris 28 & Jika bukan string, kembalikan \texttt{null}. \\
+Baris 29 & \texttt{trim(\allowbreak{}).\allowbreak{}toLowerCase(\allowbreak{})} merapikan teks. \\
+Baris 30 & Jika kosong, lebih dari 253 karakter, atau tidak cocok \texttt{HOST\_\allowbreak{}RE}, kembalikan \texttt{null}. \\
+Baris 31--32 & Mengembalikan host lalu menutup fungsi. \\
+\end{longtable}
+

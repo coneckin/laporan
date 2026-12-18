@@ -1,0 +1,26 @@
+\subsubsection{Penyimpanan Terenkripsi (AccountRepository)}\label{sec:k-repo}
+\lstinputlisting[language=Kotlin,firstline=64,lastline=101,firstnumber=64,caption={Cuplikan \texttt{AccountRepository.kt} baris 64--101}]{kode/AccountRepository.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Penyimpanan Terenkripsi (AccountRepository)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Penyimpanan Terenkripsi (AccountRepository)}\label{tab:baris-k-repo}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & \texttt{AppData} (untuk \texttt{save}), tidak ada (untuk \texttt{load}). \\
+\textbf{Proses} & \texttt{save} mengubah data menjadi JSON, mengenkripsi, lalu menyimpan. \texttt{load} membaca, mendekripsi, dan menguraikan. Data lama yang gagal dibaca disalin dulu sebelum ditimpa. \\
+\textbf{Keluaran} & \texttt{AppData} hasil muat, atau \texttt{AppData} kosong dengan \texttt{lastLoadFailed} bernilai true bila data tidak terbaca. \\ \midrule
+Baris 64--67 & Komentar kelas: tidak bergantung pada Android sehingga dapat diuji di JVM. \\
+Baris 68--71 & Konstruktor menerima dua antarmuka: \texttt{KeyValueStore} (penyimpanan) dan \texttt{SecretCodec} (enkripsi). Injeksi ini memungkinkan penyimpanan dan enkripsi tiruan di pengujian. \\
+Baris 72--74 & \texttt{lastLoadFailed} menandai bahwa data tersimpan ada tetapi gagal dibaca. Hanya kelas ini yang boleh mengubahnya (\texttt{private set}). \\
+Baris 75 & Baris kosong. \\
+Baris 76--77 & Deklarasi \texttt{load(\allowbreak{})} dan penanda gagal direset ke false. \\
+Baris 78 & Membaca teks terenkripsi. Jika belum pernah disimpan (null), langsung kembalikan \texttt{AppData(\allowbreak{})} kosong tanpa menandai gagal. \\
+Baris 79--80 & Mencoba dekripsi lalu penguraian JSON. \\
+Baris 81--84 & Bila terjadi galat apa pun, \texttt{lastLoadFailed} menjadi true dan data kosong dikembalikan agar aplikasi tidak berhenti. \\
+Baris 85--86 & Penutup \texttt{try} dan \texttt{load}, serta baris kosong. \\
+Baris 87 & Deklarasi \texttt{save(\allowbreak{}data)}. \\
+Baris 88--93 & Jika muat terakhir gagal, blob lama disalin ke kunci \texttt{data\_\allowbreak{}unreadable} sebelum ditimpa, lalu penanda direset. Ini mencegah data hilang diam-diam. \\
+Baris 94 & Data diubah ke JSON, dienkripsi dengan \texttt{codec.\allowbreak{}encrypt}, lalu disimpan pada kunci \texttt{data}. \\
+Baris 95--96 & Penutup \texttt{save} dan baris kosong. \\
+Baris 97--101 & Dua konstanta nama kunci: \texttt{data} dan \texttt{data\_\allowbreak{}unreadable}. \\
+\end{longtable}
+

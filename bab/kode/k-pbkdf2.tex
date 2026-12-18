@@ -1,0 +1,25 @@
+\subsubsection{Verifikasi Hash dan Fungsi PBKDF2}\label{sec:k-pbkdf2}
+\lstinputlisting[language=Kotlin,firstline=96,lastline=114,firstnumber=96,caption={Cuplikan \texttt{AppPin.kt} baris 96--114}]{kode/AppPin.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Verifikasi Hash dan Fungsi PBKDF2]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Verifikasi Hash dan Fungsi PBKDF2}\label{tab:baris-k-pbkdf2}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & PIN, teks hash tersimpan (untuk \texttt{verifyPbkdf2}), atau PIN, salt, dan jumlah iterasi (untuk \texttt{pbkdf2}). \\
+\textbf{Proses} & Memecah teks hash, menurunkan ulang kunci dari PIN, lalu membandingkannya dengan waktu konstan. \\
+\textbf{Keluaran} & \texttt{true} atau \texttt{false}, atau 32 byte hasil turunan kunci. \\ \midrule
+Baris 96 & Deklarasi \texttt{verifyPbkdf2(\allowbreak{}pin, stored)}. \\
+Baris 97 & Memecah teks pada tanda titik dua. \\
+Baris 98 & Jika bukan empat bagian atau awalan salah, hasilnya false. \\
+Baris 99 & Bagian iterasi diubah ke bilangan bulat. Gagal berarti false. \\
+Baris 100 & Iterasi nol atau negatif ditolak. \\
+Baris 101--102 & Salt dan hash didekode Base64 dengan \texttt{runCatching}. Gagal berarti false. \\
+Baris 103 & Hash dihitung ulang dari PIN masukan dengan salt dan iterasi yang tersimpan. \\
+Baris 104 & \texttt{MessageDigest.\allowbreak{}isEqual} membandingkan dengan waktu konstan agar tidak bocor lewat selisih waktu. \\
+Baris 105--106 & Penutup fungsi dan baris kosong. \\
+Baris 107--108 & Deklarasi \texttt{pbkdf2} dan pembuatan \texttt{PBEKeySpec} (PIN, salt, iterasi, 256 bit). \\
+Baris 109--110 & Di dalam \texttt{try}, \texttt{SecretKeyFactory} untuk \texttt{PBKDF2WithHmacSHA256} menghasilkan kunci dan mengambil byte-nya. \\
+Baris 111--113 & Pada \texttt{finally}, \texttt{clearPassword(\allowbreak{})} menghapus salinan PIN dari memori, lalu penutup \texttt{try}. \\
+Baris 114 & Kurung penutup fungsi. \\
+\end{longtable}
+

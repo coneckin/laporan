@@ -1,18 +1,14 @@
+\clearpage
 \chapter*{LAMPIRAN}
 \addcontentsline{toc}{chapter}{LAMPIRAN}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{L\arabic{table}}\renewcommand{\thefigure}{L\arabic{figure}}
 
-\section*{Lampiran A: Tautan Repositori dan Layanan Produksi}
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Repositori Utama (Android \& Server API):} \url{https://github.com/coneckin/coneckin}
-  \item \textbf{Landing Page Panduan (Croot.js):} \url{https://coneckin.github.io/}
-  \item \textbf{Endpoint Kesehatan API Produksi:} \url{https://panlink.alwaysdata.net/health}
-  \item \textbf{Paket Rilis APK Terbaru:} \url{https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk}
-\end{itemize}
+\section*{Lampiran 1. Rincian Code Coverage Logika Android (JaCoCo) dan Server}\label{lamp:coverage}
+\addcontentsline{toc}{section}{Lampiran 1. Rincian Code Coverage Logika Android (JaCoCo) dan Server}
+Cakupan baris dari task \texttt{verify\allowbreak{}Logic\allowbreak{}Coverage} pada 65 kelas logika non-UI Android (total 556 dari 572 baris, 97,20\%, ambang minimal 80,0\%) ditunjukkan pada Tabel~\ref{tab:jacoco-detail-lampiran}. Tampilan laporan HTML JaCoCo per kelas ada pada Gambar~\ref{fig:jacoco-detail}.
 
-\section*{Lampiran B: Rincian Code Coverage Logika Non-UI Android (JaCoCo)}
-Berikut adalah rincian cakupan baris dari eksekusi task \texttt{verifyLogicCoverage} pada seluruh 65 kelas logika inti Android (total 556/572 baris atau 97,20\%):
-
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Rincian Line Coverage Modul Logika Non-UI Coneckin (JaCoCo)}
 \label{tab:jacoco-detail-lampiran}
@@ -23,13 +19,13 @@ Berikut adalah rincian cakupan baris dari eksekusi task \texttt{verifyLogicCover
 \midrule
 \texttt{PinManager} \& \texttt{PinCheck.*} (Keamanan PIN) & 69 & 69 & 100,0\% \\
 \texttt{BackupCrypto} \& \texttt{Backup*Result.*} (Cadangan) & 91 & 96 & 94,8\% \\
-\texttt{PortalNotifyPolicyKt}, \texttt{PortalMonitorStateStore}, \texttt{Portal*} & 78 & 78 & 100,0\% \\
-\texttt{UpdatePolicyKt} \& \texttt{ApkTrustCheck.*} (In-App Update) & 28 & 28 & 100,0\% \\
-\texttt{ModelsKt}, \texttt{Account}, \texttt{Portal}, \texttt{AppData}, \texttt{InputCheck.*}, \texttt{EditInputCheck.*} & 103 & 103 & 100,0\% \\
-\texttt{AccountRepository} \& \texttt{AppDataJson} & 50 & 50 & 100,0\% \\
+\texttt{Portal\allowbreak{}Notify\allowbreak{}Policy\allowbreak{}Kt}, \texttt{Portal\allowbreak{}Monitor\allowbreak{}State\allowbreak{}Store}, \texttt{Portal*} & 78 & 78 & 100,0\% \\
+\texttt{UpdatePolicyKt} \& \texttt{Apk\allowbreak{}Trust\allowbreak{}Check.*} (In-App Update) & 28 & 28 & 100,0\% \\
+\texttt{ModelsKt}, \texttt{Account}, \texttt{Portal}, \texttt{AppData}, \texttt{InputCheck.*}, \texttt{Edit\allowbreak{}Input\allowbreak{}Check.*} & 103 & 103 & 100,0\% \\
+\texttt{Account\allowbreak{}Repository} \& \texttt{AppDataJson} & 50 & 50 & 100,0\% \\
 \texttt{LoginMappingKt} \& \texttt{LoginResult.*} & 28 & 28 & 100,0\% \\
-\texttt{PortalSelectionKt} \& \texttt{PortalPick.*} & 14 & 14 & 100,0\% \\
-\texttt{RemoteCacheStore}, \texttt{DirectoryPortal}, \texttt{RemoteConfig} & 28 & 28 & 100,0\% \\
+\texttt{Portal\allowbreak{}Selection\allowbreak{}Kt} \& \texttt{PortalPick.*} & 14 & 14 & 100,0\% \\
+\texttt{Remote\allowbreak{}Cache\allowbreak{}Store}, \texttt{Directory\allowbreak{}Portal}, \texttt{RemoteConfig} & 28 & 28 & 100,0\% \\
 \texttt{ReporterKt} & 11 & 11 & 100,0\% \\
 \texttt{ReportQueue} & 39 & 40 & 97,5\% \\
 \texttt{RemoteKt} (termasuk pembungkus HTTP \texttt{Api}) & 17 & 27 & 63,0\% \\
@@ -39,9 +35,103 @@ Berikut adalah rincian cakupan baris dari eksekusi task \texttt{verifyLogicCover
 \end{tabular}
 \end{table}
 
-\section*{Lampiran C: Ringkasan Konfigurasi CI/CD (\texttt{release.yml})}
-Alur kerja \texttt{.github/workflows/release.yml} pada repositori \texttt{coneckin} memastikan pengujian dan verifikasi ambang \textit{coverage} minimal 80\% dijalankan sebelum membangun biner rilis:
-\begin{lstlisting}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/jacoco-detail.png}
+  \caption{Rincian Cakupan per Kelas pada Laporan HTML JaCoCo}
+  \label{fig:jacoco-detail}
+\end{figure}
+
+Untuk perbandingan, Gambar~\ref{fig:jacoco-modul-lampiran} menampilkan laporan JaCoCo seluruh modul aplikasi, termasuk kode antarmuka Jetpack Compose yang tidak dijalankan oleh pengujian unit JVM. Angka 97,20\% pada Tabel~\ref{tab:jacoco-detail-lampiran} hanya berlaku untuk 65 kelas logika non-UI.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{images/jacoco-modul.png}
+  \caption{Laporan JaCoCo Seluruh Modul: Instruksi 13\%, Cabang 32\%, 566 dari 2.809 Baris}
+  \label{fig:jacoco-modul-lampiran}
+\end{figure}
+
+Cakupan pengujian server Node.js (42 tes) ditunjukkan pada Tabel~\ref{tab:server-cov}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cakupan Pengujian Server Node.js}
+\label{tab:server-cov}
+\small
+\begin{tabular}{@{}p{4.0cm}ccc@{}}
+\toprule
+\textbf{Berkas} & \textbf{Baris} & \textbf{Cabang} & \textbf{Fungsi} \\
+\midrule
+\texttt{app.js} & 94,08\% & 84,16\% & 95,45\% \\
+\texttt{lib.js} & 100,00\% & 97,87\% & 95,45\% \\
+\textbf{Seluruh berkas} & \textbf{96,84\%} & \textbf{92,15\%} & \textbf{95,45\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Lampiran 2. Perintah Pengujian dan Pengukuran Coverage}\label{lamp:bukti}
+\addcontentsline{toc}{section}{Lampiran 2. Perintah Pengujian dan Pengukuran Coverage}
+Perintah berikut dijalankan dari folder repositori \texttt{coneckin} untuk mereproduksi hasil pada Bab~IV.
+\begin{lstlisting}[language={},numbers=none]
+# Android: unit test JVM, laporan JaCoCo, dan verifikasi ambang 80%
+.\gradlew.bat testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage
+
+# Android: instrumented test (ponsel fisik tersambung dan USB debugging aktif)
+.\gradlew.bat connectedDebugAndroidTest
+
+# Server: 42 tes dengan laporan coverage (dijalankan dari folder server)
+npm test
+\end{lstlisting}
+Hasil eksekusi terakhir: 111 tes JVM lulus (0 gagal, 0 galat), 11 instrumented test lulus (0 gagal, 0 dilewati) pada Infinix X6873 Android 16, dan 42 tes server lulus. Keluaran lengkap terminal ditunjukkan pada Gambar~\ref{fig:l-gradle1} sampai Gambar~\ref{fig:l-server2}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/jacoco-coverage-part1.png}
+  \caption{Keluaran Gradle Bagian 1: Perintah dan Daftar Kelas}
+  \label{fig:l-gradle1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{images/jacoco-coverage-part2.png}
+  \caption{Keluaran Gradle Bagian 2: Total 556/572 Baris dan \textit{BUILD SUCCESSFUL}}
+  \label{fig:l-gradle2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/uji-server-part1.png}
+  \caption{Keluaran \texttt{npm test} Bagian 1: Daftar Tes Server}
+  \label{fig:l-server1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/uji-server-part2.png}
+  \caption{Keluaran \texttt{npm test} Bagian 2: Ringkasan 42 Tes dan Tabel Cakupan}
+  \label{fig:l-server2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/android-instrumented-pkg.png}
+  \caption{Laporan Pengujian Instrumentasi Android Menurut Paket}
+  \label{fig:l-instr-pkg}
+\end{figure}
+
+\section*{Lampiran 3. Tautan Repositori dan Layanan Produksi}\label{lamp:tautan}
+\addcontentsline{toc}{section}{Lampiran 3. Tautan Repositori dan Layanan Produksi}
+\begin{itemize}[leftmargin=*]
+  \item Repositori utama (Android dan server API): \url{https://github.com/coneckin/coneckin}
+  \item Landing page panduan: \url{https://coneckin.github.io/}
+  \item Endpoint kesehatan API produksi: \url{https://panlink.alwaysdata.net/health}
+  \item Rilis APK terbaru: \url{https://github.com/coneckin/coneckin/releases/latest/download/coneckin.apk}
+\end{itemize}
+
+\section*{Lampiran 4. Ringkasan Konfigurasi CI/CD}\label{lamp:cicd}
+\addcontentsline{toc}{section}{Lampiran 4. Ringkasan Konfigurasi CI/CD}
+Alur \texttt{.github/\allowbreak{}workflows/\allowbreak{}release.yml} menjalankan pengujian dan verifikasi ambang \textit{coverage} sebelum membangun biner rilis:
+\begin{lstlisting}[language={},numbers=none]
 - name: Unit test dan coverage
   run: ./gradlew testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage
 - name: Build APK dan AAB

@@ -1,0 +1,17 @@
+\subsubsection{Pemeriksaan Isian Ubah Akun (checkEditAccountInput)}\label{sec:k-checkedit}
+\lstinputlisting[language=Kotlin,firstline=125,lastline=136,firstnumber=125,caption={Cuplikan \texttt{Models.kt} baris 125--136}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pemeriksaan Isian Ubah Akun (checkEditAccountInput)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemeriksaan Isian Ubah Akun (checkEditAccountInput)}\label{tab:baris-k-checkedit}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Nama, username, password, dan teks daftar host dari layar Ubah Akun. \\
+\textbf{Proses} & Sama seperti Tambah Akun, tetapi host diproses sebagai daftar lewat \texttt{parseHostList}. \\
+\textbf{Keluaran} & \texttt{EditInputCheck.\allowbreak{}Valid} berisi daftar host bersih, \texttt{MissingFields}, atau \texttt{InvalidHost}. \\ \midrule
+Baris 125--130 & Deklarasi fungsi dengan empat parameter teks. \\
+Baris 131--133 & Isian kosong menghasilkan \texttt{MissingFields}, dengan aturan yang sama dengan Tambah Akun. \\
+Baris 134 & \texttt{parseHostList} dipanggil. Jika null, hasilnya \texttt{InvalidHost}. \\
+Baris 135 & Mengembalikan \texttt{Valid} dengan nama dan username yang di-trim. \\
+Baris 136 & Kurung penutup fungsi. \\
+\end{longtable}
+

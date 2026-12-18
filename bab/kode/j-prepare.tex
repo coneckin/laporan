@@ -1,0 +1,21 @@
+\subsubsection{Persiapan Basis Data (prepareDatabase)}\label{sec:j-prepare}
+\lstinputlisting[language=JavaScript,firstline=13,lastline=32,firstnumber=13,caption={Cuplikan \texttt{app.js} baris 13--32}]{kode/app.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Persiapan Basis Data (prepareDatabase)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Persiapan Basis Data (prepareDatabase)}\label{tab:baris-j-prepare}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Objek basis data MongoDB (\texttt{coneckin\_\allowbreak{}db}). \\
+\textbf{Proses} & Membuat indeks TTL laporan 90 hari, indeks unik host portal, data awal portal ULBI bila kosong, dan dokumen konfigurasi \texttt{main}. \\
+\textbf{Keluaran} & Basis data siap dipakai. Aman dijalankan berulang. \\ \midrule
+Baris 13--14 & Komentar dan deklarasi \texttt{prepareDatabase} yang \texttt{async}. \\
+Baris 15--16 & Indeks pada \texttt{createdAt} dengan \texttt{expireAfterSeconds} (90 hari): laporan lama terhapus otomatis. \\
+Baris 17 & Mengambil koleksi \texttt{portals}. \\
+Baris 18 & Indeks unik pada \texttt{host}: dua portal dengan host sama ditolak oleh basis data. \\
+Baris 19 & Jika koleksi \texttt{portals} masih kosong: \\
+Baris 20--25 & Satu data awal dimasukkan: nama \texttt{ULBI}, host \texttt{ypbpi.\allowbreak{}hotspot}, \texttt{verified: true}, dan \texttt{createdAt}. \\
+Baris 26 & Penutup \texttt{if}. \\
+Baris 27--31 & \texttt{updateOne} dengan \texttt{upsert} pada dokumen \texttt{\_\allowbreak{}id: 'main'} di \texttt{app\_\allowbreak{}config}. \texttt{\$setOnInsert} mengisi nilai awal hanya saat dokumen baru dibuat. \\
+Baris 32 & Kurung penutup fungsi. \\
+\end{longtable}
+

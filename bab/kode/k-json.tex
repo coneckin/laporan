@@ -1,0 +1,25 @@
+\subsubsection{Konversi Data ke JSON (AppDataJson)}\label{sec:k-json}
+\lstinputlisting[language=Kotlin,firstline=18,lastline=62,firstnumber=18,caption={Cuplikan \texttt{AccountRepository.kt} baris 18--62}]{kode/AccountRepository.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Konversi Data ke JSON (AppDataJson)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Konversi Data ke JSON (AppDataJson)}\label{tab:baris-k-json}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & \texttt{AppData} (untuk \texttt{toJson}) atau teks JSON (untuk \texttt{parse}). \\
+\textbf{Proses} & \texttt{toJson} menyusun objek JSON berisi akun, portal, dan akun aktif. \texttt{parse} membaca balik JSON itu menjadi objek Kotlin. \\
+\textbf{Keluaran} & Teks JSON atau \texttt{AppData}. Bila JSON rusak atau field wajib hilang, \texttt{parse} melempar galat. \\ \midrule
+Baris 18--19 & Komentar dan deklarasi \texttt{AppDataJson}, \texttt{object} internal berisi dua fungsi. \\
+Baris 20 & Deklarasi \texttt{toJson}. \\
+Baris 21 & Larik JSON kosong untuk akun. \\
+Baris 22--30 & Untuk setiap akun dibuat objek JSON dengan empat field (\texttt{id}, \texttt{name}, \texttt{username}, \texttt{password}) lalu dimasukkan ke larik. \\
+Baris 31--34 & Larik portal dengan dua field per entri: \texttt{host} dan \texttt{accountId}. \\
+Baris 35--39 & Objek akar memuat \texttt{accounts}, \texttt{portals}, dan \texttt{activeAccountId}. Nilai null dituliskan sebagai teks kosong. \texttt{toString(\allowbreak{})} menghasilkan teks JSON. \\
+Baris 40--41 & Penutup \texttt{toJson} dan baris kosong. \\
+Baris 42 & Deklarasi \texttt{parse}. \\
+Baris 43--45 & \texttt{JSONObject(\allowbreak{}json)} membaca teks. \texttt{getJSONArray} mengambil larik akun dan portal, dan melempar galat jika field tidak ada. \\
+Baris 46--54 & Membangun daftar \texttt{Account} dari larik. \texttt{getString} melempar galat bila field wajib hilang, dan galat ini yang dipakai \texttt{load(\allowbreak{})} untuk mendeteksi data rusak. \\
+Baris 55--58 & Membangun daftar \texttt{Portal} dengan cara yang sama. \\
+Baris 59 & \texttt{optString} dengan nilai awal kosong, lalu \texttt{ifEmpty \{ null \}} mengubah teks kosong kembali menjadi null. \\
+Baris 60--62 & Mengembalikan \texttt{AppData} dan menutup fungsi serta objek. \\
+\end{longtable}
+

@@ -1,0 +1,18 @@
+\subsubsection{Pemecahan Daftar Host (parseHostList)}\label{sec:k-hostlist}
+\lstinputlisting[language=Kotlin,firstline=101,lastline=110,firstnumber=101,caption={Cuplikan \texttt{Models.kt} baris 101--110}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pemecahan Daftar Host (parseHostList)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemecahan Daftar Host (parseHostList)}\label{tab:baris-k-hostlist}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Teks berisi beberapa alamat dipisahkan koma atau baris baru. \\
+\textbf{Proses} & Memecah teks, membersihkan tiap bagian, dan membatalkan seluruhnya bila ada satu entri tidak valid. \\
+\textbf{Keluaran} & Daftar host unik yang valid, atau null. \\ \midrule
+Baris 101--104 & Komentar: pemisah koma atau baris baru; null bila kosong atau ada entri tidak valid. \\
+Baris 105 & Deklarasi fungsi dengan tipe kembalian \texttt{List<String>?}. \\
+Baris 106 & \texttt{split(\allowbreak{}',', '\textbackslash\{\}n')} memecah di koma dan baris baru, \texttt{trim(\allowbreak{})} merapikan, \texttt{filter} membuang bagian kosong. \\
+Baris 107 & Jika tidak ada bagian tersisa, hasilnya null. \\
+Baris 108 & Tiap bagian dinormalkan. Satu saja yang null membuat \texttt{?: return null} membatalkan seluruh fungsi. \texttt{distinct(\allowbreak{})} membuang duplikat. \\
+Baris 109--110 & Mengembalikan daftar hasil dan menutup fungsi. \\
+\end{longtable}
+

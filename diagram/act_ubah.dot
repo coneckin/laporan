@@ -1,0 +1,21 @@
+digraph G {
+  graph [fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.35, ranksep=0.3, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.06"];
+  edge [fontname="DejaVu Serif Condensed", fontsize=9.5, arrowsize=0.7];
+  s [label="", shape=circle, width=0.22, style=filled, fillcolor=black];
+  a1 [label="Pengguna membuka Ubah Akun\n(isian terisi data lama)"];
+  a2 [label="Pengguna mengubah nama, username,\nkata sandi, daftar portal lalu Simpan"];
+  d1 [label="Isian\nlengkap?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  d2 [label="Semua host\nvalid?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  d3 [label="Bentrok dengan\nakun lain?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a3 [label="withUpdatedAccount():\nganti data, ID tetap, portal diganti"];
+  a4 [label="AccountRepository.save():\nenkripsi AES-256 GCM lalu simpan"];
+  a5 [label="Kembali ke beranda,\ndaftar akun diperbarui", fillcolor="#e4f4e4", color="#3f8a3f"];
+  e1 [label="Pesan: lengkapi isian", fillcolor="#fbe4e4", color="#aa3333"];
+  e2 [label="Pesan: alamat portal tidak valid", fillcolor="#fbe4e4", color="#aa3333"];
+  e3 [label="Pesan: nama atau isi duplikat", fillcolor="#fbe4e4", color="#aa3333"];
+  t [label="", shape=doublecircle, width=0.2, style=filled, fillcolor=black];
+  s->a1->a2->d1; d1->d2 [label="ya"]; d1->e1 [label="tidak"];
+  d2->d3 [label="ya"]; d2->e2 [label="tidak"]; d3->a3 [label="tidak"]; d3->e3 [label="ya"];
+  a3->a4->a5->t; e1->a2 [style=dashed, constraint=false]; e2->a2 [style=dashed, constraint=false]; e3->a2 [style=dashed, constraint=false];
+}

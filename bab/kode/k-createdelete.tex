@@ -1,0 +1,22 @@
+\subsubsection{Operasi Create dan Delete (withAccount, withoutAccount)}\label{sec:k-createdelete}
+\lstinputlisting[language=Kotlin,firstline=64,lastline=76,firstnumber=64,caption={Cuplikan \texttt{Models.kt} baris 64--76}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Operasi Create dan Delete (withAccount, withoutAccount)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Operasi Create dan Delete (withAccount, withoutAccount)}\label{tab:baris-k-createdelete}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & \texttt{AppData} saat ini, serta akun baru dan host (Create) atau ID akun (Delete). \\
+\textbf{Proses} & Membangun \texttt{AppData} baru tanpa mengubah objek lama. Create menambah akun dan portalnya, Delete menghapus akun beserta semua portalnya. \\
+\textbf{Keluaran} & \texttt{AppData} baru. Pada Create, akun baru menjadi akun aktif. \\ \midrule
+Baris 64--65 & Komentar Create dan deklarasi \texttt{withAccount} sebagai fungsi ekstensi \texttt{AppData}. \\
+Baris 66 & \texttt{accounts + account} membuat daftar baru dengan akun tambahan di akhir. \\
+Baris 67 & \texttt{portals + Portal(\allowbreak{}host, account.\allowbreak{}id)} menambahkan satu portal milik akun baru. \\
+Baris 68 & Akun baru langsung dijadikan akun aktif. \\
+Baris 69--70 & Penutup fungsi dan baris kosong. \\
+Baris 71--72 & Komentar Delete dan deklarasi \texttt{withoutAccount}. Kata cascade berarti portal ikut terhapus. \\
+Baris 73 & \texttt{filter \{ it.\allowbreak{}id != id \}} menyisakan semua akun kecuali yang dihapus. \\
+Baris 74 & Semua portal milik akun yang dihapus ikut dibuang (cascade). \\
+Baris 75 & Jika akun yang dihapus adalah akun aktif, penanda aktif dikosongkan (null). Jika bukan, penanda tidak berubah. \\
+Baris 76 & Kurung penutup pembuatan \texttt{AppData} hasil penghapusan. \\
+\end{longtable}
+

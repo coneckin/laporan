@@ -1,0 +1,20 @@
+\subsubsection{Endpoint Delete Portal (DELETE /portals/:host)}\label{sec:j-delportal}
+\lstinputlisting[language=JavaScript,firstline=154,lastline=170,firstnumber=154,caption={Cuplikan \texttt{app.js} baris 154--170}]{kode/app.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Endpoint Delete Portal (DELETE /portals/:host)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Endpoint Delete Portal (DELETE /portals/:host)}\label{tab:baris-j-delportal}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Host pada alamat URL dan token admin. \\
+\textbf{Proses} & Memvalidasi host lalu menghapus dokumen yang cocok. Hasil \texttt{deletedCount} nol berarti tidak ditemukan. \\
+\textbf{Keluaran} & 200 \texttt{\{ ok: true, deleted \}}, atau 400, 401, 404, 503. \\ \midrule
+Baris 154--156 & Komentar, rute \texttt{DELETE /\allowbreak{}portals/\allowbreak{}:host} dengan \texttt{adminLimiter} dan \texttt{adminAuth}, awal \texttt{try}. \\
+Baris 157--158 & Host di URL dinormalkan. Jika tidak valid, respons 400. \\
+Baris 159--160 & Mengambil basis data. Jika null, respons 503. \\
+Baris 161 & Baris kosong. \\
+Baris 162 & \texttt{deleteOne(\allowbreak{}\{ host \})} menghapus dokumen yang cocok. \\
+Baris 163--165 & Jika hasil kosong atau \texttt{deletedCount} nol, respons 404 \texttt{tidak\_\allowbreak{}ditemukan}. \\
+Baris 166 & Mengirim konfirmasi \texttt{\{ ok: true, deleted: host \}}. \\
+Baris 167--170 & \texttt{catch} meneruskan galat, lalu penutup rute. \\
+\end{longtable}
+

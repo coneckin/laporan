@@ -1,0 +1,26 @@
+\subsubsection{Validasi Tambah dan Ubah Portal (lib.js)}\label{sec:j-portalparse}
+\lstinputlisting[language=JavaScript,firstline=61,lastline=91,firstnumber=61,caption={Cuplikan \texttt{lib.js} baris 61--91}]{kode/lib.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Validasi Tambah dan Ubah Portal (lib.js)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Validasi Tambah dan Ubah Portal (lib.js)}\label{tab:baris-j-portalparse}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Badan permintaan (JSON) dari klien. \\
+\textbf{Proses} & \texttt{parsePortalCreate} mewajibkan host dan nama valid. \texttt{parsePortalUpdate} menerima perubahan parsial dan mensyaratkan minimal satu field valid. \\
+\textbf{Keluaran} & Dokumen bersih, atau \texttt{null} yang kemudian menjadi respons 400. \\ \midrule
+Baris 61--62 & Komentar dan deklarasi \texttt{parsePortalCreate}. \\
+Baris 63 & Jika badan bukan objek, kembalikan \texttt{null}. \\
+Baris 64 & Host dinormalkan dengan \texttt{normalizeHost}. \\
+Baris 65 & Nama dipangkas bila bertipe string, selain itu string kosong. \\
+Baris 66 & Jika \texttt{verified} tidak dikirim, nilai awalnya \texttt{true}. \\
+Baris 67 & Baris kosong. \\
+Baris 68--70 & Ditolak bila host tidak valid, nama kosong atau lebih dari 60 karakter, atau \texttt{verified} bukan boolean. \\
+Baris 71--72 & Mengembalikan dokumen bersih lalu menutup fungsi. \\
+Baris 73--75 & Baris kosong, komentar, dan deklarasi \texttt{parsePortalUpdate}. \\
+Baris 76--77 & Badan harus objek. \texttt{patch} kosong disiapkan untuk menampung perubahan. \\
+Baris 78--84 & Jika \texttt{name} dikirim, harus string 1 sampai 60 karakter setelah dipangkas, lalu masuk ke \texttt{patch}. \\
+Baris 85--88 & Jika \texttt{verified} dikirim, harus boolean, lalu masuk ke \texttt{patch}. \\
+Baris 89--90 & Baris kosong. Hasil adalah \texttt{patch} bila memuat minimal satu field, selain itu \texttt{null}. \\
+Baris 91 & Kurung penutup fungsi. \\
+\end{longtable}
+

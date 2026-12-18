@@ -1,0 +1,21 @@
+\subsubsection{Pemilihan Portal dan Akun (pickPortal)}\label{sec:k-pick}
+\lstinputlisting[language=Kotlin,firstline=9,lastline=29,firstnumber=9,caption={Cuplikan \texttt{PortalSelection.kt} baris 9--29}]{kode/PortalSelection.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pemilihan Portal dan Akun (pickPortal)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemilihan Portal dan Akun (pickPortal)}\label{tab:baris-k-pick}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & \texttt{AppData} dan host hasil redirect captive portal (boleh null). \\
+\textbf{Proses} & Menyaring portal yang cocok persis dengan host redirect, lalu memilih portal milik akun aktif, atau portal pertama. \\
+\textbf{Keluaran} & \texttt{PortalPick.\allowbreak{}Found(\allowbreak{}akun, portal)}, \texttt{Unknown(\allowbreak{}host)}, atau \texttt{Failed(\allowbreak{}pesan)}. \\ \midrule
+Baris 9--13 & Komentar aturan pemilihan. \\
+Baris 14 & Deklarasi \texttt{pickPortal}. \\
+Baris 15 & Mengambil akun aktif. \\
+Baris 16--20 & Jika host redirect diketahui, kandidat hanya portal dengan host yang sama persis. Jika tidak diketahui, semua portal menjadi kandidat. \\
+Baris 21--24 & Jika kandidat kosong: \texttt{Unknown(\allowbreak{}host)} bila ada host redirect, selain itu \texttt{Failed(\allowbreak{}"Belum ada portal tersimpan.\allowbreak{}")}. \\
+Baris 25 & Memilih kandidat milik akun aktif. Jika tidak ada, kandidat pertama. \\
+Baris 26--27 & Mencari akun pemilik portal itu. Jika tidak ketemu, \texttt{Failed}. \\
+Baris 28 & Mengembalikan \texttt{Found} berisi akun dan portal. \\
+Baris 29 & Kurung penutup fungsi. \\
+\end{longtable}
+

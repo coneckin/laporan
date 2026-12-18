@@ -1,0 +1,113 @@
+\chapter{Landasan Teori}
+\setcounter{page}{1}
+
+Bab ini menguraikan teori yang dipakai pada analisis, perancangan, implementasi, dan pengujian Coneckin. Setiap bagian ditutup dengan kaitannya terhadap Coneckin agar jelas mengapa teori itu diperlukan. Rangkuman pemetaan teori ke bagian laporan ada pada Tabel~\ref{tab:peta-teori}.
+
+\section{Jaringan WiFi dan \textit{Captive Portal}}
+\subsection{Cara Kerja \textit{Captive Portal}}
+\textit{Captive portal} adalah mekanisme jaringan yang menahan akses internet perangkat baru sampai pengguna menyelesaikan langkah tertentu pada halaman web, misalnya memasukkan username dan password \cite{rfc8952}. Selama langkah itu belum selesai, permintaan web dari perangkat dialihkan (\textit{redirect}) ke halaman portal. Arsitektur yang baku terdiri atas perangkat pengguna, titik akses atau gerbang jaringan yang menegakkan pembatasan, dan server portal yang menampilkan halaman login \cite{rfc8952}.
+
+Pada Android 10 (API 29) ke atas, sistem operasi memeriksa konektivitas setiap kali tersambung ke WiFi. Bila akses internet tertahan, jaringan ditandai membutuhkan login dan pengguna diarahkan ke halaman portal. Standar IETF juga mendefinisikan API portal berbasis HTTP dan JSON agar klien dapat mengetahui status sesi dan alamat halaman login secara terstruktur \cite{rfc8908}. Portal kampus yang dipakai pada pengujian Coneckin tidak otomatis menyediakan API tersebut, sehingga aplikasi bekerja dengan cara membaca alamat pengalihan dan mengirim formulir login.
+
+\subsection{Kaitan dengan Coneckin}
+Aplikasi yang mengisi formulir login otomatis harus memastikan kredensial hanya dikirim ke portal yang benar. Karena itu Coneckin mencocokkan nama \textit{host} hasil pengalihan dengan daftar portal yang disimpan pengguna secara persis, bukan sebagian (Bab~IV, Subbab~\ref{sec:pilih-portal}). Bila \textit{host} tidak dikenal, aplikasi tidak mengirim apa pun dan meminta pengguna memutuskan.
+
+\section{Pengembangan Aplikasi Android Native}
+\subsection{Kotlin}
+Kotlin adalah bahasa pemrograman statis berbasis JVM yang menjadi bahasa utama pengembangan Android \cite{kotlin_docs}. Beberapa fitur Kotlin dipakai langsung pada kode yang dijelaskan di Bab~IV:
+\begin{itemize}[leftmargin=*]
+  \item \textit{Data class}, kelas ringkas untuk menyimpan data. Kotlin membuat fungsi \texttt{copy()} sehingga objek dapat disalin dengan sebagian isi diubah tanpa mengubah objek asli. Pola ini dipakai pada \texttt{Account}, \texttt{Portal}, dan \texttt{AppData}.
+  \item \textit{Sealed class}, kelas dengan himpunan turunan yang terbatas. Kompilator memeriksa bahwa semua kemungkinan ditangani. Pola ini dipakai pada hasil seperti \texttt{InputCheck}, \texttt{PinCheck}, dan \texttt{LoginResult}.
+  \item \textit{Extension function}, fungsi yang ditambahkan pada kelas yang sudah ada tanpa mengubah kelas itu, misalnya \texttt{AppData.withAccount}.
+\end{itemize}
+
+\subsection{Jetpack Compose}
+Jetpack Compose adalah perangkat antarmuka deklaratif untuk Android: tampilan ditulis sebagai fungsi Kotlin yang menggambarkan keadaan layar, dan tampilan dirender ulang otomatis ketika keadaan berubah \cite{compose_docs}. Seluruh layar Coneckin (beranda, tambah akun, ubah akun, pengaturan, dan dialog) dibangun dengan Compose di satu aktivitas.
+
+\subsection{Penyimpanan Lokal}
+Android menyediakan \textit{SharedPreferences} untuk menyimpan pasangan kunci dan nilai kecil di ruang penyimpanan privat aplikasi. Coneckin menyimpan seluruh akun sebagai satu dokumen JSON yang dienkripsi sebelum ditulis ke penyimpanan itu, sehingga isi berkas tidak terbaca walaupun berkasnya dibuka.
+
+\section{Operasi CRUD dan Arsitektur \textit{Hybrid}}
+\subsection{CRUD}
+CRUD adalah empat operasi dasar pada data: \textit{Create} (membuat), \textit{Read} (membaca), \textit{Update} (mengubah), dan \textit{Delete} (menghapus). Pada layanan web, keempatnya umumnya dipetakan ke metode HTTP: \texttt{POST} untuk membuat, \texttt{GET} untuk membaca, \texttt{PUT} untuk mengganti atau mengubah, dan \texttt{DELETE} untuk menghapus \cite{rfc9110,fielding_rest}. Hasil operasi dikomunikasikan lewat kode status, misalnya 200 (berhasil), 400 (permintaan tidak valid), 401 (tidak berwenang), 404 (tidak ditemukan), dan 409 (bentrok) \cite{rfc9110}, serta 429 (terlalu banyak permintaan) \cite{rfc6585}.
+
+\subsection{Arsitektur \textit{Hybrid CRUD}}
+Pada aplikasi yang peduli privasi, lokasi penyimpanan data perlu dibedakan. Coneckin membagi data ke dua lapisan:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{CRUD lokal terenkripsi (di perangkat).} Akun, username, password, dan daftar host milik pengguna dikelola penuh di perangkat tanpa sinkronisasi ke \textit{cloud}.
+  \item \textbf{CRUD terpusat (di server API).} Data umum dan non-pribadi, yaitu direktori portal kampus (\texttt{portals}), konfigurasi versi dan pengumuman (\texttt{app\_config}), serta laporan gangguan anonim (\texttt{reports}), dikelola di MongoDB \cite{mongodb_node} melalui REST API Express 5 \cite{express_docs}.
+\end{itemize}
+Dengan pembagian ini, server tidak pernah menerima kredensial pengguna.
+
+\section{Kriptografi dan Keamanan Aplikasi}
+\subsection{AES-256 GCM}
+\textit{Advanced Encryption Standard} (AES) dengan mode \textit{Galois/Counter Mode} (GCM) memberikan enkripsi terautentikasi: kerahasiaan data dan deteksi perubahan data dijamin sekaligus lewat \textit{initialization vector} (IV) dan tag autentikasi \cite{nist_gcm}. Bila \textit{ciphertext} diubah sedikit saja, dekripsi gagal. IV tidak boleh dipakai ulang dengan kunci yang sama, sehingga Coneckin membuat IV acak baru (12 byte) pada setiap enkripsi.
+
+\subsection{Android Keystore}
+Android Keystore menyimpan kunci kriptografi di bagian terlindung sistem. Aplikasi memakai kunci itu untuk mengenkripsi dan mendekripsi tanpa pernah memegang materi kuncinya, dan kunci tidak ikut tersalin ke cadangan sistem \cite{android_keystore}. Coneckin memakainya untuk melindungi data akun di perangkat.
+
+\subsection{Penurunan Kunci dari Kata Sandi (PBKDF2)}
+PIN dan kata sandi cadangan pendek dan mudah ditebak, sehingga tidak dipakai langsung sebagai kunci. \textit{Password-Based Key Derivation Function 2} (PBKDF2) mengubah kata sandi menjadi kunci atau \textit{hash} dengan dua penguat: \textit{salt} acak agar kata sandi yang sama menghasilkan keluaran berbeda, dan \textit{iteration count} tinggi agar menebak jutaan kemungkinan menjadi mahal \cite{rfc8018,nist_pbkdf}. Pada Coneckin, PIN di-\textit{hash} dengan salt 16 byte dan 100.000 iterasi, dan PIN dikunci selama 30 detik setelah lima kali salah.
+
+\subsection{Pembandingan Waktu Konstan dan Otorisasi Admin}
+Pembandingan token dengan operator biasa dapat berhenti lebih cepat pada karakter pertama yang berbeda, sehingga waktu respons dapat dimanfaatkan penyerang untuk menebak token sedikit demi sedikit. Pustaka kriptografi Node.js menyediakan \texttt{crypto.timingSafeEqual} yang membandingkan dalam waktu tetap \cite{node_crypto}. Server Coneckin memakainya untuk memeriksa token admin pada header \texttt{Authorization}. Pembatasan jumlah permintaan per IP (\textit{rate limit}) melengkapinya dengan membalas kode 429 bila batas terlampaui \cite{rfc6585}.
+
+\section{Server dan Basis Data}
+\textit{Express} adalah kerangka kerja web untuk Node.js. Setiap permintaan melewati rangkaian \textit{middleware}, yaitu fungsi perantara yang dapat memeriksa, mengubah, atau menolak permintaan sebelum mencapai penangan rute \cite{express_docs}. \textit{MongoDB} adalah basis data dokumen: data disimpan sebagai dokumen JSON dalam koleksi. Dua fitur indeks yang dipakai adalah indeks unik (menolak dokumen dengan nilai kunci yang sama) dan indeks TTL (menghapus dokumen otomatis setelah umur tertentu) \cite{mongodb_node}. Pada Coneckin, indeks unik mencegah host portal ganda dan indeks TTL menghapus laporan gangguan setelah 90 hari.
+
+\section{Halaman Panduan dengan Croot.js}
+Croot.js memperkenalkan pengembangan antarmuka web statis berbasis modul ECMAScript (ES6 Modules) tanpa \textit{bundler} berat \cite{crootjs_repo}. Struktur kode dipisah menjadi direktori konfigurasi (\texttt{js/config/}), pustaka utilitas (\texttt{js/lib/}), pengontrol halaman (\texttt{js/controller/}), dan satu titik masuk (\texttt{js/croot.js}). Struktur ini cocok untuk hosting statis seperti GitHub Pages dan dipakai pada halaman panduan Coneckin.
+
+\section{Rekayasa Perangkat Lunak}
+\subsection{Model Pengembangan Inkremental}
+Pada model inkremental, perangkat lunak dibangun dalam beberapa tahap kecil. Setiap tahap menambah fungsi, diuji, dan dapat dipakai, sehingga masukan dari tahap awal dapat memperbaiki tahap berikutnya \cite{sommerville,pressman}. Model ini dipilih karena Coneckin berkembang bertahap (akun lokal, keamanan PIN, cadangan, server, lalu CI/CD) dan setiap perubahan diuji sebelum dirilis.
+
+\subsection{Kebutuhan Fungsional dan Non-Fungsional}
+Kebutuhan fungsional menyatakan apa yang harus dilakukan sistem, misalnya menyimpan akun atau melakukan login. Kebutuhan non-fungsional menyatakan sifat mutu yang diharapkan, misalnya keamanan, keandalan, kinerja, dan kemudahan penggunaan \cite{sommerville}. Standar ISO/IEC 25010 merinci mutu produk perangkat lunak ke dalam delapan karakteristik, di antaranya kesesuaian fungsional, efisiensi kinerja, kegunaan, keandalan, dan keamanan \cite{iso25010}. Bab~III memakai daftar ini untuk menyusun kebutuhan non-fungsional Coneckin.
+
+\subsection{Pemodelan dengan UML dan ERD}
+\textit{Unified Modeling Language} (UML) adalah bahasa pemodelan baku untuk menggambarkan sistem perangkat lunak \cite{omg_uml}. Dua diagram UML dipakai pada laporan ini:
+\begin{itemize}[leftmargin=*]
+  \item \textit{Use case diagram} menggambarkan interaksi aktor (pengguna dan admin) dengan fungsi sistem. Setiap \textit{use case} diuraikan dengan skenario normal dan alternatifnya.
+  \item \textit{Activity diagram} menggambarkan aliran aktivitas dan percabangan keputusan suatu proses.
+\end{itemize}
+\textit{Flowchart} menggambarkan langkah algoritma satu fungsi dengan simbol terminator, proses, dan keputusan. Struktur menu menunjukkan hierarki layar. \textit{Entity-Relationship Diagram} (ERD) menunjukkan entitas, atribut, dan relasi data \cite{chen_er}. Seluruh diagram pada laporan ini dibuat dari kode sumber yang berjalan agar sesuai dengan kondisi sebenarnya.
+
+\section{Pengujian Perangkat Lunak}
+\subsection{Jenis Pengujian}
+Pengujian bertujuan menemukan kesalahan sebelum perangkat lunak dipakai \cite{myers}. Jenis yang dipakai pada laporan ini:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Pengujian unit}, menguji satu fungsi kecil secara terpisah dengan masukan dan keluaran yang sudah ditentukan. Pada Android dijalankan di JVM, pada server dijalankan dengan \textit{test runner} bawaan Node.js \cite{nodejs_test_runner}.
+  \item \textbf{Pengujian instrumentasi}, berjalan di perangkat Android untuk bagian yang bergantung pada sistem Android, seperti Keystore.
+  \item \textbf{Pengujian kotak hitam} (\textit{black-box}), menguji perilaku dari luar tanpa melihat kode, dengan melihat masukan dan keluaran saja. Pengujian empiris di ponsel pada Subbab~\ref{sec:empiris} termasuk jenis ini \cite{pressman,myers}.
+\end{itemize}
+
+\subsection{\textit{Code Coverage}}
+\textit{Code coverage} mengukur bagian kode yang dijalankan oleh pengujian. Ukuran yang lazim adalah cakupan baris (persentase baris yang dieksekusi) dan cakupan cabang (persentase cabang keputusan yang dilalui) \cite{myers}. Cakupan tinggi tidak menjamin tidak ada kesalahan, tetapi cakupan rendah menandakan bagian kode yang belum pernah diuji. Pada ekosistem JVM, JaCoCo mengukur cakupan secara deterministik \cite{jacoco_docs}. Pada Node.js, \textit{test runner} bawaan menyediakan opsi \texttt{--experimental-test-coverage} dan ambang minimal \cite{nodejs_test_runner}.
+
+\subsection{\textit{Continuous Integration} dan GitHub Actions}
+\textit{Continuous integration} (CI) adalah praktik menggabungkan perubahan kode secara sering dan menjalankan pembangunan serta pengujian otomatis setiap kali ada perubahan \cite{humble_farley}. \textit{Continuous delivery} (CD) melanjutkannya sampai hasil bangunan siap dirilis. GitHub Actions menjalankan alur kerja ini dari berkas YAML di repositori \cite{github_actions_docs}. Pada Coneckin, alur kerja menjalankan pengujian dan memeriksa ambang \textit{coverage} sebelum membangun APK dan AAB.
+
+\section{Dokumentasi Kode: Masukan, Proses, dan Keluaran}
+Dokumentasi kode pada laporan ini memakai pola tiga unsur untuk setiap fungsi: \textit{masukan} (parameter atau data awal), \textit{proses} (langkah yang dikerjakan), dan \textit{keluaran} (nilai kembalian atau efek yang terjadi). Cuplikan kode kemudian dijelaskan menurut rentang barisnya, sehingga pembaca dapat menelusuri tiap baris ke penjelasannya.
+
+\begin{table}[htbp]
+\centering
+\caption{Pemetaan Teori terhadap Bagian Laporan}
+\label{tab:peta-teori}
+\begin{tabular}{@{}p{4.4cm}p{3.6cm}p{5.2cm}@{}}
+\toprule
+\textbf{Teori} & \textbf{Dipakai di} & \textbf{Wujud pada Coneckin} \\
+\midrule
+\textit{Captive portal} & Bab~III, IV & Pencocokan host portal dan alur login otomatis \\
+Kotlin dan Compose & Bab~III, IV & Seluruh layar dan logika aplikasi \\
+CRUD dan \textit{hybrid} & Bab~III, IV & CRUD akun lokal dan CRUD portal di server \\
+AES-256 GCM, Keystore & Bab~IV & Enkripsi akun dan berkas cadangan \\
+PBKDF2 dan \textit{timing-safe} & Bab~IV & Hash PIN, kunci cadangan, token admin \\
+UML, ERD, \textit{flowchart} & Bab~III & Use case, activity, ERD, alur PIN \\
+Kebutuhan fungsional dan non-fungsional & Bab~III & Tabel KF dan KNF \\
+Pengujian dan \textit{coverage} & Bab~IV, Lampiran & 164 tes, JaCoCo, ambang 80\% \\
+CI/CD & Bab~III, IV & Alur GitHub Actions \\
+\bottomrule
+\end{tabular}
+\end{table}

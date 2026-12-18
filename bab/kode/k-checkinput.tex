@@ -1,0 +1,21 @@
+\subsubsection{Pemeriksaan Isian Tambah Akun (checkAccountInput)}\label{sec:k-checkinput}
+\lstinputlisting[language=Kotlin,firstline=38,lastline=62,firstnumber=38,caption={Cuplikan \texttt{Models.kt} baris 38--62}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pemeriksaan Isian Tambah Akun (checkAccountInput)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemeriksaan Isian Tambah Akun (checkAccountInput)}\label{tab:baris-k-checkinput}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Nama, username, password, dan alamat portal dari layar Tambah Akun. \\
+\textbf{Proses} & Memeriksa isian tidak kosong, menormalkan host, lalu membungkus hasilnya dalam kelas hasil bertipe sealed. \\
+\textbf{Keluaran} & \texttt{InputCheck.\allowbreak{}Valid} berisi data bersih, atau \texttt{MissingFields}, atau \texttt{InvalidHost}. \\ \midrule
+Baris 38 & Komentar: hasil pemeriksaan isian layar Tambah atau Ubah akun. \\
+Baris 39--45 & Kelas \texttt{sealed InputCheck} dengan subkelas \texttt{Valid} yang membawa empat data bersih (nama, username, password, host). \\
+Baris 46--48 & \texttt{MissingFields} untuk isian kosong dan \texttt{InvalidHost} untuk host tidak sah. Keduanya \texttt{object} karena tidak membawa data. \\
+Baris 49--50 & Penutup kelas dan baris kosong. \\
+Baris 51--56 & Deklarasi \texttt{checkAccountInput} dengan empat parameter teks dan tipe kembalian \texttt{InputCheck}. \\
+Baris 57--59 & Jika nama atau username hanya berisi spasi, atau password kosong, hasilnya \texttt{MissingFields}. Password diperiksa dengan \texttt{isEmpty(\allowbreak{})}, bukan \texttt{isBlank(\allowbreak{})}, sehingga password berisi spasi tetap diizinkan. \\
+Baris 60 & \texttt{normalizeHost(\allowbreak{}hostInput)} dipanggil. Bila null, \texttt{?: return} langsung mengembalikan \texttt{InvalidHost}. \\
+Baris 61 & Mengembalikan \texttt{Valid} dengan nama dan username yang sudah di-trim. Password sengaja tidak di-trim. \\
+Baris 62 & Kurung penutup fungsi. \\
+\end{longtable}
+

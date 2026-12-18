@@ -1,0 +1,23 @@
+\subsubsection{Endpoint Read Portal (GET /portals)}\label{sec:j-getportals}
+\lstinputlisting[language=JavaScript,firstline=81,lastline=112,firstnumber=81,caption={Cuplikan \texttt{app.js} baris 81--112}]{kode/app.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Endpoint Read Portal (GET /portals)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Endpoint Read Portal (GET /portals)}\label{tab:baris-j-getportals}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Permintaan GET, parameter opsional \texttt{?all=true}. \\
+\textbf{Proses} & Tanpa parameter, mengembalikan portal terverifikasi. Dengan \texttt{?all=true}, lebih dulu memeriksa token admin lalu mengembalikan semua portal. \\
+\textbf{Keluaran} & JSON \texttt{\{ portals: [.\allowbreak{}.\allowbreak{}.\allowbreak{}] \}}, atau 503 bila basis data belum siap. \\ \midrule
+Baris 81--82 & Komentar: default hanya \texttt{verified=true}, \texttt{?all=true} memerlukan token admin. \\
+Baris 83--85 & Rute \texttt{GET /\allowbreak{}portals} dengan \texttt{readLimiter}. Penanganan ditutup \texttt{try}, dan basis data diambil lewat \texttt{getDb(\allowbreak{})}. \\
+Baris 86--87 & Jika \texttt{?all=true}, \texttt{adminAuth} dijalankan dulu sebelum isi rute. \\
+Baris 88--89 & Di dalam otorisasi, jika basis data null, respons 503 \texttt{database\_\allowbreak{}belum\_\allowbreak{}siap}. \\
+Baris 90--94 & Mencari semua portal tanpa filter, menyembunyikan \texttt{\_\allowbreak{}id}, mengurutkan nama, membatasi 200, dan mengubah ke larik. \\
+Baris 95 & Mengirim hasil JSON. \\
+Baris 96--100 & \texttt{catch} meneruskan galat ke penangan galat global, lalu penutup blok. \\
+Baris 101--102 & Baris kosong dan pemeriksaan basis data untuk jalur publik: null berarti 503. \\
+Baris 103--107 & Jalur publik hanya mencari \texttt{verified: true} dan hanya mengembalikan \texttt{name} dan \texttt{host}. \\
+Baris 108 & Mengirim hasil JSON. \\
+Baris 109--112 & \texttt{catch} meneruskan galat, lalu penutup rute. \\
+\end{longtable}
+

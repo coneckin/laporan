@@ -1,0 +1,20 @@
+\subsubsection{Pengaturan PIN (setPin)}\label{sec:k-setpin}
+\lstinputlisting[language=Kotlin,firstline=28,lastline=43,firstnumber=28,caption={Cuplikan \texttt{AppPin.kt} baris 28--43}]{kode/AppPin.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pengaturan PIN (setPin)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pengaturan PIN (setPin)}\label{tab:baris-k-setpin}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & PIN berupa teks. \\
+\textbf{Proses} & Membuat salt acak 16 byte, menurunkan hash dengan PBKDF2 sebanyak 100.000 iterasi, lalu menyimpan dalam format gabungan. \\
+\textbf{Keluaran} & String \texttt{pbkdf2:iterasi:salt:hash} tersimpan dan penghitung gagal direset. \\ \midrule
+Baris 28 & Deklarasi \texttt{setPin(\allowbreak{}pin)}. \\
+Baris 29 & \texttt{require} melempar galat bila PIN kosong. \\
+Baris 30 & Salt acak 16 byte dibuat dengan \texttt{SecureRandom}, sehingga PIN yang sama menghasilkan hash berbeda di tiap perangkat. \\
+Baris 31 & \texttt{pbkdf2(\allowbreak{}pin, salt, ITERATIONS)} menurunkan hash 256 bit. \\
+Baris 32--40 & Menyusun teks \texttt{pbkdf2:iterasi:salt:hash}. Salt dan hash dikodekan Base64, dipisah tanda titik dua. \\
+Baris 41 & Teks disimpan pada kunci \texttt{pin\_\allowbreak{}hash}. \\
+Baris 42 & \texttt{clearAttempts(\allowbreak{})} mengosongkan hitungan salah dan waktu kunci. \\
+Baris 43 & Kurung penutup fungsi. \\
+\end{longtable}
+

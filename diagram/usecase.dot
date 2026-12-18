@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Serif Condensed", fontsize=11, nodesep=0.22, ranksep=1.1, dpi=170, pad=0.15];
+  node  [fontname="DejaVu Serif Condensed", fontsize=11];
+  edge  [arrowhead=none, color="#444444"];
+  user  [label="Pengguna\n(Mahasiswa)", shape=box, style="rounded", margin="0.2,0.12"];
+  admin [label="Admin\n(Pengelola)", shape=box, style="rounded", margin="0.2,0.12"];
+  subgraph cluster_app { label="Aplikasi Android Coneckin"; style=rounded; color="#555555";
+    node [shape=ellipse, style=filled, fillcolor="#eef3fb", color="#4a6fa5"];
+    UC1 [label="UC-01 Tambah akun\ndan portal"]; UC2 [label="UC-02 Lihat daftar\nakun"];
+    UC3 [label="UC-03 Ubah akun"]; UC4 [label="UC-04 Hapus akun"];
+    UC5 [label="UC-05 Login satu ketukan\n(layar utama / Quick Tile)"];
+    UC6 [label="UC-06 Login manual\nlewat WebView"];
+    UC7 [label="UC-07 Atur PIN\ndan kunci perangkat"];
+    UC8 [label="UC-08 Ekspor cadangan\nterenkripsi"]; UC9 [label="UC-09 Impor cadangan"];
+    UC10 [label="UC-10 Perbarui aplikasi\n(in-app update)"];
+    UC11 [label="UC-11 Kirim laporan\nmasalah (opt-in)"];
+  }
+  subgraph cluster_srv { label="Layanan Server API Coneckin"; style=rounded; color="#555555";
+    node [shape=ellipse, style=filled, fillcolor="#fbf3e8", color="#b07a2a"];
+    S1 [label="UC-12 Baca direktori portal\ndan konfigurasi"]; S2 [label="UC-13 Kelola portal\n(tambah, ubah, hapus)"];
+    S3 [label="UC-14 Ubah konfigurasi\naplikasi"]; S4 [label="UC-15 Lihat dan hapus\nlaporan masalah"];
+  }
+  user -> UC1; user -> UC2; user -> UC3; user -> UC4; user -> UC5; user -> UC6; user -> UC7;
+  user -> UC8; user -> UC9; user -> UC10; user -> UC11; user -> S1;
+  admin -> S2; admin -> S3; admin -> S4; admin -> S1;
+  UC5 -> UC6 [arrowhead=open, style=dashed, label="<<extend>>", fontsize=9, fontname="DejaVu Serif Condensed"];
+  UC3 -> UC2 [arrowhead=open, style=dashed, label="<<include>>", fontsize=9, fontname="DejaVu Serif Condensed"];
+}

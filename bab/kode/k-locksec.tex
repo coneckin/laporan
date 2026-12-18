@@ -1,0 +1,18 @@
+\subsubsection{Sisa Waktu Penguncian (remainingLockSeconds)}\label{sec:k-locksec}
+\lstinputlisting[language=Kotlin,firstline=50,lastline=55,firstnumber=50,caption={Cuplikan \texttt{AppPin.kt} baris 50--55}]{kode/AppPin.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Sisa Waktu Penguncian (remainingLockSeconds)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Sisa Waktu Penguncian (remainingLockSeconds)}\label{tab:baris-k-locksec}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Tidak ada (membaca waktu kunci dari penyimpanan). \\
+\textbf{Proses} & Menghitung selisih waktu kunci berakhir dengan waktu sekarang. \\
+\textbf{Keluaran} & Sisa detik penguncian, 0 bila tidak terkunci. \\ \midrule
+Baris 50 & Deklarasi fungsi dengan kembalian \texttt{Int}. \\
+Baris 51 & Membaca \texttt{pin\_\allowbreak{}lock\_\allowbreak{}until}. Jika tidak ada atau bukan angka, hasilnya 0. \\
+Baris 52 & Selisih dengan waktu sekarang (\texttt{nowMs(\allowbreak{})}, dapat diganti saat pengujian). \\
+Baris 53 & Jika selisih nol atau negatif, kunci sudah berakhir, hasilnya 0. \\
+Baris 54 & Pembulatan ke atas ke detik, minimal 1. \\
+Baris 55 & Kurung penutup fungsi. \\
+\end{longtable}
+

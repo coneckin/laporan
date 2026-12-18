@@ -15,9 +15,13 @@
 \usepackage{microtype}
 \usepackage{xurl}
 \usepackage{geometry}
-\geometry{left=4cm,top=3cm,right=3cm,bottom=3cm}
+% Pedoman Proyek 2: kiri 4 cm, kanan 2,5 cm, atas 3 cm, bawah 3 cm
+\geometry{left=4cm,top=3cm,right=2.5cm,bottom=3cm}
 \usepackage{setspace}
-\onehalfspacing
+% Spasi baris 1,15 dan jarak antarparagraf agar tulisan tidak mepet
+\setstretch{1.15}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{1cm}
 
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -29,29 +33,105 @@
 \usepackage{listings}
 \usepackage{caption}
 \usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
 
-% Format judul bab bergaya laporan akademik Indonesia
+% Judul tabel di atas, judul gambar di bawah. Isi tabel berukuran maksimal 10 pt dengan spasi 1.
+\captionsetup{font=normalsize,labelsep=space}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+\captionsetup[lstlisting]{position=above,font=small}
+\renewcommand{\lstlistingname}{Kode}
+% Isi tabel 10 pt (batas pedoman), spasi baris 1,15 dan padding sel yang longgar
+\let\small\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\AtBeginEnvironment{longtable}{\footnotesize\setstretch{1.15}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{tabular}{\setstretch{1.15}\setlength{\parskip}{0pt}}
+\setlist{itemsep=3pt,topsep=4pt,parsep=0pt}
+% Penempatan float yang lebih longgar agar tidak ada halaman kosong
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{14pt plus 3pt minus 4pt}
+\setlength{\intextsep}{12pt plus 3pt minus 4pt}
+
+% Foto layar ponsel berukuran seragam dengan keterangan kecil di bawahnya
+\newlength{\ponselw}
+\newcommand{\ponsel}[2]{\begin{minipage}[t]{\ponselw}\centering
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\linewidth]{#1}}\\[3pt]
+  {\footnotesize\setstretch{1.0}\setlength{\parskip}{0pt}#2\par}\end{minipage}}
+
+% Format judul bab bergaya laporan akademik Indonesia (angka bab Romawi)
+\renewcommand{\thechapter}{\Roman{chapter}}
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\centering\fontsize{14}{17}\selectfont}
   {\MakeUppercase{\chaptertitlename}\ \thechapter}{0.5em}{\MakeUppercase}
 \titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 2pt}{4pt}
 
 \titleformat{\section}
   {\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesection}{1em}{}
 \titleformat{\subsection}
   {\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\itshape\fontsize{12}{15}\selectfont}{\thesubsubsection}{1em}{}
+% Daftar isi, gambar, dan tabel: semua entri berpenunjuk titik-titik, bab huruf kapital
+\contentsmargin{2.4em}
+\titlecontents{chapter}[0pt]{\addvspace{2pt}\normalfont}
+  {\MakeUppercase{\chaptername}\ \thecontentslabel\ \MakeUppercase}{\MakeUppercase}
+  {\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{section}[1.2cm]{\normalfont}
+  {\contentslabel{1.0cm}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{subsection}[2.4cm]{\normalfont}
+  {\contentslabel{1.4cm}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{figure}[1.3cm]{\normalfont}
+  {\contentslabel{1.3cm}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{table}[1.3cm]{\normalfont}
+  {\contentslabel{1.3cm}}{}{\titlerule*[0.5pc]{.}\contentspage}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+
+% Penomoran halaman: gaya "II-1" di bawah tengah pada halaman pertama bab,
+% halaman lain di kanan atas.
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
 
 % Gaya cuplikan kode sumber
+\lstdefinelanguage{Kotlin}{
+  morekeywords={package,import,class,object,interface,fun,val,var,if,else,when,return,for,in,continue,try,catch,finally,private,internal,const,override,sealed,data,companion,init,null,true,false,is,as,suspend,this,it},
+  sensitive=true, morecomment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]"}
+\lstdefinelanguage{JavaScript}{
+  morekeywords={const,let,var,function,async,await,return,if,else,try,catch,new,require,module,exports,throw,for,of,typeof,null,true,false,undefined},
+  sensitive=true, morecomment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]', morestring=[b]"}
 \lstset{
-  basicstyle=\ttfamily\footnotesize,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
   breaklines=true,
   frame=single,
   rulecolor=\color{gray!40},
   backgroundcolor=\color{gray!5},
   numbers=left,
   numberstyle=\tiny\color{gray},
-  captionpos=b
+  captionpos=t,
+  xleftmargin=1.2em,
+  aboveskip=0.8em, belowskip=0.4em
 }
 
 \input{config/metadata}
@@ -59,31 +139,29 @@
 \begin{document}
 \sloppy
 
-% ---------- Bagian Awal (Romawi) ----------
+% ---------- Bagian Awal (angka Romawi kecil) ----------
 \pagenumbering{roman}
 \input{bab/halaman-depan}
 
-\tableofcontents
-\clearpage
-\listoftables
-\clearpage
-\listoffigures
-\clearpage
-
-% ---------- Bagian Isi (Arab) ----------
+% ---------- Bagian Isi (gaya II-1, nomor halaman diulang tiap bab) ----------
 \pagenumbering{arabic}
+\renewcommand{\thepage}{\Roman{chapter}-\arabic{page}}
 \input{bab/bab1-pendahuluan}
-\input{bab/bab2-tinjauan-pustaka}
+\input{bab/bab2-landasan-teori}
 \input{bab/bab3-analisis-perancangan}
 \input{bab/bab4-implementasi-pengujian}
 \input{bab/bab5-penutup}
 
-% ---------- Daftar Pustaka ----------
+% ---------- Bagian Akhir ----------
+\clearpage
+\renewcommand{\thepage}{\arabic{page}}
+\setcounter{page}{1}
 \bibliographystyle{ieeetr}
+\clearpage
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
 \bibliography{referensi}
 
-% ---------- Lampiran ----------
 \input{bab/lampiran}
+\input{bab/glosarium}
 
 \end{document}

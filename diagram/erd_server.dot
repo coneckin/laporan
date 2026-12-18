@@ -1,0 +1,8 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.45, ranksep=0.7, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=plain];
+  portals [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#b07a2a"><font color="white"><b>portals</b></font></td></tr><tr><td align="left">_id : ObjectId</td></tr><tr><td align="left"><u>host</u> : String (indeks unik)</td></tr><tr><td align="left">name : String (maks. 60)</td></tr><tr><td align="left">verified : Boolean</td></tr><tr><td align="left">createdAt : Date</td></tr></table>>];
+  config [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#b07a2a"><font color="white"><b>app_config</b></font></td></tr><tr><td align="left">_id : "main"</td></tr><tr><td align="left">message : String (maks. 500)</td></tr><tr><td align="left">minSupportedCode : Integer</td></tr></table>>];
+  reports [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#b07a2a"><font color="white"><b>reports</b></font></td></tr><tr><td align="left">_id : ObjectId</td></tr><tr><td align="left">host : String</td></tr><tr><td align="left">code : String (kode galat)</td></tr><tr><td align="left">androidSdk, appCode : Integer</td></tr><tr><td align="left">appVersion, manufacturer : String</td></tr><tr><td align="left">createdAt : Date (TTL 90 hari)</td></tr></table>>];
+  portals -> reports [style=dashed, arrowhead=none, label="  host (rujukan logis)", fontname="DejaVu Serif Condensed", fontsize=9.5];
+}

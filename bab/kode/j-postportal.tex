@@ -1,0 +1,21 @@
+\subsubsection{Endpoint Create Portal (POST /portals)}\label{sec:j-postportal}
+\lstinputlisting[language=JavaScript,firstline=114,lastline=130,firstnumber=114,caption={Cuplikan \texttt{app.js} baris 114--130}]{kode/app.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Endpoint Create Portal (POST /portals)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Endpoint Create Portal (POST /portals)}\label{tab:baris-j-postportal}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & JSON \texttt{\{ name, host, verified \}} beserta token admin. \\
+\textbf{Proses} & Memeriksa otorisasi, memvalidasi data, lalu menyimpan portal. Duplikat ditangkap dari galat indeks unik. \\
+\textbf{Keluaran} & 201 \texttt{\{ ok: true, portal \}}, atau 400, 401, 409 (duplikat), 503. \\ \midrule
+Baris 114--115 & Komentar dan rute \texttt{POST /\allowbreak{}portals} dengan \texttt{adminLimiter} (60 per menit) lalu \texttt{adminAuth}. \\
+Baris 116 & Awal \texttt{try}. \\
+Baris 117--118 & \texttt{parsePortalCreate}. Jika null, respons 400 \texttt{data\_\allowbreak{}tidak\_\allowbreak{}valid}. \\
+Baris 119--120 & Mengambil basis data. Jika null, respons 503. \\
+Baris 121 & Baris kosong. \\
+Baris 122 & \texttt{insertOne} menyimpan dokumen ditambah \texttt{createdAt}. \\
+Baris 123 & Respons 201 dengan data portal. \\
+Baris 124--127 & Pada \texttt{catch}, kode galat 11000 (pelanggaran indeks unik) diubah menjadi respons 409 \texttt{portal\_\allowbreak{}sudah\_\allowbreak{}ada}. \\
+Baris 128--130 & Galat lain diteruskan ke penangan global, lalu penutup rute. \\
+\end{longtable}
+

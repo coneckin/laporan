@@ -1,0 +1,31 @@
+digraph G {
+  graph [fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.06"];
+  edge [fontname="DejaVu Serif Condensed", fontsize=9.5, arrowsize=0.7];
+  s [label="", shape=circle, width=0.22, style=filled, fillcolor=black];
+  a1 [label="Pengguna menekan tombol Sambungkan\natau Quick Settings Tile"];
+  a2 [label="Cari jaringan WiFi (requestWifi)"];
+  d1 [label="WiFi\ntersedia?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a3 [label="Probe koneksi generate_204"];
+  d2 [label="Kode\n204?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a4 [label="Ambil host dari header redirect\ndan pilih akun (pickPortal)"];
+  d3 [label="Portal\nterdaftar?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a5 [label="Buka halaman login di WebView\ndan isi formulir otomatis"];
+  d4 [label="Host halaman\nsama dan form\nditemukan?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a6 [label="Ulangi probe tiap 2 detik\n(maksimal 10 kali)"];
+  d5 [label="Kode 204\ntercapai?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  ok1 [label="Tampilkan Sudah tersambung", fillcolor="#e4f4e4", color="#3f8a3f"];
+  ok2 [label="Tampilkan Tersambung", fillcolor="#e4f4e4", color="#3f8a3f"];
+  e1 [label="Tampilkan NO_WIFI", fillcolor="#fbe4e4", color="#aa3333"];
+  e2 [label="Tampilkan portal belum terdaftar", fillcolor="#fbe4e4", color="#aa3333"];
+  e3 [label="Tampilkan galat dan tawarkan laporan", fillcolor="#fbe4e4", color="#aa3333"];
+  e4 [label="Tampilkan LOGIN_TIMEOUT", fillcolor="#fbe4e4", color="#aa3333"];
+  f [label="Lepas jaringan dan hapus WebView", fillcolor="#f0f0f0", color="#777777"];
+  t [label="", shape=doublecircle, width=0.2, style=filled, fillcolor=black];
+  s->a1->a2->d1; d1->a3 [label="ya"]; d1->e1 [label="tidak"];
+  a3->d2; d2->ok1 [label="ya"]; d2->a4 [label="tidak"]; a4->d3;
+  d3->a5 [label="ya"]; d3->e2 [label="tidak"]; a5->d4;
+  d4->a6 [label="ya"]; d4->e3 [label="tidak"]; a6->d5;
+  d5->ok2 [label="ya"]; d5->e4 [label="tidak"];
+  ok1->f; ok2->f; e1->f; e2->f; e3->f; e4->f; f->t;
+}

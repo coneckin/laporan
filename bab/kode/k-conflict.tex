@@ -1,0 +1,26 @@
+\subsubsection{Deteksi Akun Duplikat (findAccountConflict)}\label{sec:k-conflict}
+\lstinputlisting[language=Kotlin,firstline=144,lastline=176,firstnumber=144,caption={Cuplikan \texttt{Models.kt} baris 144--176}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Deteksi Akun Duplikat (findAccountConflict)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Deteksi Akun Duplikat (findAccountConflict)}\label{tab:baris-k-conflict}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Nama, username, password, daftar host, dan ID akun yang dikecualikan (mode ubah). \\
+\textbf{Proses} & Membandingkan data dengan setiap akun lain berdasarkan nama (tanpa membedakan huruf) dan berdasarkan kesamaan isi kredensial beserta himpunan portal. \\
+\textbf{Keluaran} & \texttt{AccountConflict.\allowbreak{}DuplicateName}, \texttt{DuplicateContent}, atau null bila tidak bentrok. \\ \midrule
+Baris 144--148 & Komentar: kapan sebuah akun dianggap bentrok. \\
+Baris 149--155 & Deklarasi. \texttt{excludeAccountId} berisi ID akun yang sedang diubah agar tidak dianggap bentrok dengan dirinya sendiri. \\
+Baris 156 & Nama dipangkas dan diubah huruf kecil untuk perbandingan. \\
+Baris 157 & Username dipangkas. \\
+Baris 158 & Host dinormalkan dan disimpan sebagai \texttt{Set} sehingga urutan host tidak berpengaruh. \\
+Baris 159 & Baris kosong. \\
+Baris 160 & Perulangan atas semua akun yang sudah ada. \\
+Baris 161 & Akun yang sedang diubah dilewati dengan \texttt{continue}. \\
+Baris 162--164 & Jika nama sama, kembalikan \texttt{DuplicateName}. \\
+Baris 165--167 & Mengumpulkan host milik akun yang sedang dibandingkan sebagai \texttt{Set}. \\
+Baris 168--173 & Jika username, password, dan himpunan host sama persis, kembalikan \texttt{DuplicateContent}. \\
+Baris 174 & Penutup perulangan. \\
+Baris 175 & Tidak ada kecocokan: hasil null berarti aman. \\
+Baris 176 & Kurung penutup fungsi. \\
+\end{longtable}
+

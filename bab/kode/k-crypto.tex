@@ -1,0 +1,26 @@
+\subsubsection{Enkripsi dan Dekripsi Teks (CryptoManager)}\label{sec:k-crypto}
+\lstinputlisting[language=Kotlin,firstline=50,lastline=64,firstnumber=50,caption={Cuplikan \texttt{CryptoManager.kt} baris 50--64}]{kode/CryptoManager.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Enkripsi dan Dekripsi Teks (CryptoManager)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Enkripsi dan Dekripsi Teks (CryptoManager)}\label{tab:baris-k-crypto}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Teks biasa (\texttt{encrypt}) atau teks Base64 (\texttt{decrypt}). \\
+\textbf{Proses} & \texttt{encrypt} mengenkripsi dengan AES-GCM dan menempelkan IV di depan hasil. \texttt{decrypt} memisahkan IV, lalu mendekripsi sekaligus memverifikasi tag keaslian. \\
+\textbf{Keluaran} & Teks Base64 terenkripsi, atau teks asli. Tag yang tidak cocok menyebabkan galat. \\ \midrule
+Baris 50 & Deklarasi \texttt{encrypt} yang mengimplementasikan \texttt{SecretCodec}. \\
+Baris 51 & Membuat \texttt{Cipher} dengan transformasi \texttt{AES/\allowbreak{}GCM/\allowbreak{}NoPadding}. \\
+Baris 52 & Inisialisasi mode enkripsi dengan kunci Keystore. IV acak dibuat otomatis oleh sistem. \\
+Baris 53 & \texttt{doFinal} mengenkripsi teks UTF-8 dan menambahkan tag autentikasi. \\
+Baris 54 & IV (12 byte) digabung di depan hasil enkripsi, lalu dikodekan Base64 tanpa pemisah baris. \\
+Baris 55--56 & Penutup fungsi dan baris kosong. \\
+Baris 57 & Deklarasi \texttt{decrypt}. \\
+Baris 58 & Teks Base64 didekode menjadi byte. \\
+Baris 59 & 12 byte pertama diambil sebagai IV. \\
+Baris 60 & Sisa byte adalah ciphertext beserta tag. \\
+Baris 61 & Membuat \texttt{Cipher} yang sama. \\
+Baris 62 & Inisialisasi mode dekripsi dengan \texttt{GCMParameterSpec(\allowbreak{}128, iv)}: tag 128 bit dan IV yang diambil tadi. \\
+Baris 63 & \texttt{doFinal} mendekripsi dan memverifikasi tag. Bila data diubah, galat dilempar. Hasilnya dikonversi ke \texttt{String}. \\
+Baris 64 & Kurung penutup fungsi. \\
+\end{longtable}
+

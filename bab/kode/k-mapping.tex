@@ -1,0 +1,23 @@
+\subsubsection{Pemetaan Kode Galat Login (LoginMapping)}\label{sec:k-mapping}
+\lstinputlisting[language=Kotlin,firstline=3,lastline=20,firstnumber=3,caption={Cuplikan \texttt{LoginMapping.kt} baris 3--20}]{kode/LoginMapping.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Pemetaan Kode Galat Login (LoginMapping)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemetaan Kode Galat Login (LoginMapping)}\label{tab:baris-k-mapping}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Kode hasil pengisian formulir portal, misalnya \texttt{HOST\_\allowbreak{}MISMATCH}. \\
+\textbf{Proses} & \texttt{fillErrorText} mengubah kode menjadi pesan ramah pengguna. \texttt{fillReportCode} memastikan hanya kode yang dikenal server yang boleh dilaporkan. \\
+\textbf{Keluaran} & Teks pesan, atau kode laporan yang sah (selain itu \texttt{OTHER}). \\ \midrule
+Baris 3 & Komentar: pesan untuk pengguna dari kode hasil. \\
+Baris 4 & Deklarasi \texttt{fillErrorText} memakai ekspresi \texttt{when}. \\
+Baris 5--6 & \texttt{TIMEOUT} dan \texttt{LOAD\_\allowbreak{}FAILED}: halaman tidak bisa dibuka, periksa WiFi. \\
+Baris 7--8 & \texttt{HOST\_\allowbreak{}MISMATCH}: halaman dialihkan ke alamat lain, login dibatalkan demi keamanan. \\
+Baris 9--10 & \texttt{NO\_\allowbreak{}USER\_\allowbreak{}FIELD} dan \texttt{NO\_\allowbreak{}SUBMIT}: bentuk halaman tidak dikenali. \\
+Baris 11--12 & Kode lain: pesan umum yang menyertakan kodenya, lalu penutup fungsi. \\
+Baris 13--14 & Baris kosong dan komentar: hanya kode yang ada di daftar server yang boleh dilaporkan. \\
+Baris 15 & Deklarasi \texttt{fillReportCode}. \\
+Baris 16--17 & Lima kode yang dikenal diteruskan apa adanya. \\
+Baris 18--19 & Baris kosong dan cabang \texttt{else} yang mengembalikan \texttt{OTHER}. \\
+Baris 20 & Kurung penutup fungsi. \\
+\end{longtable}
+

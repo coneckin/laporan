@@ -1,0 +1,20 @@
+\subsubsection{Fungsi normalizeHost}\label{sec:k-normalize}
+\lstinputlisting[language=Kotlin,firstline=25,lastline=36,firstnumber=25,caption={Cuplikan \texttt{Models.kt} baris 25--36}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Fungsi normalizeHost]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Fungsi normalizeHost}\label{tab:baris-k-normalize}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Teks bebas dari pengguna, misalnya \texttt{http:/\allowbreak{}/\allowbreak{}YPBPI.\allowbreak{}hotspot/\allowbreak{}login}. \\
+\textbf{Proses} & Menghapus spasi, menyeragamkan huruf kecil, membuang skema, jalur, dan query, lalu mencocokkan hasilnya dengan pola host yang sah. \\
+\textbf{Keluaran} & Host bersih seperti \texttt{ypbpi.\allowbreak{}hotspot}, atau null bila bentuknya tidak valid. \\ \midrule
+Baris 25--29 & Komentar dokumentasi: contoh masukan dan keluaran serta syarat null. \\
+Baris 30 & Deklarasi fungsi. Tipe kembalian \texttt{String?} berarti null menandai masukan tidak valid. \\
+Baris 31 & \texttt{trim(\allowbreak{}).\allowbreak{}lowercase(\allowbreak{})} membuang spasi di tepi dan menyeragamkan huruf kecil. \\
+Baris 32 & Membuang awalan \texttt{http:/\allowbreak{}/\allowbreak{}} dan \texttt{https:/\allowbreak{}/\allowbreak{}}. \\
+Baris 33 & \texttt{substringBefore(\allowbreak{}"/\allowbreak{}")} lalu \texttt{substringBefore(\allowbreak{}"?")} memotong jalur dan query, sehingga hanya host yang tersisa. \\
+Baris 34 & Pola regex: hanya huruf kecil, angka, titik, dan tanda minus, tidak boleh diawali atau diakhiri titik atau minus. Karakter seperti \texttt{@} dan \texttt{:} tidak lolos, sehingga trik kredensial dan nomor port ditolak. \\
+Baris 35 & Jika cocok, kembalikan \texttt{h}. Jika tidak, kembalikan null. \\
+Baris 36 & Kurung penutup fungsi. \\
+\end{longtable}
+

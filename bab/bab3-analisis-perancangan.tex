@@ -1,27 +1,201 @@
 \chapter{Analisis dan Perancangan Sistem}
+\setcounter{page}{1}
 
-\section{Arsitektur Sistem Terintegrasi}
-Ekosistem Coneckin menerapkan arsitektur tiga lapis yang saling terhubung melalui protokol HTTPS:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Klien Android (\texttt{coneckin/app}):} Menyimpan kredensial akun terenkripsi lokal (AES-256 GCM), menjalankan deteksi portal dan otomasi login di latar belakang melalui WebView dengan validasi host ketat, menyediakan \textit{Quick Settings Tile} (\texttt{LoginTileService}), kunci perangkat (\texttt{AppLock}), serta menyinkronkan direktori portal dan konfigurasi versi dari server API.
-  \item \textbf{Layanan Server API (\texttt{coneckin/server}):} Berjalan pada Node.js dengan Express 5 di hosting Alwaysdata (\url{https://panlink.alwaysdata.net}) dan basis data MongoDB (\texttt{coneckin\_db}). Lapisan logika murni (\texttt{lib.js}) dan definisi aplikasi (\texttt{app.js}) dipisahkan dari \textit{bootstrap} jaringan (\texttt{server.js}) agar seluruh endpoint dapat diuji secara terisolasi.
-  \item \textbf{Antarmuka Web (\texttt{coneckin.github.io}):} Halaman statis berbasis ES6 Module (konvensi Croot.js) di GitHub Pages yang mengonsumsi endpoint publik \texttt{GET /config}, \texttt{GET /portals}, dan \texttt{GET /health}, sekaligus menautkan tombol unduhan langsung ke aset \texttt{coneckin.apk} pada GitHub Releases terbaru.
-\end{enumerate}
+\section{Analisis}
+\subsection{Analisis Kebutuhan Fungsional}
+Kebutuhan fungsional diturunkan dari fitur yang ada pada kode aplikasi dan server. Tabel~\ref{tab:kf} memetakan setiap kebutuhan ke \textit{use case} pada Gambar~\ref{fig:usecase} dan ke berkas kode yang mengimplementasikannya.
 
-\section{Perancangan Hybrid CRUD}
-\subsection{CRUD Lokal Android}
-Untuk melengkapi siklus CRUD pada penyimpanan akun lokal sekaligus menjaga agar logika bisnis dapat diuji pada JVM, fungsi pengelolaan akun dipecah ke dalam modul \texttt{AccountRepository} dan \texttt{AccountOps} di atas lapisan penyimpanan terenkripsi \texttt{AccountStore} dan \texttt{CryptoManager}:
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Create:} Menambahkan akun baru dengan validasi nama, username, password, dan normalisasi daftar alamat host portal.
-  \item \textbf{Read:} Memuat daftar akun tersimpan, menentukan akun aktif terpilih, serta menampilkan daftar portal dari cache lokal atau server.
-  \item \textbf{Update (Fitur Baru Proyek 2):} Memungkinkan pengguna menyunting nama akun, kredensial, dan daftar portal pada akun yang sudah ada melalui dialog \textit{Ubah Akun} tanpa kehilangan status akun aktif.
-  \item \textbf{Delete:} Menghapus akun tertentu beserta penyesuaian otomatis pemilihan akun aktif bila akun yang dihapus sedang aktif.
-\end{itemize}
+\begin{table}[htbp]
+\centering
+\caption{Kebutuhan Fungsional Sistem Coneckin}
+\label{tab:kf}
+\small
+\begin{tabular}{@{}p{1.3cm}p{5.2cm}p{1.6cm}p{4.8cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Kebutuhan} & \textbf{Use Case} & \textbf{Implementasi Utama} \\
+\midrule
+KF-01 & Sistem menambah akun beserta alamat portal setelah isian divalidasi. & UC-01 & \texttt{check\allowbreak{}Account\allowbreak{}Input}, \texttt{withAccount} \\
+KF-02 & Sistem menampilkan daftar akun dan menentukan akun aktif. & UC-02 & \texttt{Account\allowbreak{}Repository.load}, \texttt{activeAccount} \\
+KF-03 & Sistem mengubah nama, kredensial, dan daftar portal sebuah akun tanpa menghapusnya. & UC-03 & \texttt{check\allowbreak{}Edit\allowbreak{}Account\allowbreak{}Input}, \texttt{with\allowbreak{}Updated\allowbreak{}Account} \\
+KF-04 & Sistem menghapus akun beserta semua portalnya. & UC-04 & \texttt{withoutAccount} \\
+KF-05 & Sistem melakukan login portal otomatis dengan satu ketukan. & UC-05 & \texttt{Portal\allowbreak{}Login.run}, \texttt{pickPortal} \\
+KF-06 & Sistem menyediakan login manual lewat WebView bila formulir tidak standar. & UC-06 & \texttt{Manual\allowbreak{}Login\allowbreak{}Screen} \\
+KF-07 & Sistem mengunci akses dengan PIN atau kunci perangkat. & UC-07 & \texttt{PinManager}, \texttt{AppLock} \\
+KF-08 & Sistem mengekspor cadangan terenkripsi kata sandi. & UC-08 & \texttt{Backup\allowbreak{}Crypto.encrypt} \\
+KF-09 & Sistem mengimpor cadangan dan menggabungkannya tanpa duplikat. & UC-09 & \texttt{Backup\allowbreak{}Crypto.decrypt}, \texttt{mergeImported} \\
+KF-10 & Sistem memperbarui aplikasi dari rilis resmi. & UC-10 & \texttt{AppUpdater}, \texttt{UpdatePolicy} \\
+KF-11 & Sistem mengirim laporan masalah anonim bila pengguna mengizinkan. & UC-11 & \texttt{Reporter}, \texttt{ReportQueue} \\
+KF-12 & Server menyediakan direktori portal dan konfigurasi secara publik. & UC-12 & \texttt{GET /portals}, \texttt{GET /config} \\
+KF-13 & Admin menambah, mengubah, dan menghapus portal. & UC-13 & \texttt{POST}, \texttt{PUT}, \texttt{DELETE /\allowbreak{}portals} \\
+KF-14 & Admin mengubah pengumuman dan versi minimum aplikasi. & UC-14 & \texttt{PUT /config} \\
+KF-15 & Admin melihat rekap dan menghapus laporan masalah. & UC-15 & \texttt{GET /reports}, \texttt{DELETE /\allowbreak{}reports/\allowbreak{}:id} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{CRUD Server API (\texttt{coneckin\_db})}
-Basis data \texttt{coneckin\_db} terdiri atas tiga koleksi utama: \texttt{portals} (indeks unik pada field \texttt{host}, data awal \texttt{ULBI — ypbpi.hotspot}), \texttt{app\_config} (dokumen tunggal \texttt{\_id: "main"}), dan \texttt{reports} (indeks TTL otomatis 90 hari atau 7.776.000 detik dengan batas maksimum 20.000 dokumen). Daftar lengkap rancangan endpoint disajikan pada Tabel~\ref{tab:endpoints}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=0.82\textheight,keepaspectratio]{images/usecase.png}
+  \caption{\textit{Use Case Diagram} Sistem Coneckin}
+  \label{fig:usecase}
+\end{figure}
 
-\begin{table}[H]
+Skenario empat \textit{use case} utama diuraikan pada Tabel~\ref{tab:uc01} sampai Tabel~\ref{tab:uc09}.
+
+\begin{table}[htbp]
+\centering
+\caption{Skenario Use Case UC-01 Tambah Akun dan Portal}
+\label{tab:uc01}
+\small
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}@{}}
+\toprule
+Aktor & Pengguna. \\
+Prasyarat & Aplikasi terbuka pada layar beranda. \\
+Alur normal & 1) Pengguna menekan tombol tambah. 2) Pengguna mengisi nama, username, kata sandi, dan alamat portal. 3) Pengguna menekan simpan. 4) Sistem memeriksa isian (\texttt{check\allowbreak{}Account\allowbreak{}Input}). 5) Sistem memeriksa duplikat (\texttt{find\allowbreak{}Account\allowbreak{}Conflict}). 6) Sistem menambah akun dan portal (\texttt{withAccount}) lalu menyimpannya terenkripsi. 7) Layar kembali ke beranda dan akun baru menjadi akun aktif. \\
+Alur alternatif & Isian kosong: sistem menampilkan pesan agar isian dilengkapi. Alamat portal tidak valid: sistem menampilkan pesan alamat tidak valid. Nama atau isi duplikat: sistem menolak dan menampilkan pesan duplikat. \\
+Hasil & Akun tersimpan terenkripsi AES-256 GCM dan siap dipakai untuk login. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Skenario Use Case UC-03 Ubah Akun}
+\label{tab:uc03}
+\small
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}@{}}
+\toprule
+Aktor & Pengguna. \\
+Prasyarat & Sedikitnya satu akun tersimpan. \\
+Alur normal & 1) Pengguna menekan ikon sunting pada kartu akun. 2) Sistem membuka layar Ubah Akun dengan isian terisi data lama. 3) Pengguna mengubah data lalu menyimpan. 4) Sistem memeriksa isian (\texttt{check\allowbreak{}Edit\allowbreak{}Account\allowbreak{}Input}) dan duplikat dengan akun lain (\texttt{find\allowbreak{}Account\allowbreak{}Conflict}). 5) Sistem mengganti data (\texttt{with\allowbreak{}Updated\allowbreak{}Account}) dan menyimpannya terenkripsi. 6) Layar kembali ke beranda. \\
+Alur alternatif & Isian kosong, host tidak valid, atau bentrok dengan akun lain: sistem menampilkan pesan dan data lama tidak berubah. \\
+Hasil & ID akun dan status akun aktif tetap, data baru tersimpan. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Skenario Use Case UC-05 Login Satu Ketukan}
+\label{tab:uc05}
+\small
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}@{}}
+\toprule
+Aktor & Pengguna. \\
+Prasyarat & Perangkat tersambung ke WiFi kampus dan akun sudah tersimpan. \\
+Alur normal & 1) Pengguna menekan tombol sambungkan atau Quick Settings Tile. 2) Sistem mencari jaringan WiFi dan memeriksa koneksi. 3) Sistem mengenali portal dari alamat pengalihan dan memilih akun (\texttt{pickPortal}). 4) Sistem membuka halaman login di WebView dan mengisi formulir. 5) Sistem memeriksa koneksi hingga 10 kali tiap 2 detik. 6) Sistem menampilkan pesan tersambung. \\
+Alur alternatif & WiFi mati: pesan agar menyambungkan WiFi. Sudah online: pesan sudah tersambung. Portal belum terdaftar atau halaman dialihkan ke host lain: login dibatalkan dengan pesan, dan laporan masalah ditawarkan. Batas waktu 10 kali habis: pesan login belum berhasil. \\
+Hasil & Internet aktif tanpa mengetik kredensial manual. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Skenario Use Case UC-09 Impor Cadangan}
+\label{tab:uc09}
+\small
+\begin{tabular}{@{}p{3.0cm}p{10.2cm}@{}}
+\toprule
+Aktor & Pengguna. \\
+Prasyarat & Pengguna memiliki berkas cadangan dan kata sandinya. \\
+Alur normal & 1) Pengguna memilih berkas cadangan. 2) Sistem memeriksa format (\texttt{Backup\allowbreak{}Crypto.inspect}). 3) Untuk berkas terenkripsi, pengguna memasukkan kata sandi. 4) Sistem mendekripsi (\texttt{Backup\allowbreak{}Crypto.decrypt}). 5) Sistem menggabungkan data (\texttt{mergeImported}), melewati akun duplikat, dan memberi ID baru. 6) Sistem menyimpan dan menampilkan jumlah akun yang ditambahkan. \\
+Alur alternatif & Berkas rusak atau terlalu besar: pesan format tidak valid. Kata sandi salah atau data diubah: pesan kata sandi salah. \\
+Hasil & Akun dari cadangan tergabung tanpa duplikat. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analisis Kebutuhan Non-Fungsional}
+Tabel~\ref{tab:knf} merangkum kebutuhan non-fungsional beserta nilai yang diverifikasi pada kode dan hasil build.
+
+\begin{table}[htbp]
+\centering
+\caption{Kebutuhan Non-Fungsional Sistem Coneckin}
+\label{tab:knf}
+\small
+\begin{tabular}{@{}p{1.4cm}p{2.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Aspek} & \textbf{Kebutuhan dan Nilai} \\
+\midrule
+KNF-01 & Keamanan data & Kredensial dienkripsi AES-256 GCM dengan kunci di Android Keystore. Pencadangan cloud (\texttt{allowBackup}) dinonaktifkan. \\
+KNF-02 & Keamanan akses & PIN disimpan sebagai hash PBKDF2 (100.000 iterasi, salt 16 byte). Lima kali salah mengunci 30 detik. \\
+KNF-03 & Keamanan cadangan & Kata sandi cadangan minimal 6 karakter. Kunci diturunkan dengan PBKDF2, salt 16 byte dan IV 12 byte acak tiap ekspor. \\
+KNF-04 & Keamanan server & Endpoint tulis memerlukan token admin dengan perbandingan waktu konstan. Batas laju: baca 120 per menit, tulis laporan 10 per jam, admin 60 per menit. Badan permintaan maksimal 4 kB. \\
+KNF-05 & Kompatibilitas & Android 10 (API 29) ke atas. \\
+KNF-06 & Ukuran & APK rilis dengan R8 berukuran 2.444.848 byte (sekitar 2,33 MiB). \\
+KNF-07 & Keandalan login & Pemeriksaan koneksi hingga 10 kali tiap 2 detik, lalu gagal dengan pesan yang jelas. \\
+KNF-08 & Privasi & Laporan masalah bersifat opt-in, anonim, dan hanya berisi kode galat tetap tanpa teks bebas. Data laporan terhapus otomatis setelah 90 hari. \\
+KNF-09 & Kemudahan uji & Logika murni dipisah dari Android sehingga dapat diuji di JVM dengan \textit{line coverage} $\geq 80\%$. \\
+KNF-10 & Lisensi & Kode dirilis di bawah GPL v3. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Perancangan}
+\subsection{Struktur Menu}
+Aplikasi memakai satu aktivitas dengan lima layar yang didefinisikan pada \texttt{enum class Screen} di \texttt{Main\allowbreak{}Activity.kt}: \texttt{HOME}, \texttt{ADD}, \texttt{EDIT}, \texttt{SETTINGS}, dan \texttt{MANUAL}. Hierarki menu pada Gambar~\ref{fig:menu} disusun dari layar-layar tersebut.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/menu.png}
+  \caption{Struktur Menu Aplikasi Coneckin}
+  \label{fig:menu}
+\end{figure}
+
+\subsection{Antarmuka}
+Antarmuka dibangun dengan Jetpack Compose. Tabel~\ref{tab:antarmuka} menjelaskan isi tiap layar, dan Gambar~\ref{fig:antarmuka} menampilkan empat layar utama hasil implementasi pada ponsel.
+
+\begin{table}[htbp]
+\centering
+\caption{Rancangan Antarmuka Layar Aplikasi}
+\label{tab:antarmuka}
+\small
+\begin{tabular}{@{}p{2.6cm}p{10.2cm}@{}}
+\toprule
+\textbf{Layar} & \textbf{Komponen dan Fungsi} \\
+\midrule
+Beranda (\texttt{HOME}) & Tanpa akun: teks ``Belum ada akun'', tombol ``Tambah akun'', dan tautan ``Impor dari cadangan'' (\texttt{EmptyState}). Dengan akun: tombol besar ``Login WiFi'' dengan keterangan ``Masuk sebagai'' nama akun aktif (\texttt{LoginSection}), panel status hasil login (\texttt{StatusPanel}), dan daftar ``Akun tersimpan'' dengan tombol ``Tambah''. Setiap kartu akun (\texttt{AccountItem}) memiliki pilihan akun aktif, ikon pensil untuk ubah, dan ikon tempat sampah untuk hapus. \\
+Tambah Akun (\texttt{ADD}) & Isian Alamat login WiFi (dengan tautan ``Cara melihat alamat login WiFi''), Nama akun, Username, dan Password (dengan ikon tampil atau sembunyikan), serta tombol ``Simpan''. Menyimpan memicu validasi dan pemeriksaan duplikat. \\
+Ubah Akun (\texttt{EDIT}) & Isian yang sama dengan data lama terisi dan tombol ``Simpan perubahan''. Alamat login dapat lebih dari satu, dipisah koma atau baris baru. \\
+Pengaturan (\texttt{SETTINGS}) & Kartu ``PIN keamanan'' (Buat PIN atau Ubah PIN), ``Notifikasi portal otomatis'' (saklar), ``Bantu perbaiki aplikasi'' (saklar laporan opt-in dan tautan ``Lihat contoh data''), ``Pembaruan aplikasi'' (versi saat ini dan terbaru, tombol ``Cek pembaruan'' yang juga memperbarui direktori portal dan konfigurasi dari server), ``Pindah perangkat'' (Ekspor dan Impor cadangan), dan ``Pengaturan WiFi''. \\
+Login Manual (\texttt{MANUAL}) & Layar ``Halaman portal'' berisi WebView dengan tombol ``Selesai'', dipakai ketika login otomatis gagal pada portal yang dikenali. Layar ini memerlukan jaringan WiFi kampus sehingga tidak disertai tangkapan layar. \\
+Dialog & ``PIN Keamanan'' (PIN 4--6 digit dan konfirmasi), ``Verifikasi Keamanan'' (PIN, kunci layar atau sidik jari, ``Lupa PIN?''), ``Hapus akun?'', ``Kata sandi cadangan'', dan ``Buka file cadangan''. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \setlength{\ponselw}{0.225\textwidth}
+  \ponsel{images/app-kosong.jpg}{(a) Beranda tanpa akun}\hfill
+  \ponsel{images/app-home.jpg}{(b) Beranda dengan akun}\hfill
+  \ponsel{images/app-ubah-akun.jpg}{(c) Ubah akun}\hfill
+  \ponsel{images/app-pengaturan.jpg}{(d) Pengaturan}
+  \caption{Antarmuka Utama Aplikasi Coneckin pada Ponsel}
+  \label{fig:antarmuka}
+\end{figure}
+
+\subsection{Struktur Database}
+Aplikasi memakai dua penyimpanan. Di perangkat, seluruh akun disimpan sebagai satu dokumen JSON terenkripsi pada SharedPreferences. Strukturnya adalah tiga kelas pada Gambar~\ref{fig:erd-lokal}. Di server, basis data MongoDB \texttt{coneckin\_\allowbreak{}db} berisi tiga koleksi pada Gambar~\ref{fig:erd-server}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/erd_lokal.png}
+  \caption{Struktur Data Lokal Aplikasi Android}
+  \label{fig:erd-lokal}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/erd_server.png}
+  \caption{Struktur Koleksi Basis Data Server (\texttt{coneckin\_\allowbreak{}db})}
+  \label{fig:erd-server}
+\end{figure}
+
+Basis data \texttt{coneckin\_\allowbreak{}db} terdiri atas tiga koleksi utama: \texttt{portals} (indeks unik pada field \texttt{host}, data awal \texttt{ULBI — ypbpi.hotspot}), \texttt{app\_\allowbreak{}config} (dokumen tunggal \texttt{\_\allowbreak{}id: "main"}), dan \texttt{reports} (indeks TTL otomatis 90 hari atau 7.776.000 detik dengan batas maksimum 20.000 dokumen). Daftar lengkap rancangan endpoint disajikan pada Tabel~\ref{tab:endpoints}.
+
+\begin{table}[htbp]
 \centering
 \caption{Rancangan Endpoint REST API Server Coneckin}
 \label{tab:endpoints}
@@ -36,7 +210,7 @@ GET & \texttt{/portals} & Publik + CORS & Mengambil daftar portal terverifikasi 
 POST & \texttt{/portals} & Admin (Bearer) & Menambahkan entri portal kampus baru (menolak duplikat \texttt{409}). \\
 PUT & \texttt{/portals/:host} & Admin (Bearer) & Memperbarui nama kampus dan/atau status \texttt{verified}. \\
 DELETE & \texttt{/portals/:host} & Admin (Bearer) & Menghapus portal kampus berdasarkan \texttt{host}. \\
-GET & \texttt{/config} & Publik + CORS & Versi rilis terbaru GitHub (cache 10 menit), URL APK, \texttt{minSupportedCode}, dan pengumuman. \\
+GET & \texttt{/config} & Publik + CORS & Versi rilis terbaru GitHub (cache 10 menit), URL APK, \texttt{min\allowbreak{}Supported\allowbreak{}Code}, dan pengumuman. \\
 PUT & \texttt{/config} & Admin (Bearer) & Memperbarui pesan pengumuman dan versi minimum (\textit{upsert}). \\
 POST & \texttt{/reports} & Publik (ketat) & Mengirim laporan gangguan anonim tervalidasi (\textit{opt-in}). \\
 GET & \texttt{/reports} & Admin (Bearer) & Membaca daftar laporan beserta ringkasan per kode dan host dengan filter \texttt{host}, \texttt{code}, \texttt{limit}. \\
@@ -45,12 +219,63 @@ DELETE & \texttt{/reports/:id} & Admin (Bearer) & Menghapus laporan spesifik ber
 \end{tabular}
 \end{table}
 
+\subsection{Logika Fungsi dan Algoritma}
+Tiga proses utama digambarkan sebagai diagram. Gambar~\ref{fig:act-login} adalah \textit{activity diagram} login satu ketukan, mengikuti fungsi \texttt{Portal\allowbreak{}Login.run}. Gambar~\ref{fig:act-ubah} adalah \textit{activity diagram} Ubah Akun (Update pada CRUD lokal). Gambar~\ref{fig:flow-pin} adalah \textit{flowchart} fungsi \texttt{verifyPin}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=0.80\textheight,keepaspectratio]{images/act_login.png}
+  \caption{\textit{Activity Diagram} Login Satu Ketukan}
+  \label{fig:act-login}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/act_ubah.png}
+  \caption{\textit{Activity Diagram} Ubah Akun}
+  \label{fig:act-ubah}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/flow_pin.png}
+  \caption{\textit{Flowchart} Verifikasi PIN (\texttt{verifyPin})}
+  \label{fig:flow-pin}
+\end{figure}
+
+Operasi CRUD lokal memakai fungsi murni pada \texttt{Models.kt} seperti pada Tabel~\ref{tab:crud-lokal}. Setiap fungsi tidak mengubah objek lama, tetapi mengembalikan \texttt{AppData} baru yang kemudian disimpan terenkripsi oleh \texttt{Account\allowbreak{}Repository}.
+
+\begin{table}[htbp]
+\centering
+\caption{Pemetaan Operasi CRUD Lokal ke Fungsi}
+\label{tab:crud-lokal}
+\small
+\begin{tabular}{@{}p{2.2cm}p{4.6cm}p{6.4cm}@{}}
+\toprule
+\textbf{Operasi} & \textbf{Fungsi} & \textbf{Perilaku} \\
+\midrule
+Create & \texttt{withAccount} & Menambah akun dan portal, menjadikannya akun aktif. \\
+Read & \texttt{Account\allowbreak{}Repository.load}, \texttt{activeAccount}, \texttt{pickPortal} & Memuat data terdekripsi, menentukan akun aktif dan portal untuk login. \\
+Update & \texttt{with\allowbreak{}Updated\allowbreak{}Account} & Mengganti data akun dan seluruh portalnya, ID tetap. \\
+Delete & \texttt{withoutAccount} & Menghapus akun dan portalnya, akun aktif direset bila perlu. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Arsitektur Sistem Terintegrasi}
+Ekosistem Coneckin menerapkan arsitektur tiga lapis yang saling terhubung melalui protokol HTTPS:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Klien Android (\texttt{coneckin/app}):} Menyimpan kredensial akun terenkripsi lokal (AES-256 GCM), menjalankan deteksi portal dan otomasi login di latar belakang melalui WebView dengan validasi host ketat, menyediakan \textit{Quick Settings Tile} (\texttt{Login\allowbreak{}Tile\allowbreak{}Service}), kunci perangkat (\texttt{AppLock}), serta menyinkronkan direktori portal dan konfigurasi versi dari server API.
+  \item \textbf{Layanan Server API (\texttt{coneckin/\allowbreak{}server}):} Berjalan pada Node.js dengan Express 5 di hosting Alwaysdata (\url{https://panlink.alwaysdata.net}) dan basis data MongoDB (\texttt{coneckin\_\allowbreak{}db}). Lapisan logika murni (\texttt{lib.js}) dan definisi aplikasi (\texttt{app.js}) dipisahkan dari \textit{bootstrap} jaringan (\texttt{server.js}) agar seluruh endpoint dapat diuji secara terisolasi.
+  \item \textbf{Antarmuka Web (\texttt{coneckin.github.io}):} Halaman statis berbasis ES6 Module (konvensi Croot.js) di GitHub Pages yang mengonsumsi endpoint publik \texttt{GET /config}, \texttt{GET /portals}, dan \texttt{GET /health}, sekaligus menautkan tombol unduhan langsung ke aset \texttt{coneckin.apk} pada GitHub Releases terbaru.
+\end{enumerate}
+
 \section{Perancangan Keamanan dan Privasi}
 Desain keamanan diterapkan secara berlapis di seluruh komponen:
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Enkripsi Kredensial Lokal:} Setiap operasi simpan pada \texttt{CryptoManager} menghasilkan IV acak baru pada mode AES-256 GCM menggunakan kunci \texttt{coneckin\_master\_key} di \texttt{AndroidKeyStore}. Pencadangan cloud (\texttt{allowBackup}) dan akses file lokal WebView dinonaktifkan.
-  \item \textbf{Verifikasi Host Ketat:} Penyuntikan kredensial otomatis hanya diizinkan apabila host halaman login yang dimuat cocok persis dengan host yang telah didaftarkan pengguna (\texttt{PortalSelection} dan \texttt{LoginMapping}).
-  \item \textbf{Otorisasi Admin Aman Waktu-Konstan:} Middleware \texttt{requireAdmin} pada \texttt{server/lib.js} membandingkan token \texttt{Authorization: Bearer} terhadap \texttt{ADMIN\_TOKEN} menggunakan \texttt{crypto.timingSafeEqual} atas digest SHA-256 sehingga panjang token tidak bocor melalui serangan \textit{timing}.
+  \item \textbf{Enkripsi Kredensial Lokal:} Setiap operasi simpan pada \texttt{CryptoManager} menghasilkan IV acak baru pada mode AES-256 GCM menggunakan kunci \texttt{coneckin\_\allowbreak{}master\_\allowbreak{}key} di \texttt{Android\allowbreak{}Key\allowbreak{}Store}. Pencadangan cloud (\texttt{allowBackup}) dan akses file lokal WebView dinonaktifkan.
+  \item \textbf{Verifikasi Host Ketat:} Penyuntikan kredensial otomatis hanya diizinkan apabila host halaman login yang dimuat cocok persis dengan host yang telah didaftarkan pengguna (\texttt{Portal\allowbreak{}Selection} dan \texttt{LoginMapping}).
+  \item \textbf{Otorisasi Admin Aman Waktu-Konstan:} Middleware \texttt{requireAdmin} pada \texttt{server/lib.js} membandingkan token \texttt{Authorization: Bearer} terhadap \texttt{ADMIN\_\allowbreak{}TOKEN} menggunakan \texttt{crypto.timing\allowbreak{}Safe\allowbreak{}Equal} atas digest SHA-256 sehingga panjang token tidak bocor melalui serangan \textit{timing}.
   \item \textbf{Perlindungan Abuse dan Privasi Log:} Pembatasan laju permintaan (\texttt{rateLimit}) dibedakan untuk baca (120/menit), tulis laporan (10/jam), dan admin (60/menit). Fungsi \texttt{redact()} menyamarkan URI MongoDB dari pesan galat sebelum dicetak ke log server.
   \item \textbf{Keamanan DOM Landing Page:} Seluruh pembaruan elemen pada \texttt{coneckin.github.io} menggunakan \texttt{textContent} dan \texttt{createElement} (tanpa \texttt{innerHTML}) untuk mencegah serangan XSS, serta memvalidasi agar tautan APK dari API hanya berasal dari prefiks rilis resmi \url{https://github.com/coneckin/coneckin/releases/}.
 \end{enumerate}
@@ -58,6 +283,6 @@ Desain keamanan diterapkan secara berlapis di seluruh komponen:
 \section{Perancangan Pipeline CI/CD}
 Repositori utama dilengkapi dua alur kerja GitHub Actions:
 \begin{itemize}[leftmargin=*]
-  \item \textbf{\texttt{release.yml} (Android):} Menjalankan \texttt{testDebugUnitTest}, membangkitkan laporan cakupan JaCoCo (\texttt{createDebugUnitTestCoverageReport}), memverifikasi ambang minimal 80\% melalui task \texttt{verifyLogicCoverage}, mengunggah artefak laporan cakupan, dan hanya bila seluruh pengujian lulus, membangun serta menerbitkan \texttt{coneckin.apk} dan \texttt{coneckin.aab} ke GitHub Releases.
+  \item \textbf{\texttt{release.yml} (Android):} Menjalankan \texttt{test\allowbreak{}Debug\allowbreak{}Unit\allowbreak{}Test}, membangkitkan laporan cakupan JaCoCo (\texttt{create\allowbreak{}Debug\allowbreak{}Unit\allowbreak{}Test\allowbreak{}Coverage\allowbreak{}Report}), memverifikasi ambang minimal 80\% melalui task \texttt{verify\allowbreak{}Logic\allowbreak{}Coverage}, mengunggah artefak laporan cakupan, dan hanya bila seluruh pengujian lulus, membangun serta menerbitkan \texttt{coneckin.apk} dan \texttt{coneckin.aab} ke GitHub Releases.
   \item \textbf{\texttt{server-test.yml} (Server API):} Memasang dependensi Node.js dan menjalankan \texttt{npm test} dengan bendera \texttt{--experimental-test-coverage --test-coverage-lines=80} pada setiap \textit{push} dan \textit{pull request} yang menyentuh direktori \texttt{server/}.
 \end{itemize}

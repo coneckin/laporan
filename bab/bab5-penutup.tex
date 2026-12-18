@@ -1,17 +1,21 @@
-\chapter{Penutup}
+\chapter{Kesimpulan dan Saran}
+\setcounter{page}{1}
 
 \section{Kesimpulan}
-Berdasarkan hasil pengembangan, pengujian, dan verifikasi produksi ekosistem Coneckin pada Proyek 2 ini, dapat disimpulkan beberapa hal utama:
+Berdasarkan analisis, dokumentasi, dan pengujian ekosistem Coneckin pada Proyek 2, dapat disimpulkan:
 \begin{enumerate}[leftmargin=*]
-  \item Arsitektur \textit{Hybrid CRUD} telah berhasil dilengkapi secara menyeluruh. Di sisi perangkat Android, fitur \textit{Ubah Akun}, validasi duplikasi, ekspor/impor cadangan terenkripsi AES-256 GCM (\texttt{BackupCrypto}), notifikasi portal otomatis (\texttt{PortalMonitor}), pembaruan dalam aplikasi terverifikasi sertifikat (\texttt{AppUpdater}), penguatan keamanan akses (PIN berbasis \texttt{PBKDF2WithHmacSHA256} dengan validasi input kosong, \textit{lockout}, pemulihan \textit{Lupa PIN} via kunci layar, verifikasi per sesi, \texttt{BIOMETRIC\_STRONG}, dan minifikasi R8 menghasilkan APK 2,32~MB) melengkapi operasi CRUD lokal di atas enkripsi \texttt{AndroidKeyStore}. Di sisi server, endpoint CRUD penuh untuk koleksi \texttt{portals}, \texttt{app\_config}, dan \texttt{reports} pada basis data \texttt{coneckin\_db} telah beroperasi di Alwaysdata dengan perlindungan autentikasi token admin berbasis SHA-256 \texttt{timingSafeEqual} serta CORS baca publik dan Dashboard Web Admin.
-  \item Penjaminan mutu berbasis pengujian otomatis mencapai 164 skenario lulus, terdiri atas 111 \textit{unit test} JVM Android dengan \textit{line coverage} 97,20\% (556/572 baris pada 65 kelas logika), 11 \textit{instrumented test} perangkat Android untuk \texttt{CryptoManager} dan \texttt{AccountStore}, serta 42 pengujian server Express dengan \textit{line coverage} 96,84\%. Ambang \textit{coverage} minimal 80\% telah ditegakkan otomatis pada pipeline CI/CD GitHub Actions sebelum rilis APK/AAB diterbitkan.
-  \item \textit{Landing page} berbasis konvensi modular Croot.js pada \url{https://coneckin.github.io/} telah aktif di GitHub Pages dan terintegrasi langsung dengan API produksi \url{https://panlink.alwaysdata.net} (status \texttt{ok: true, db: true}) serta rilis APK terbaru.
+  \item Alur aplikasi telah dianalisis dan didokumentasikan: 15 kebutuhan fungsional dan 10 kebutuhan non-fungsional, \textit{use case diagram}, skenario \textit{use case}, struktur menu, rancangan antarmuka, struktur basis data lokal dan server, serta \textit{activity diagram} dan \textit{flowchart} untuk logika fungsi utama.
+  \item Kode inti operasi CRUD lokal, keamanan PIN, cadangan terenkripsi, pemilihan portal, dan CRUD server telah dijelaskan baris demi baris dengan masukan, proses, dan keluaran. Modul pendukung dijelaskan ringkas.
+  \item Operasi CRUD dilengkapi pada dua sisi: Create, Read, Update (fitur Ubah Akun), dan Delete pada penyimpanan akun terenkripsi AES-256 GCM di perangkat, serta pada endpoint \texttt{/portals}, \texttt{/config}, dan \texttt{/reports} di server yang dilindungi token admin berwaktu konstan.
+  \item Pengujian otomatis mencapai 164 tes lulus: 111 unit test JVM Android dengan \textit{line coverage} 97,20\% (556/572 baris pada 65 kelas), 11 instrumented test pada ponsel fisik, dan 42 tes server dengan \textit{line coverage} 96,84\%. Sepuluh skenario fungsional dan keamanan juga lulus. Bukti \textit{code coverage} dilampirkan pada Lampiran~1.
+  \item Alur CI/CD GitHub Actions menegakkan ambang \textit{coverage} 80\% sebelum merilis APK dan AAB, dan hasilnya terverifikasi berjalan di lingkungan produksi.
 \end{enumerate}
 
 \section{Saran}
-Untuk pengembangan ekosistem Coneckin selanjutnya, beberapa hal yang disarankan antara lain:
+Untuk pengembangan selanjutnya, disarankan:
 \begin{enumerate}[leftmargin=*]
-  \item Menambahkan antarmuka web panel admin sederhana yang memanfaatkan endpoint CRUD berotorisasi \texttt{ADMIN\_TOKEN} untuk memverifikasi usulan portal kampus baru dan memantau ringkasan laporan gangguan.
-  \item Mengintegrasikan pengujian UI Jetpack Compose tambahan pada \textit{instrumented test} guna memverifikasi interaksi dialog tambah dan ubah akun secara otomatis pada berbagai ukuran layar.
-  \item Memperluas dukungan profil portal kampus lain melalui kontribusi direktori terbuka pada repositori Coneckin.
+  \item Menambah antarmuka web admin sederhana yang memanfaatkan endpoint CRUD berotorisasi untuk memverifikasi usulan portal dan memantau laporan gangguan.
+  \item Menambah pengujian UI Jetpack Compose pada lapisan instrumentasi untuk memverifikasi dialog tambah dan ubah akun pada berbagai ukuran layar.
+  \item Memperluas dukungan profil portal kampus lain melalui kontribusi direktori terbuka.
+  \item Menambah cakupan pengujian untuk kelas pembungkus HTTP pada \texttt{Remote.kt}, yang saat ini 63,0\% baris.
 \end{enumerate}

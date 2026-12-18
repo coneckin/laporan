@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.12, ranksep=0.45, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.1,0.04"];
+  edge [arrowhead=none, color="#666666"];
+  root [label="Coneckin", fillcolor="#4a6fa5", fontcolor=white];
+  home [label="Beranda (HOME)"]; add [label="Tambah Akun (ADD)"]; edit [label="Ubah Akun (EDIT)"]; set [label="Pengaturan (SETTINGS)"]; man [label="Login Manual (MANUAL)"];
+  root->home; root->add; root->edit; root->set; root->man;
+  h1 [label="Tombol Sambungkan"]; h2 [label="Daftar akun: pilih, ubah, hapus"]; h3 [label="Panel status dan banner info"]; h4 [label="Dialog pembaruan aplikasi"];
+  home->h1; home->h2; home->h3; home->h4;
+  s1 [label="Keamanan: PIN dan kunci perangkat"]; s2 [label="Notifikasi portal otomatis"]; s3 [label="Laporan masalah (opt-in)"]; s4 [label="Cadangan: ekspor dan impor"]; s5 [label="Direktori portal kampus"];
+  set->s1; set->s2; set->s3; set->s4; set->s5;
+  m1 [label="Halaman portal di WebView"]; man->m1;
+}

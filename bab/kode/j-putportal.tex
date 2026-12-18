@@ -1,0 +1,21 @@
+\subsubsection{Endpoint Update Portal (PUT /portals/:host)}\label{sec:j-putportal}
+\lstinputlisting[language=JavaScript,firstline=132,lastline=152,firstnumber=132,caption={Cuplikan \texttt{app.js} baris 132--152}]{kode/app.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Endpoint Update Portal (PUT /portals/:host)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Endpoint Update Portal (PUT /portals/:host)}\label{tab:baris-j-putportal}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Host pada alamat URL, JSON perubahan, dan token admin. \\
+\textbf{Proses} & Memvalidasi host dan perubahan, lalu memperbarui dokumen portal yang cocok dan mengembalikan hasil terbarunya. \\
+\textbf{Keluaran} & 200 \texttt{\{ ok: true, portal \}}, atau 400, 401, 404, 503. \\ \midrule
+Baris 132--134 & Komentar, rute \texttt{PUT /\allowbreak{}portals/\allowbreak{}:host} dengan \texttt{adminLimiter} dan \texttt{adminAuth}, awal \texttt{try}. \\
+Baris 135--136 & Host di URL dinormalkan. Jika tidak valid, respons 400 \texttt{host\_\allowbreak{}tidak\_\allowbreak{}valid}. \\
+Baris 137--138 & \texttt{parsePortalUpdate}. Jika null, respons 400 \texttt{data\_\allowbreak{}tidak\_\allowbreak{}valid}. \\
+Baris 139--140 & Mengambil basis data. Jika null, respons 503. \\
+Baris 141 & Baris kosong. \\
+Baris 142--146 & \texttt{findOneAndUpdate} mencari \texttt{\{ host \}}, menerapkan \texttt{\$set: patch}, meminta dokumen sesudah perubahan, dan memproyeksikan field aman. \\
+Baris 147 & Jika tidak ada dokumen yang cocok, respons 404 \texttt{tidak\_\allowbreak{}ditemukan}. \\
+Baris 148 & Mengirim portal hasil pembaruan. \\
+Baris 149--152 & \texttt{catch} meneruskan galat, lalu penutup rute. \\
+\end{longtable}
+

@@ -14,10 +14,12 @@ laporan/
 ├── bab/
 │   ├── halaman-depan.tex               # Cover, Abstrak ID/EN, Kata Pengantar
 │   ├── bab1-pendahuluan.tex            # Latar belakang, rumusan masalah, tujuan, ruang lingkup
-│   ├── bab2-tinjauan-pustaka.tex       # Captive portal, Hybrid CRUD, AES-GCM, Croot.js, CI/CD
-│   ├── bab3-analisis-perancangan.tex   # Arsitektur, rancangan CRUD, keamanan, & CI/CD
-│   ├── bab4-implementasi-pengujian.tex # Hasil implementasi, 128 tes (>95% coverage), & verifikasi live
-│   └── bab5-penutup.tex                # Kesimpulan & saran
+│   ├── bab2-landasan-teori.tex         # Landasan teori: captive portal, AES-GCM, Croot.js, UML, IPO
+│   ├── bab3-analisis-perancangan.tex   # Analisis fungsional/non-fungsional, use case, menu, ERD, activity & flowchart
+│   ├── bab4-implementasi-pengujian.tex # Kode baris demi baris (masukan/proses/keluaran), 164 tes, coverage
+│   ├── bab5-penutup.tex                # Kesimpulan & saran
+│   ├── lampiran.tex / glosarium.tex    # Lampiran coverage, tautan, CI/CD, glosarium
+│   └── kode/                           # 32 berkas penjelasan kode (dihasilkan)
 ├── images/                             # Folder gambar bukti & logo
 ├── main.tex                            # Dokumen utama LaTeX
 └── referensi.bib                       # Daftar pustaka BibTeX

@@ -1,0 +1,85 @@
+\clearpage
+\chapter*{GLOSARIUM}\label{lamp:glosarium}
+\addcontentsline{toc}{chapter}{GLOSARIUM}
+
+\section*{Glosarium Non Teknis}
+\begin{longtable}{@{}p{0.8cm}p{3.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{No} & \textbf{Istilah} & \textbf{Keterangan} \\ \midrule \endhead
+1 & Akun & Pasangan nama pengguna dan kata sandi milik pengguna untuk masuk ke jaringan WiFi kampus. \\
+2 & Cadangan & Salinan data akun yang disimpan di berkas terpisah untuk dipulihkan di kemudian hari. \\
+3 & Captive portal & Halaman web yang menahan akses internet sampai pengguna masuk dengan akun resmi. \\
+4 & Coverage & Ukuran berapa persen kode program yang ikut dijalankan saat pengujian. \\
+5 & Enkripsi & Pengacakan data dengan kunci rahasia sehingga hanya pemilik kunci yang dapat membacanya. \\
+6 & Hotspot & Titik akses WiFi tempat perangkat tersambung ke jaringan. \\
+7 & Kredensial & Data untuk membuktikan identitas, yaitu username dan kata sandi. \\
+8 & Portal & Halaman masuk jaringan WiFi suatu kampus, dikenali dari alamat hostnya. \\
+\bottomrule
+\end{longtable}
+
+\section*{Glosarium Teknis}
+\subsection*{Android dan Kotlin}
+\begin{longtable}{@{}p{0.8cm}p{3.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{No} & \textbf{Istilah} & \textbf{Keterangan} \\ \midrule \endhead
+1 & Jetpack Compose & Pustaka Android untuk membangun antarmuka dengan fungsi Kotlin. \\
+2 & Android Keystore & Penyimpanan kunci kriptografi sistem Android yang tidak mengeluarkan kunci dari perangkat. \\
+3 & SharedPreferences & Penyimpanan pasangan kunci dan nilai sederhana pada aplikasi Android. \\
+4 & WebView & Komponen Android untuk menampilkan halaman web di dalam aplikasi. \\
+5 & Quick Settings Tile & Tombol pintas pada panel pengaturan cepat Android. \\
+6 & data class & Kelas Kotlin untuk menyimpan data dengan salinan melalui \texttt{copy()}. \\
+7 & sealed class & Kelas Kotlin dengan himpunan subkelas terbatas, dipakai untuk hasil yang beragam seperti \texttt{PinCheck}. \\
+8 & Fungsi ekstensi & Fungsi yang ditambahkan pada kelas yang sudah ada tanpa mengubah kelas itu, misalnya \texttt{App\allowbreak{}Data.with\allowbreak{}Account}. \\
+9 & R8 & Alat yang mengecilkan dan mengaburkan kode saat membangun APK rilis. \\
+10 & APK dan AAB & Berkas pemasangan aplikasi Android dan paket yang diunggah ke toko aplikasi. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Keamanan}
+\begin{longtable}{@{}p{0.8cm}p{3.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{No} & \textbf{Istilah} & \textbf{Keterangan} \\ \midrule \endhead
+1 & AES-256 GCM & Enkripsi kunci 256 bit yang sekaligus memeriksa keaslian data lewat tag autentikasi. \\
+2 & IV (Initialization Vector) & Nilai acak yang membuat enkripsi data yang sama menghasilkan hasil berbeda. \\
+3 & Salt & Nilai acak yang ditambahkan sebelum menghitung hash agar hash PIN yang sama berbeda tiap perangkat. \\
+4 & PBKDF2 & Fungsi menurunkan kunci atau hash dari kata sandi dengan ribuan iterasi agar sulit ditebak. \\
+5 & Tag autentikasi & Nilai pemeriksa pada GCM. Bila data diubah, dekripsi gagal. \\
+6 & Bearer token & Token yang dikirim pada header \texttt{Authorization} untuk membuktikan hak akses admin. \\
+7 & timingSafeEqual & Perbandingan data dengan waktu tetap agar waktu proses tidak membocorkan isi. \\
+8 & CORS & Aturan peramban tentang situs mana yang boleh memanggil API. \\
+9 & Rate limit & Pembatasan jumlah permintaan per IP dalam jangka waktu tertentu. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Server dan Basis Data}
+\begin{longtable}{@{}p{0.8cm}p{3.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{No} & \textbf{Istilah} & \textbf{Keterangan} \\ \midrule \endhead
+1 & Express & Kerangka web Node.js untuk membangun API. \\
+2 & REST API & Gaya API yang memakai metode HTTP (GET, POST, PUT, DELETE) untuk operasi data. \\
+3 & MongoDB & Basis data dokumen yang menyimpan data berbentuk JSON dalam koleksi. \\
+4 & Koleksi & Kumpulan dokumen pada MongoDB, setara tabel pada basis data relasional. \\
+5 & Indeks unik & Aturan basis data yang menolak dua dokumen dengan nilai sama pada field tertentu. \\
+6 & TTL & Masa hidup dokumen. Dokumen dihapus otomatis setelah waktunya habis. \\
+7 & upsert & Perintah ubah yang membuat dokumen baru bila belum ada. \\
+8 & Middleware & Fungsi perantara yang memproses permintaan sebelum sampai ke penangan utama. \\
+9 & Kode status HTTP & Angka hasil permintaan, misalnya 200 berhasil, 400 data tidak valid, 401 tidak diizinkan, 404 tidak ditemukan, 409 bentrok. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Pengujian dan Pengiriman}
+\begin{longtable}{@{}p{0.8cm}p{3.6cm}p{9.2cm}@{}}
+\toprule
+\textbf{No} & \textbf{Istilah} & \textbf{Keterangan} \\ \midrule \endhead
+1 & Unit test & Pengujian satu fungsi kecil secara terpisah. \\
+2 & Instrumented test & Pengujian yang berjalan di perangkat Android untuk bagian yang bergantung pada sistem Android. \\
+3 & JUnit & Kerangka pengujian untuk Kotlin dan Java. \\
+4 & JaCoCo & Alat pengukur \textit{code coverage} untuk Java dan Kotlin. \\
+5 & Line coverage & Persentase baris kode yang dijalankan oleh pengujian. \\
+6 & CRUD & Create, Read, Update, Delete: empat operasi dasar pada data. \\
+7 & CI/CD & Alur otomatis untuk menguji dan merilis perangkat lunak setiap ada perubahan. \\
+8 & GitHub Actions & Layanan GitHub untuk menjalankan alur CI/CD. \\
+9 & Use case diagram & Diagram yang menggambarkan interaksi aktor dengan fungsi sistem. \\
+10 & Activity diagram & Diagram yang menggambarkan aliran aktivitas dan percabangan sebuah proses. \\
+\bottomrule
+\end{longtable}

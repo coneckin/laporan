@@ -1,0 +1,19 @@
+\subsubsection{Model Data Akun, Portal, dan AppData}\label{sec:k-model}
+\lstinputlisting[language=Kotlin,firstline=3,lastline=23,firstnumber=3,caption={Cuplikan \texttt{Models.kt} baris 3--23}]{kode/Models.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Model Data Akun, Portal, dan AppData]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Model Data Akun, Portal, dan AppData}\label{tab:baris-k-model}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Tidak ada (definisi struktur data). \\
+\textbf{Proses} & Mendefinisikan tiga kelas data tak berubah (immutable) yang menjadi dasar seluruh operasi CRUD lokal. \\
+\textbf{Keluaran} & Objek \texttt{AppData} yang memuat daftar akun, daftar portal, dan ID akun aktif. \\ \midrule
+Baris 3--8 & \texttt{Account} menyimpan satu akun: \texttt{id} (UUID), \texttt{name}, \texttt{username}, dan \texttt{password}. Semua properti \texttt{val}, sehingga objek tidak dapat diubah dan setiap perubahan menghasilkan salinan baru. \\
+Baris 9 & Baris kosong pemisah. \\
+Baris 10--13 & \texttt{Portal} memetakan satu alamat \texttt{host} ke pemilik akunnya lewat \texttt{accountId}. Hubungannya satu akun dapat memiliki banyak portal. \\
+Baris 14 & Baris kosong pemisah. \\
+Baris 15--19 & \texttt{AppData} adalah akar data. Nilai awal berupa daftar kosong dan \texttt{activeAccountId} bernilai null, sehingga instalasi baru tetap valid tanpa data. \\
+Baris 20--22 & \texttt{activeAccount(\allowbreak{})} mencari akun yang ID-nya sama dengan \texttt{activeAccountId}. Jika tidak ada, operator \texttt{?:} memakai akun pertama. Jika daftar kosong, hasilnya null. \\
+Baris 23 & Kurung penutup kelas \texttt{AppData}. \\
+\end{longtable}
+

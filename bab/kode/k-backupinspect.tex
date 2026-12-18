@@ -1,0 +1,19 @@
+\subsubsection{Inspeksi Berkas Cadangan (BackupCrypto.inspect)}\label{sec:k-backupinspect}
+\lstinputlisting[language=Kotlin,firstline=102,lastline=120,firstnumber=102,caption={Cuplikan \texttt{BackupCrypto.kt} baris 102--120}]{kode/BackupCrypto.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Inspeksi Berkas Cadangan (BackupCrypto.inspect)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Inspeksi Berkas Cadangan (BackupCrypto.inspect)}\label{tab:baris-k-backupinspect}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Isi berkas cadangan sebagai teks. \\
+\textbf{Proses} & Menolak berkas kosong atau terlalu besar, lalu menentukan apakah berkas terenkripsi, cadangan lama polos, atau tidak valid. \\
+\textbf{Keluaran} & \texttt{Encrypted}, \texttt{Plaintext(\allowbreak{}data)}, atau \texttt{Invalid}. \\ \midrule
+Baris 102 & Deklarasi \texttt{inspect}. \\
+Baris 103--105 & Teks kosong atau lebih dari 1 MiB (\texttt{MAX\_\allowbreak{}BACKUP\_\allowbreak{}BYTES}) ditolak. \\
+Baris 106 & Teks diurai menjadi JSON. Gagal berarti \texttt{Invalid}. \\
+Baris 107--113 & Jika field \texttt{format} bernilai \texttt{coneckin-backup}, amplop diperiksa: sah menjadi \texttt{Encrypted}, tidak sah menjadi \texttt{Invalid}. \\
+Baris 114 & Untuk format lain, dicoba urai sebagai cadangan lama tanpa enkripsi. \\
+Baris 115--119 & Berhasil menjadi \texttt{Plaintext}, gagal menjadi \texttt{Invalid}. \\
+Baris 120 & Kurung penutup fungsi. \\
+\end{longtable}
+

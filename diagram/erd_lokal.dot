@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.5, ranksep=0.9, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=plain];
+  edge [fontname="DejaVu Serif Condensed", fontsize=10, arrowsize=0.8];
+  appdata [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#4a6fa5"><font color="white"><b>AppData</b></font></td></tr><tr><td align="left">activeAccountId : String?</td></tr></table>>];
+  account [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#4a6fa5"><font color="white"><b>Account</b></font></td></tr><tr><td align="left"><u>id</u> : String (UUID)</td></tr><tr><td align="left">name : String</td></tr><tr><td align="left">username : String</td></tr><tr><td align="left">password : String</td></tr></table>>];
+  portal [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#4a6fa5"><font color="white"><b>Portal</b></font></td></tr><tr><td align="left"><u>host</u> : String</td></tr><tr><td align="left">accountId : String (FK)</td></tr></table>>];
+  appdata -> account [label="1 : N  accounts", arrowhead=crow];
+  account -> portal [label="1 : N  portals", arrowhead=crow];
+}

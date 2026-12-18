@@ -1,24 +1,24 @@
 % ---------- HALAMAN SAMPUL ----------
 \begin{titlepage}
 \begin{center}
-\textbf{\large LAPORAN PROYEK 2}\\[1.2cm]
+\textbf{\large LAPORAN PROYEK 2}\\[0.8cm]
 
-\textbf{\Large \MakeUppercase{\JudulLaporan}}\\[1.5cm]
+{\setstretch{1.15}\Large\bfseries\MakeUppercase{\JudulLaporan}\par}\vspace{0.9cm}
 
-\includegraphics[width=4.2cm]{images/logo-ulbi.png}\\[1.5cm]
+\includegraphics[width=4.2cm]{images/logo-ulbi.png}\\[1.0cm]
 
 Disusun untuk Memenuhi Tugas Mata Kuliah Proyek 2\\
-Program Studi \NamaProdi\\[1.5cm]
+Program Studi \NamaProdi\\[1.0cm]
 
 \textbf{Disusun Oleh:}\\[0.4cm]
 \begin{tabular}{ll}
 \NamaPenulisSatu & (\NimPenulisSatu) \\
 \NamaPenulisDua & (\NimPenulisDua) \\
-\end{tabular}\\[1.8cm]
+\end{tabular}\\[1.1cm]
 
 \textbf{Dosen Pembimbing:}\\
 \NamaDosenPembimbing\\
-NIDN/NIK: \NidnDosenPembimbing\\[2cm]
+NIK: \NidnDosenPembimbing\\[0.8cm]
 
 \vfill
 \textbf{\MakeUppercase{Program Studi \NamaProdi}}\\
@@ -29,30 +29,87 @@ NIDN/NIK: \NidnDosenPembimbing\\[2cm]
 \end{center}
 \end{titlepage}
 
+% ---------- LEMBAR PENGESAHAN ----------
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{LEMBAR PENGESAHAN}
+\begin{center}
+\textbf{\large LEMBAR PENGESAHAN}\\[0.8cm]
+{\setstretch{1.15}\textbf{\MakeUppercase{\JudulLaporan}}\par}\vspace{0.8cm}
+\NamaPenulisSatu\ (\NimPenulisSatu)\\
+\NamaPenulisDua\ (\NimPenulisDua)\\[0.8cm]
+\end{center}
+
+\begin{center}
+Laporan Proyek 2 ini telah diperiksa, disetujui, dan disidangkan\\
+di \KotaKampus, \makebox[1.8cm]{\dotfill}\ \makebox[3.2cm]{\dotfill}\ 2026
+\end{center}
+
+\vspace{0.6cm}
+\begin{center}
+\begin{tabular}{p{6.2cm}p{6.2cm}}
+Dosen Pembimbing & Koordinator Proyek 2 \\[2.2cm]
+\NamaDosenPembimbing & \NamaKoordinator \\
+NIK: \NidnDosenPembimbing & NIK: \NikKoordinator \\
+\end{tabular}
+
+\vspace{1cm}
+Menyetujui\\
+Ketua Program Studi \NamaProdi\\[2.2cm]
+\NamaKaprodi\\
+NIK: \NikKaprodi
+\end{center}
+\clearpage
+
+% ---------- SURAT PERNYATAAN TIDAK MELAKUKAN PLAGIARISME ----------
+\newcommand{\SuratPlagiarisme}[3]{%
+\begin{center}\textbf{SURAT PERNYATAAN TIDAK MELAKUKAN PLAGIARISME #3}\end{center}
+\noindent\begin{tabular}{@{}ll@{}}
+Nama & : #1 \\
+NPM & : #2 \\
+Program Studi & : \NamaProdi \\
+Judul & : \parbox[t]{9.5cm}{\setstretch{1.15}\JudulLaporan} \\
+\end{tabular}
+
+\vspace{0.4cm}
+\noindent Menyatakan bahwa:
+\begin{enumerate}[leftmargin=*]
+  \item Laporan Proyek 2 ini adalah asli dan belum pernah diajukan untuk memenuhi kelulusan Proyek 2 pada Program Studi \NamaProdi, baik di Universitas Logistik dan Bisnis Internasional (ULBI) maupun di perguruan tinggi lainnya.
+  \item Laporan Proyek 2 ini adalah hasil kerja saya sendiri, tanpa bantuan orang lain kecuali arahan pembimbing.
+  \item Dalam laporan ini tidak terdapat karya atau pendapat yang telah ditulis atau dipublikasikan orang lain, kecuali secara tertulis dengan jelas dicantumkan sebagai acuan dengan menyebutkan nama pengarang dan mencantumkannya dalam daftar pustaka.
+  \item Pernyataan ini saya buat dengan sesungguhnya. Apabila di kemudian hari terdapat penyimpangan atau ketidakbenaran dalam pernyataan ini, saya bersedia menerima sanksi akademik sesuai norma yang berlaku di perguruan tinggi.
+\end{enumerate}
+\vspace{0.6cm}
+\begin{flushright}
+\KotaKampus, \TanggalPengesahan\\
+Yang membuat pernyataan,\\[2cm]
+#1\\
+NPM: #2
+\end{flushright}
+\clearpage}
+\phantomsection\addcontentsline{toc}{chapter}{SURAT PERNYATAAN TIDAK MELAKUKAN PLAGIARISME}
+\SuratPlagiarisme{\NamaPenulisSatu}{\NimPenulisSatu}{I}
+\SuratPlagiarisme{\NamaPenulisDua}{\NimPenulisDua}{II}
+
 % ---------- ABSTRAK (INDONESIA) ----------
 \chapter*{ABSTRAK}
 \addcontentsline{toc}{chapter}{ABSTRAK}
+\begin{spacing}{1.15}
+Jaringan WiFi kampus umumnya memakai \textit{captive portal} yang mengharuskan pengguna memasukkan kredensial berulang kali setiap sesi terputus. Proyek 2 ini mendokumentasikan, melengkapi, dan menguji ekosistem \textbf{Coneckin}: aplikasi Android native (Kotlin dan Jetpack Compose), layanan API REST (Node.js Express 5 dan MongoDB), serta halaman panduan berbasis Croot.js. Dokumentasi mencakup analisis kebutuhan, perancangan (use case, activity diagram, struktur menu, antarmuka, dan basis data), serta penjelasan kode inti baris demi baris dengan masukan, proses, dan keluaran. Operasi \textit{Create}, \textit{Read}, \textit{Update}, dan \textit{Delete} dilengkapi pada penyimpanan akun terenkripsi AES-256 GCM di perangkat dan pada endpoint server yang dilindungi token admin berwaktu konstan. Pengujian meliputi 111 unit test JVM Android (\textit{line coverage} logika non-UI 97,20\%), 11 instrumented test pada ponsel fisik, dan 42 tes server (\textit{line coverage} 96,84\%), total 164 tes lulus, ditambah 10 skenario fungsional dan keamanan. Seluruh pengujian dijalankan dalam alur CI/CD GitHub Actions dengan ambang \textit{coverage} 80\% sebelum APK sekitar 2,33~MiB dirilis.
 
-Jaringan WiFi kampus umumnya menggunakan mekanisme \textit{captive portal} berbasis web yang mengharuskan pengguna memasukkan kredensial secara berulang setiap kali sesi terputus atau perangkat berpindah titik akses. Proyek 2 ini mengembangkan, melengkapi, dan memverifikasi ekosistem aplikasi \textbf{Coneckin} yang terdiri atas aplikasi Android native berbasis Kotlin dan Jetpack Compose, layanan API REST berbasis Node.js (Express 5) dan MongoDB (\texttt{coneckin\_db}), serta halaman panduan dan unduhan berbasis konvensi modular Croot.js pada GitHub Pages (\texttt{coneckin.github.io}).
-
-Penyempurnaan utama mencakup pemenuhan arsitektur \textit{Hybrid CRUD} secara utuh melalui penambahan fitur \textit{Ubah Akun}, validasi duplikasi akun, ekspor/impor cadangan terenkripsi AES-256 GCM (\texttt{BackupCrypto}), notifikasi deteksi portal otomatis (\texttt{PortalMonitor}), pembaruan di dalam aplikasi terverifikasi sertifikat (\texttt{AppUpdater}), penguatan keamanan akses lokal (\textit{PIN} berbasis PBKDF2WithHmacSHA256 dengan validasi form kosong, jeda penguncian 30 detik, pemulihan \textit{Lupa PIN} via kunci layar, verifikasi per sesi, \texttt{BIOMETRIC\_STRONG}, serta minifikasi R8) di atas penyimpanan terenkripsi \texttt{AndroidKeyStore}. Pada sisi server, diimplementasikan operasi \textit{Create}, \textit{Read}, \textit{Update}, dan \textit{Delete} pada endpoint (\texttt{/portals}, \texttt{/config}, \texttt{/reports}) yang dilindungi autentikasi token admin berbasis perbandingan aman waktu-konstan (SHA-256 \texttt{timingSafeEqual}), CORS baca publik, serta CORS khusus Dashboard Web Admin. Dari sisi penjaminan mutu, diterapkan pengujian otomatis berlapis dengan hasil 111 \textit{unit test} JVM Android dengan \textit{line coverage} 97,20\%, 11 \textit{instrumented test} perangkat Android untuk validasi \texttt{AndroidKeyStore}, serta 42 tes otomatis pada server Express dengan \textit{line coverage} 96,84\% (total 164 skenario otomatis). Seluruh pengujian terintegrasi dalam alur CI/CD GitHub Actions yang mensyaratkan ambang \textit{coverage} minimal 80\% sebelum merilis APK ringkas ($\approx 2{,}32$~MB) dan AAB, serta telah tervalidasi berjalan sinkron di lingkungan produksi Alwaysdata dan GitHub Pages.
-
-\vspace{0.5cm}
-\noindent\textbf{Kata Kunci:} Captive Portal, Hybrid CRUD, Android Kotlin, AES-256 GCM, Code Coverage, Croot.js.
-
+\vspace{0.3cm}
+\noindent\textbf{Kata Kunci:} Captive Portal, CRUD, Code Coverage, Android Kotlin, AES-256 GCM.
+\end{spacing}
 \clearpage
 
 % ---------- ABSTRACT (ENGLISH) ----------
 \chapter*{ABSTRACT}
 \addcontentsline{toc}{chapter}{ABSTRACT}
+\begin{spacing}{1.15}\itshape
+Campus WiFi networks commonly use captive portals that force users to re-enter credentials whenever a session drops. This Project 2 documents, completes, and tests the \textbf{Coneckin} ecosystem: a native Android application (Kotlin and Jetpack Compose), a REST API service (Node.js Express 5 and MongoDB), and a Croot.js landing page. The documentation covers requirements analysis, design (use case, activity diagrams, menu structure, interface, and database), and a line-by-line explanation of the core code with its input, process, and output. Create, Read, Update, and Delete operations are completed for the AES-256 GCM encrypted account store on the device and for server endpoints protected by a constant-time admin token. Testing consists of 111 Android JVM unit tests (97.20\% line coverage of the non-UI logic), 11 instrumented tests on a physical phone, and 42 server tests (96.84\% line coverage), 164 passing tests in total, plus 10 functional and security scenarios. All tests run in a GitHub Actions CI/CD pipeline with an 80\% coverage threshold before a release APK of about 2.33~MiB is published.
 
-Campus WiFi networks commonly rely on web-based captive portals that require users to repeatedly enter their credentials whenever sessions expire or devices roam across access points. This Project 2 develops, completes, and verifies the \textbf{Coneckin} ecosystem, consisting of a native Android application built with Kotlin and Jetpack Compose, a Node.js (Express 5) and MongoDB (\texttt{coneckin\_db}) REST API service, and a Croot.js-based landing page hosted on GitHub Pages (\texttt{coneckin.github.io}).
-
-Core enhancements complete the Hybrid CRUD architecture by adding account editing (\textit{Ubah Akun}), duplicate validation, passphrase-encrypted AES-256 GCM backup export/import (\texttt{BackupCrypto}), automatic captive-portal detection notifications (\texttt{PortalMonitor}), certificate-verified in-app updates (\texttt{AppUpdater}), and local access hardening (PBKDF2WithHmacSHA256 PIN with empty-input validation, brute-force lockout, screen-lock forgot-PIN recovery, session-scoped verification, \texttt{BIOMETRIC\_STRONG}, and R8 minification) backed by \texttt{AndroidKeyStore}, alongside full administrative CRUD endpoints (\texttt{/portals}, \texttt{/config}, \texttt{/reports}) protected by constant-time SHA-256 token verification (\texttt{timingSafeEqual}), public read CORS, and origin-restricted Web Admin Dashboard CORS. Multi-layered automated testing achieves 111 Android JVM unit tests with 97.20\% line coverage, 11 Android instrumented tests validating \texttt{AndroidKeyStore} operations on an emulator, and 42 Express API tests reaching 96.84\% line coverage (164 automated tests in total). All test suites are enforced inside GitHub Actions CI/CD pipelines requiring at least 80\% line coverage prior to automated APK ($\approx 2.32$~MB) and AAB releases, and have been verified end-to-end across Alwaysdata production hosting and GitHub Pages.
-
-\vspace{0.5cm}
-\noindent\textbf{Keywords:} Captive Portal, Hybrid CRUD, Android Kotlin, AES-256 GCM, Code Coverage, Croot.js.
-
+\vspace{0.3cm}
+\noindent\textbf{Keywords:} Captive Portal, CRUD, Code Coverage, Android Kotlin, AES-256 GCM.
+\end{spacing}
 \clearpage
 
 % ---------- KATA PENGANTAR ----------
@@ -65,7 +122,45 @@ Penulis menyampaikan terima kasih kepada \NamaDosenPembimbing\ selaku dosen pemb
 
 \vspace{1cm}
 \begin{flushright}
-\KotaKampus, November \TahunLaporan\\[1.5cm]
+\KotaKampus, Desember \TahunLaporan\\[1.5cm]
 Penulis
 \end{flushright}
+\clearpage
+
+% ---------- DAFTAR ISI DAN DAFTAR-DAFTAR ----------
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR ISI}
+{\setstretch{1.5}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+{\setstretch{1.3}\setlength{\parskip}{0pt}\listoffigures}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+{\setstretch{1.3}\setlength{\parskip}{0pt}\listoftables}
+\clearpage
+\chapter*{DAFTAR SIMBOL}
+\addcontentsline{toc}{chapter}{DAFTAR SIMBOL}
+\begin{singlespace}
+\begin{tabular}{@{}p{2cm}p{4cm}p{7cm}@{}}
+\toprule
+\textbf{Simbol} & \textbf{Nama} & \textbf{Arti dalam Laporan} \\
+\midrule
+$\geq$ & Lebih dari atau sama dengan & Ambang \textit{coverage} minimal, misalnya $\geq 80\%$. \\
+\% & Persen & Persentase cakupan baris kode. \\
+$\rightarrow$ & Panah & Arah aliran proses atau hasil pemetaan. \\
+$\in$ & Anggota himpunan & Nilai berada dalam rentang yang diizinkan. \\
+\bottomrule
+\end{tabular}
+\end{singlespace}
+\vspace{1.2cm}
+
+\phantomsection\addcontentsline{toc}{chapter}{DAFTAR LAMPIRAN}
+\begin{center}\normalfont\bfseries\fontsize{14}{17}\selectfont DAFTAR LAMPIRAN\end{center}\vspace{0.6em}
+\begin{singlespace}
+\noindent Lampiran 1. Rincian Code Coverage Logika Android (JaCoCo) dan Server \dotfill\ \pageref{lamp:coverage}\\[0.4em]
+Lampiran 2. Bukti Pengujian dan Verifikasi \dotfill\ \pageref{lamp:bukti}\\[0.4em]
+Lampiran 3. Tautan Repositori dan Layanan Produksi \dotfill\ \pageref{lamp:tautan}\\[0.4em]
+Lampiran 4. Ringkasan Konfigurasi CI/CD \dotfill\ \pageref{lamp:cicd}\\[0.4em]
+Glosarium Non Teknis dan Teknis \dotfill\ \pageref{lamp:glosarium}
+\end{singlespace}
 \clearpage

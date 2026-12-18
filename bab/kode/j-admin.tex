@@ -1,0 +1,24 @@
+\subsubsection{Otorisasi Admin Berwaktu Konstan (requireAdmin)}\label{sec:j-admin}
+\lstinputlisting[language=JavaScript,firstline=174,lastline=199,firstnumber=174,caption={Cuplikan \texttt{lib.js} baris 174--199}]{kode/lib.js}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Otorisasi Admin Berwaktu Konstan (requireAdmin)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Otorisasi Admin Berwaktu Konstan (requireAdmin)}\label{tab:baris-j-admin}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & Permintaan HTTP dengan header \texttt{Authorization: Bearer <token>}. \\
+\textbf{Proses} & Membandingkan hash SHA-256 token yang dikirim dengan hash token yang diharapkan memakai \texttt{timingSafeEqual}. \\
+\textbf{Keluaran} & Permintaan diteruskan, atau respons 503 (token admin belum diatur) atau 401 (tidak diizinkan). \\ \midrule
+Baris 174--176 & \texttt{sha256(\allowbreak{}text)} menghasilkan digest 32 byte dari teks UTF-8. \\
+Baris 177--179 & Baris kosong dan komentar: token dibandingkan lewat hash agar panjang token tidak bocor. \\
+Baris 180--181 & Deklarasi \texttt{requireAdmin(\allowbreak{}getToken)} yang mengembalikan fungsi middleware. \\
+Baris 182 & Token yang diharapkan diambil dari fungsi \texttt{getToken}. \\
+Baris 183--185 & Jika token belum diatur atau kosong, respons 503 \texttt{admin\_\allowbreak{}belum\_\allowbreak{}diatur}. \\
+Baris 186--188 & Membaca header \texttt{Authorization}. Jika bukan string, dianggap kosong. \\
+Baris 189 & Regex \texttt{Bearer\textbackslash\{\}s+(\allowbreak{}.\allowbreak{}+)} mengambil token dari header. \\
+Baris 190--192 & Jika format tidak cocok, respons 401 \texttt{tidak\_\allowbreak{}diizinkan}. \\
+Baris 193 & Token yang dikirim dipangkas. \\
+Baris 194--196 & \texttt{timingSafeEqual} membandingkan dua digest SHA-256. Jika tidak sama, respons 401. \\
+Baris 197 & Lolos: \texttt{next(\allowbreak{})} meneruskan permintaan ke penangan berikutnya. \\
+Baris 198--199 & Penutup fungsi middleware dan penutup \texttt{requireAdmin}. \\
+\end{longtable}
+

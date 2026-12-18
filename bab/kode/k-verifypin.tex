@@ -1,0 +1,28 @@
+\subsubsection{Verifikasi PIN dan Penguncian (verifyPin)}\label{sec:k-verifypin}
+\lstinputlisting[language=Kotlin,firstline=57,lastline=89,firstnumber=57,caption={Cuplikan \texttt{AppPin.kt} baris 57--89}]{kode/AppPin.kt}
+\begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
+\caption[Rincian baris: Verifikasi PIN dan Penguncian (verifyPin)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Verifikasi PIN dan Penguncian (verifyPin)}\label{tab:baris-k-verifypin}\\ \toprule
+\textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
+\multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
+\bottomrule \endfoot
+\textbf{Masukan} & PIN yang diketik pengguna. \\
+\textbf{Proses} & Memeriksa penguncian, membandingkan hash (format baru atau lama), lalu mengatur hitungan salah dan kunci 30 detik setelah lima kegagalan. \\
+\textbf{Keluaran} & \texttt{Success}, \texttt{WrongPin}, atau \texttt{Locked(\allowbreak{}sisa detik)}. \\ \midrule
+Baris 57 & Deklarasi \texttt{verifyPin(\allowbreak{}pin)}. \\
+Baris 58--59 & Jika masih terkunci, kembalikan \texttt{Locked} dengan sisa detik tanpa memeriksa PIN. \\
+Baris 60 & Baris kosong. \\
+Baris 61 & Mengambil hash tersimpan. \\
+Baris 62 & Jika belum ada PIN atau masukan kosong, kembalikan \texttt{WrongPin} tanpa menambah hitungan salah. \\
+Baris 63--64 & Jika hash berawalan \texttt{pbkdf2:}, verifikasi dengan \texttt{verifyPbkdf2}. \\
+Baris 65--66 & Cabang lain untuk hash lama. \\
+Baris 67--70 & Hash SHA-256 lama tanpa salt dibandingkan dengan \texttt{MessageDigest.\allowbreak{}isEqual}, yaitu perbandingan waktu konstan. \\
+Baris 71 & Jika cocok, \texttt{setPin(\allowbreak{}pin)} menyimpan ulang dalam format PBKDF2 (peningkatan otomatis). \\
+Baris 72--74 & Hasil kecocokan lama dikembalikan, lalu penutup percabangan. \\
+Baris 75--78 & Jika cocok, hitungan salah dihapus dan hasilnya \texttt{Success}. \\
+Baris 79 & Baris kosong. \\
+Baris 80 & Hitungan salah ditambah satu. \\
+Baris 81--84 & Bila mencapai \texttt{MAX\_\allowbreak{}ATTEMPTS} (5): hitungan direset, \texttt{pin\_\allowbreak{}lock\_\allowbreak{}until} diisi waktu sekarang ditambah 30.000 ms, hasil \texttt{Locked(\allowbreak{}30)}. \\
+Baris 85--88 & Jika belum lima kali, hitungan disimpan dan hasilnya \texttt{WrongPin}. \\
+Baris 89 & Kurung penutup fungsi. \\
+\end{longtable}
+

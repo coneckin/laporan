@@ -1,0 +1,19 @@
+digraph G {
+  graph [fontname="DejaVu Serif Condensed", dpi=170, nodesep=0.3, ranksep=0.28, pad=0.15];
+  node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.06"];
+  edge [fontname="DejaVu Serif Condensed", fontsize=9.5, arrowsize=0.7];
+  s [label="Mulai: verifyPin(pin)", shape=box, style="rounded,filled", fillcolor="#e8e8e8", color="#777777"];
+  d1 [label="Masih dalam\nmasa kunci?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  d2 [label="PIN tersimpan\ndan input tidak kosong?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a1 [label="Hitung PBKDF2 dari input dan salt,\nbandingkan dengan hash tersimpan"];
+  d3 [label="Cocok?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a2 [label="Reset penghitung gagal"];
+  a3 [label="Tambah penghitung gagal"];
+  d4 [label="Gagal ke-5?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
+  a4 [label="Set kunci 30 detik,\nreset penghitung"];
+  r1 [label="Hasil: Locked(sisa detik)", fillcolor="#fbe4e4", color="#aa3333"];
+  r2 [label="Hasil: WrongPin", fillcolor="#fbe4e4", color="#aa3333"];
+  r3 [label="Hasil: Success", fillcolor="#e4f4e4", color="#3f8a3f"];
+  s->d1; d1->r1 [label="ya"]; d1->d2 [label="tidak"]; d2->r2 [label="tidak"]; d2->a1 [label="ya"];
+  a1->d3; d3->a2 [label="ya"]; a2->r3; d3->a3 [label="tidak"]; a3->d4; d4->a4 [label="ya"]; a4->r1; d4->r2 [label="tidak"];
+}
