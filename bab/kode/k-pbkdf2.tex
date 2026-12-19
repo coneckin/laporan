@@ -1,7 +1,7 @@
 \subsubsection{Verifikasi Hash dan Fungsi PBKDF2}\label{sec:k-pbkdf2}
 \lstinputlisting[language=Kotlin,firstline=96,lastline=114,firstnumber=96,caption={Cuplikan \texttt{AppPin.kt} baris 96--114}]{kode/AppPin.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Verifikasi Hash dan Fungsi PBKDF2]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Verifikasi Hash dan Fungsi PBKDF2}\label{tab:baris-k-pbkdf2}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Verifikasi Hash dan Fungsi PBKDF2}\label{tab:baris-k-pbkdf2}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
@@ -12,7 +12,7 @@ Baris 96 & Deklarasi \texttt{verifyPbkdf2(\allowbreak{}pin, stored)}. \\
 Baris 97 & Memecah teks pada tanda titik dua. \\
 Baris 98 & Jika bukan empat bagian atau awalan salah, hasilnya false. \\
 Baris 99 & Bagian iterasi diubah ke bilangan bulat. Gagal berarti false. \\
-Baris 100 & Iterasi nol atau negatif ditolak. \\
+Baris 100 & Iterasi di luar rentang 1 sampai \texttt{MAX\_\allowbreak{}VERIFY\_\allowbreak{}ITERATIONS} (1.000.000) ditolak, sehingga teks hash yang diubah tidak dapat memaksa perhitungan yang sangat berat. \\
 Baris 101--102 & Salt dan hash didekode Base64 dengan \texttt{runCatching}. Gagal berarti false. \\
 Baris 103 & Hash dihitung ulang dari PIN masukan dengan salt dan iterasi yang tersimpan. \\
 Baris 104 & \texttt{MessageDigest.\allowbreak{}isEqual} membandingkan dengan waktu konstan agar tidak bocor lewat selisih waktu. \\

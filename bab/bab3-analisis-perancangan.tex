@@ -22,7 +22,7 @@ KF-05 & Sistem melakukan login portal otomatis dengan satu ketukan. & UC-05 & \t
 KF-06 & Sistem menyediakan login manual lewat WebView bila formulir tidak standar. & UC-06 & \texttt{Manual\allowbreak{}Login\allowbreak{}Screen} \\
 KF-07 & Sistem mengunci akses dengan PIN atau kunci perangkat. & UC-07 & \texttt{PinManager}, \texttt{AppLock} \\
 KF-08 & Sistem mengekspor cadangan terenkripsi kata sandi. & UC-08 & \texttt{Backup\allowbreak{}Crypto.encrypt} \\
-KF-09 & Sistem mengimpor cadangan dan menggabungkannya tanpa duplikat. & UC-09 & \texttt{Backup\allowbreak{}Crypto.decrypt}, \texttt{mergeImported} \\
+KF-09 & Sistem mengimpor cadangan terenkripsi, meminta konfirmasi domain portal, dan menggabungkannya tanpa duplikat. & UC-09 & \texttt{Backup\allowbreak{}Crypto.decrypt}, \texttt{valid\allowbreak{}Imported\allowbreak{}Hosts}, \texttt{mergeImported} \\
 KF-10 & Sistem memperbarui aplikasi dari rilis resmi. & UC-10 & \texttt{AppUpdater}, \texttt{UpdatePolicy} \\
 KF-11 & Sistem mengirim laporan masalah anonim bila pengguna mengizinkan. & UC-11 & \texttt{Reporter}, \texttt{ReportQueue} \\
 KF-12 & Server menyediakan direktori portal dan konfigurasi secara publik. & UC-12 & \texttt{GET /portals}, \texttt{GET /config} \\
@@ -99,8 +99,8 @@ Hasil & Internet aktif tanpa mengetik kredensial manual. \\
 \toprule
 Aktor & Pengguna. \\
 Prasyarat & Pengguna memiliki berkas cadangan dan kata sandinya. \\
-Alur normal & 1) Pengguna memilih berkas cadangan. 2) Sistem memeriksa format (\texttt{Backup\allowbreak{}Crypto.inspect}). 3) Untuk berkas terenkripsi, pengguna memasukkan kata sandi. 4) Sistem mendekripsi (\texttt{Backup\allowbreak{}Crypto.decrypt}). 5) Sistem menggabungkan data (\texttt{mergeImported}), melewati akun duplikat, dan memberi ID baru. 6) Sistem menyimpan dan menampilkan jumlah akun yang ditambahkan. \\
-Alur alternatif & Berkas rusak atau terlalu besar: pesan format tidak valid. Kata sandi salah atau data diubah: pesan kata sandi salah. \\
+Alur normal & 1) Pengguna memilih berkas cadangan. 2) Sistem memeriksa format (\texttt{Backup\allowbreak{}Crypto.inspect}). 3) Untuk berkas terenkripsi, pengguna memasukkan kata sandi. 4) Sistem mendekripsi (\texttt{Backup\allowbreak{}Crypto.decrypt}). 5) Sistem menampilkan dialog konfirmasi berisi jumlah akun dan domain portal yang akan dipercaya (\texttt{valid\allowbreak{}Imported\allowbreak{}Hosts}); pengguna menekan Impor atau Batal. 6) Sistem menggabungkan data (\texttt{mergeImported}), melewati akun duplikat atau tidak valid, menormalkan host, dan memberi ID baru. 7) Sistem menyimpan dan menampilkan jumlah akun yang ditambahkan. \\
+Alur alternatif & Berkas lebih dari 1 MB: pesan batas ukuran. Berkas rusak: pesan format tidak valid. Berkas tanpa akun atau domain portal yang valid: pesan bahwa data tidak valid. Berkas berformat lama tanpa enkripsi: dialog konfirmasi disertai peringatan. Kata sandi salah atau data diubah: pesan kata sandi salah. \\
 Hasil & Akun dari cadangan tergabung tanpa duplikat. \\
 \bottomrule
 \end{tabular}
@@ -119,11 +119,11 @@ Tabel~\ref{tab:knf} merangkum kebutuhan non-fungsional beserta nilai yang diveri
 \textbf{ID} & \textbf{Aspek} & \textbf{Kebutuhan dan Nilai} \\
 \midrule
 KNF-01 & Keamanan data & Kredensial dienkripsi AES-256 GCM dengan kunci di Android Keystore. Pencadangan cloud (\texttt{allowBackup}) dinonaktifkan. \\
-KNF-02 & Keamanan akses & PIN disimpan sebagai hash PBKDF2 (100.000 iterasi, salt 16 byte). Lima kali salah mengunci 30 detik. \\
+KNF-02 & Keamanan akses & PIN disimpan sebagai hash PBKDF2 (100.000 iterasi, salt 16 byte). Lima kali salah mengunci 30 detik. Saat verifikasi, jumlah iterasi pada hash tersimpan dibatasi 1 sampai 1.000.000. \\
 KNF-03 & Keamanan cadangan & Kata sandi cadangan minimal 6 karakter. Kunci diturunkan dengan PBKDF2, salt 16 byte dan IV 12 byte acak tiap ekspor. \\
 KNF-04 & Keamanan server & Endpoint tulis memerlukan token admin dengan perbandingan waktu konstan. Batas laju: baca 120 per menit, tulis laporan 10 per jam, admin 60 per menit. Badan permintaan maksimal 4 kB. \\
 KNF-05 & Kompatibilitas & Android 10 (API 29) ke atas. \\
-KNF-06 & Ukuran & APK rilis dengan R8 berukuran 2.444.848 byte (sekitar 2,33 MiB). \\
+KNF-06 & Ukuran & APK rilis dengan R8 berukuran 2.444.848 byte (sekitar 2,4 MB). \\
 KNF-07 & Keandalan login & Pemeriksaan koneksi hingga 10 kali tiap 2 detik, lalu gagal dengan pesan yang jelas. \\
 KNF-08 & Privasi & Laporan masalah bersifat opt-in, anonim, dan hanya berisi kode galat tetap tanpa teks bebas. Data laporan terhapus otomatis setelah 90 hari. \\
 KNF-09 & Kemudahan uji & Logika murni dipisah dari Android sehingga dapat diuji di JVM dengan \textit{line coverage} $\geq 80\%$. \\
@@ -158,7 +158,7 @@ Antarmuka dibangun dengan Jetpack Compose. Tabel~\ref{tab:antarmuka} menjelaskan
 Beranda (\texttt{HOME}) & Tanpa akun: teks ``Belum ada akun'', tombol ``Tambah akun'', dan tautan ``Impor dari cadangan'' (\texttt{EmptyState}). Dengan akun: tombol besar ``Login WiFi'' dengan keterangan ``Masuk sebagai'' nama akun aktif (\texttt{LoginSection}), panel status hasil login (\texttt{StatusPanel}), dan daftar ``Akun tersimpan'' dengan tombol ``Tambah''. Setiap kartu akun (\texttt{AccountItem}) memiliki pilihan akun aktif, ikon pensil untuk ubah, dan ikon tempat sampah untuk hapus. \\
 Tambah Akun (\texttt{ADD}) & Isian Alamat login WiFi (dengan tautan ``Cara melihat alamat login WiFi''), Nama akun, Username, dan Password (dengan ikon tampil atau sembunyikan), serta tombol ``Simpan''. Menyimpan memicu validasi dan pemeriksaan duplikat. \\
 Ubah Akun (\texttt{EDIT}) & Isian yang sama dengan data lama terisi dan tombol ``Simpan perubahan''. Alamat login dapat lebih dari satu, dipisah koma atau baris baru. \\
-Pengaturan (\texttt{SETTINGS}) & Kartu ``PIN keamanan'' (Buat PIN atau Ubah PIN), ``Notifikasi portal otomatis'' (saklar), ``Bantu perbaiki aplikasi'' (saklar laporan opt-in dan tautan ``Lihat contoh data''), ``Pembaruan aplikasi'' (versi saat ini dan terbaru, tombol ``Cek pembaruan'' yang juga memperbarui direktori portal dan konfigurasi dari server), ``Pindah perangkat'' (Ekspor dan Impor cadangan), dan ``Pengaturan WiFi''. \\
+Pengaturan (\texttt{SETTINGS}) & Kartu ``PIN keamanan'' (Buat PIN atau Ubah PIN), ``Notifikasi portal otomatis'' (saklar yang hanya menyala bila izin notifikasi diberikan; bila notifikasi dimatikan di pengaturan HP, aplikasi membuka pengaturan notifikasi), ``Bantu perbaiki aplikasi'' (saklar laporan opt-in dan tautan ``Lihat contoh data''), ``Pembaruan aplikasi'' (versi saat ini dan terbaru, tombol ``Cek pembaruan'' yang juga memperbarui direktori portal dan konfigurasi dari server), ``Pindah perangkat'' (Ekspor dan Impor cadangan), dan ``Pengaturan WiFi''. \\
 Login Manual (\texttt{MANUAL}) & Layar ``Halaman portal'' berisi WebView dengan tombol ``Selesai'', dipakai ketika login otomatis gagal pada portal yang dikenali. Layar ini memerlukan jaringan WiFi kampus sehingga tidak disertai tangkapan layar. \\
 Dialog & ``PIN Keamanan'' (PIN 4--6 digit dan konfirmasi), ``Verifikasi Keamanan'' (PIN, kunci layar atau sidik jari, ``Lupa PIN?''), ``Hapus akun?'', ``Kata sandi cadangan'', dan ``Buka file cadangan''. \\
 \bottomrule
@@ -167,10 +167,10 @@ Dialog & ``PIN Keamanan'' (PIN 4--6 digit dan konfirmasi), ``Verifikasi Keamanan
 
 \begin{figure}[htbp]
   \centering
-  \setlength{\ponselw}{0.225\textwidth}
-  \ponsel{images/app-kosong.jpg}{(a) Beranda tanpa akun}\hfill
-  \ponsel{images/app-home.jpg}{(b) Beranda dengan akun}\hfill
-  \ponsel{images/app-ubah-akun.jpg}{(c) Ubah akun}\hfill
+  \setlength{\ponselw}{0.31\textwidth}
+  \ponsel{images/app-kosong.jpg}{(a) Beranda tanpa akun}\hspace{0.08\textwidth}
+  \ponsel{images/app-home.jpg}{(b) Beranda dengan akun}\\[8pt]
+  \ponsel{images/app-ubah-akun.jpg}{(c) Ubah akun}\hspace{0.08\textwidth}
   \ponsel{images/app-pengaturan.jpg}{(d) Pengaturan}
   \caption{Antarmuka Utama Aplikasi Coneckin pada Ponsel}
   \label{fig:antarmuka}
@@ -188,7 +188,7 @@ Aplikasi memakai dua penyimpanan. Di perangkat, seluruh akun disimpan sebagai sa
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{images/erd_server.png}
+  \includegraphics[width=0.95\textwidth]{images/erd_server.png}
   \caption{Struktur Koleksi Basis Data Server (\texttt{coneckin\_\allowbreak{}db})}
   \label{fig:erd-server}
 \end{figure}
@@ -231,14 +231,14 @@ Tiga proses utama digambarkan sebagai diagram. Gambar~\ref{fig:act-login} adalah
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{images/act_ubah.png}
+  \includegraphics[width=0.95\textwidth]{images/act_ubah.png}
   \caption{\textit{Activity Diagram} Ubah Akun}
   \label{fig:act-ubah}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth]{images/flow_pin.png}
+  \includegraphics[width=0.72\textwidth]{images/flow_pin.png}
   \caption{\textit{Flowchart} Verifikasi PIN (\texttt{verifyPin})}
   \label{fig:flow-pin}
 \end{figure}
@@ -274,7 +274,8 @@ Ekosistem Coneckin menerapkan arsitektur tiga lapis yang saling terhubung melalu
 Desain keamanan diterapkan secara berlapis di seluruh komponen:
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Enkripsi Kredensial Lokal:} Setiap operasi simpan pada \texttt{CryptoManager} menghasilkan IV acak baru pada mode AES-256 GCM menggunakan kunci \texttt{coneckin\_\allowbreak{}master\_\allowbreak{}key} di \texttt{Android\allowbreak{}Key\allowbreak{}Store}. Pencadangan cloud (\texttt{allowBackup}) dan akses file lokal WebView dinonaktifkan.
-  \item \textbf{Verifikasi Host Ketat:} Penyuntikan kredensial otomatis hanya diizinkan apabila host halaman login yang dimuat cocok persis dengan host yang telah didaftarkan pengguna (\texttt{Portal\allowbreak{}Selection} dan \texttt{LoginMapping}).
+  \item \textbf{Verifikasi Host Ketat:} Penyuntikan kredensial otomatis hanya diizinkan apabila host halaman login yang dimuat cocok persis dengan host yang telah didaftarkan pengguna (\texttt{Portal\allowbreak{}Selection} dan \texttt{LoginMapping}). Pada v1.0.27, alamat halaman login ditentukan oleh \texttt{resolve\allowbreak{}Portal\allowbreak{}Login\allowbreak{}Url} yang tidak menurunkan HTTPS menjadi HTTP dan hanya menerima skema http atau https dengan host yang sama persis. Pengalihan halaman utama ke host lain dihentikan dengan kode \texttt{HOST\_\allowbreak{}MISMATCH}, dan \texttt{is\allowbreak{}Allowed\allowbreak{}Form\allowbreak{}Target} memastikan tujuan kirim formulir (\textit{action} dan \textit{formaction}) tetap berada pada host portal sehingga kredensial tidak dapat terkirim ke domain lain.
+  \item \textbf{Validasi Impor Cadangan:} Berkas cadangan dibaca dengan batas 1 MB (1.048.576 byte) lewat \texttt{read\allowbreak{}Bounded\allowbreak{}Utf8} agar berkas besar tidak menghabiskan memori. Sebelum data digabung, aplikasi menampilkan dialog konfirmasi berisi jumlah akun dan domain portal yang akan dipercaya, serta peringatan bila berkas berformat lama tanpa enkripsi. \texttt{merge\allowbreak{}Imported} memangkas nama dan username, menormalkan host, dan melewati akun tanpa host valid.
   \item \textbf{Otorisasi Admin Aman Waktu-Konstan:} Middleware \texttt{requireAdmin} pada \texttt{server/lib.js} membandingkan token \texttt{Authorization: Bearer} terhadap \texttt{ADMIN\_\allowbreak{}TOKEN} menggunakan \texttt{crypto.timing\allowbreak{}Safe\allowbreak{}Equal} atas digest SHA-256 sehingga panjang token tidak bocor melalui serangan \textit{timing}.
   \item \textbf{Perlindungan Abuse dan Privasi Log:} Pembatasan laju permintaan (\texttt{rateLimit}) dibedakan untuk baca (120/menit), tulis laporan (10/jam), dan admin (60/menit). Fungsi \texttt{redact()} menyamarkan URI MongoDB dari pesan galat sebelum dicetak ke log server.
   \item \textbf{Keamanan DOM Landing Page:} Seluruh pembaruan elemen pada \texttt{coneckin.github.io} menggunakan \texttt{textContent} dan \texttt{createElement} (tanpa \texttt{innerHTML}) untuk mencegah serangan XSS, serta memvalidasi agar tautan APK dari API hanya berasal dari prefiks rilis resmi \url{https://github.com/coneckin/coneckin/releases/}.

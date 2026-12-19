@@ -88,7 +88,7 @@ Repositori \texttt{coneckin.github.io} memakai konvensi modular ES6 Croot.js.
 Pengujian dilakukan pada tiga lapisan: pengujian unit JVM untuk logika murni Android, pengujian instrumentasi pada ponsel fisik untuk Android Keystore dan penyimpanan, serta pengujian unit dan integrasi HTTP pada server Node.js. Selain itu dilakukan 10 skenario fungsional dan keamanan sebagai \textit{issues} yang diuji secara empiris. Pengukuran \textit{code coverage} memakai JaCoCo pada Android dan penghitung cakupan bawaan Node.js pada server \cite{jacoco_docs,nodejs_test_runner}.
 
 \subsection{Pengujian Unit Tiap Fungsi}
-Tabel~\ref{tab:uji-fungsi} memuat pengujian unit untuk fungsi inti CRUD dan keamanan. Setiap baris menyebutkan nama tes JUnit, masukan, serta proses dan keluaran yang diharapkan. Seluruh baris berstatus \textbf{lulus} pada eksekusi \texttt{test\allowbreak{}Debug\allowbreak{}Unit\allowbreak{}Test} (111 tes, 0 gagal).
+Tabel~\ref{tab:uji-fungsi} memuat pengujian unit untuk fungsi inti CRUD dan keamanan. Setiap baris menyebutkan nama tes JUnit, masukan, serta proses dan keluaran yang diharapkan. Seluruh baris berstatus \textbf{lulus} pada eksekusi \texttt{test\allowbreak{}Debug\allowbreak{}Unit\allowbreak{}Test} (117 tes, 0 gagal).
 
 \begin{longtable}{@{}p{1.0cm}p{3.8cm}p{3.4cm}p{4.9cm}@{}}
 \caption{Pengujian Unit Fungsi Inti Android}\label{tab:uji-fungsi}\\
@@ -125,8 +125,12 @@ UJ-25 & \texttt{BackupCrypto}: \texttt{encrypt\allowbreak{}And\allowbreak{}Decry
 UJ-26 & \texttt{BackupCrypto}: \texttt{decrypt\_\allowbreak{}wrong\allowbreak{}Passphrase\allowbreak{}Or\allowbreak{}Tampered\allowbreak{}Ciphertext\allowbreak{}Returns\allowbreak{}Wrong\allowbreak{}Passphrase} & Kata sandi salah; ciphertext diubah & Keluaran \texttt{Wrong\allowbreak{}Passphrase}. \\
 UJ-27 & \texttt{BackupCrypto}: \texttt{inspect\_\allowbreak{}supports\allowbreak{}Legacy\allowbreak{}Plaintext\allowbreak{}Backup\allowbreak{}And\allowbreak{}Rejects\allowbreak{}Malformed\allowbreak{}Input}, \texttt{decrypt\_\allowbreak{}rejects\allowbreak{}Invalid\allowbreak{}Envelope\allowbreak{}Fields\allowbreak{}And\allowbreak{}Out\allowbreak{}Of\allowbreak{}Range\allowbreak{}Iterations} & Cadangan lama polos; berkas rusak; iterasi di luar rentang & \texttt{Plaintext}; \texttt{Invalid} atau \texttt{InvalidFormat}. \\
 UJ-28 & \texttt{BackupCrypto}: \texttt{encrypt\_\allowbreak{}rejects\allowbreak{}Short\allowbreak{}Passphrase}, \texttt{encrypt\_\allowbreak{}rejects\allowbreak{}Too\allowbreak{}Low\allowbreak{}Iterations} & Kata sandi 5 karakter; iterasi rendah & Galat \texttt{Illegal\allowbreak{}Argument\allowbreak{}Exception}. \\
-UJ-29 & \texttt{pickPortal}: sembilan tes (\texttt{Portal\allowbreak{}Selection\allowbreak{}Test}) & Host redirect dikenal, tak dikenal, tanpa portal, beberapa akun, akun terhapus & \texttt{Found}, \texttt{Unknown}, atau \texttt{Failed} sesuai aturan; akun aktif diutamakan; kecocokan host persis, bukan sebagian. \\
+UJ-29 & \texttt{pickPortal}: sebelas tes (\texttt{Portal\allowbreak{}Selection\allowbreak{}Test}) & Host redirect dikenal, tak dikenal, tanpa portal, beberapa akun, akun terhapus & \texttt{Found}, \texttt{Unknown}, atau \texttt{Failed} sesuai aturan; akun aktif diutamakan; kecocokan host persis, bukan sebagian. \\
 UJ-30 & \texttt{fillErrorText}, \texttt{fillReportCode}, \texttt{toText}: enam tes (\texttt{Login\allowbreak{}Mapping\allowbreak{}Test}) & Kode galat dikenal dan tidak dikenal & Pesan sesuai kelompok; kode tak dikenal menjadi \texttt{OTHER}; hasil selalu kode yang diterima server. \\
+UJ-31 & \texttt{validImportedHosts}, \texttt{mergeImported}: \texttt{merge\allowbreak{}Imported\_\allowbreak{}normalizes\allowbreak{}Hosts\allowbreak{}And\allowbreak{}Rejects\allowbreak{}Invalid\allowbreak{}Accounts\allowbreak{}Or\allowbreak{}Portals}, \texttt{merge\allowbreak{}Imported\_\allowbreak{}skips\allowbreak{}Same\allowbreak{}Username\allowbreak{}And\allowbreak{}Normalized\allowbreak{}Host} & Data impor dengan host berhuruf besar dan berpath, host rusak, password kosong, dan pasangan username-host yang sudah ada & Host dinormalkan, nama dan username dipangkas, akun tidak valid dilewati, dan pasangan yang sudah ada tidak ditambahkan lagi. \\
+UJ-32 & \texttt{PinManager}: \texttt{verifyPin\_\allowbreak{}rejects\allowbreak{}Out\allowbreak{}Of\allowbreak{}Range\allowbreak{}Pbkdf2\allowbreak{}Iterations} & Hash tersimpan dengan jumlah iterasi 99.999.999 & Keluaran \texttt{WrongPin} tanpa menjalankan perhitungan berat. \\
+UJ-33 & \texttt{BackupCrypto}: \texttt{read\allowbreak{}Bounded\allowbreak{}Utf8\_\allowbreak{}enforces\allowbreak{}Strict\allowbreak{}Max\allowbreak{}Bytes\allowbreak{}Limit} & Aliran data 13 byte, tepat 32 byte, dan 33 byte dengan batas 32 & Dua yang pertama terbaca utuh; yang melebihi batas menghasilkan null. \\
+UJ-34 & \texttt{resolvePortalLoginUrl}, \texttt{isAllowedFormTarget}: \texttt{resolve\allowbreak{}Portal\allowbreak{}Login\allowbreak{}Url\_\allowbreak{}preserves\allowbreak{}Https\allowbreak{}And\allowbreak{}Rejects\allowbreak{}Mismatched\allowbreak{}Or\allowbreak{}Non\allowbreak{}Http\allowbreak{}Schemes}, \texttt{is\allowbreak{}Allowed\allowbreak{}Form\allowbreak{}Target\_\allowbreak{}blocks\allowbreak{}Cross\allowbreak{}Origin\allowbreak{}And\allowbreak{}Allows\allowbreak{}Same\allowbreak{}Host\allowbreak{}Actions} & Alamat HTTPS dan HTTP portal; host lain; skema \texttt{javascript:} dan \texttt{ftp:}; tujuan formulir relatif, lintas host, dan tanpa skema & HTTPS dipertahankan; host atau skema lain diganti alamat bawaan \texttt{http://host/login}; tujuan formulir lintas host ditolak, tujuan pada host yang sama diterima. \\
 \end{longtable}
 
 \subsection{Hasil Pengujian Otomatis dan Code Coverage}
@@ -141,34 +145,34 @@ Tabel~\ref{tab:hasil-uji} merangkum hasil ketiga lapisan.
 \toprule
 \textbf{Lapisan Pengujian} & \textbf{Jumlah Tes} & \textbf{Line Coverage} & \textbf{Status} \\
 \midrule
-Android JVM Unit Test (JaCoCo) & 111 & 97,20\% (556/572 baris logika non-UI) & Lulus \\
+Android JVM Unit Test (JaCoCo) & 117 & 97,25\% (602/619 baris logika non-UI) & Lulus \\
 Android Instrumented Test & 11 & Tidak diukur (uji perangkat) & Lulus \\
 Server API Express (\texttt{app.js}, \texttt{lib.js}) & 42 & 96,84\% & Lulus \\
 \midrule
-\textbf{Total} & \textbf{164} & & \textbf{Lulus} \\
+\textbf{Total} & \textbf{170} & & \textbf{Lulus} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Android JVM Unit Test (111 tes):} \texttt{AccountOpsTest} (26), \texttt{Account\allowbreak{}Repository\allowbreak{}Test} (12), \texttt{Portal\allowbreak{}Selection\allowbreak{}Test} (9), \texttt{Report\allowbreak{}Queue\allowbreak{}Test} (9), \texttt{Backup\allowbreak{}Crypto\allowbreak{}Test} (8), \texttt{AppPinTest} (7), \texttt{Portal\allowbreak{}Notify\allowbreak{}Policy\allowbreak{}Test} (7), \texttt{Login\allowbreak{}Mapping\allowbreak{}Test} (6), \texttt{Remote\allowbreak{}Cache\allowbreak{}Store\allowbreak{}Test} (6), \texttt{RemoteTest} (6), \texttt{AppUpdaterTest} (5), \texttt{ModelsTest} (5), dan \texttt{ReporterTest} (5). Cakupan 97,20\% (556 dari 572 baris pada 65 kelas logika), melampaui ambang 80\% yang ditegakkan task \texttt{verify\allowbreak{}Logic\allowbreak{}Coverage}. Rincian per kelas ada pada Lampiran~1.
+  \item \textbf{Android JVM Unit Test (117 tes):} \texttt{AccountOpsTest} (28), \texttt{Account\allowbreak{}Repository\allowbreak{}Test} (12), \texttt{Portal\allowbreak{}Selection\allowbreak{}Test} (11), \texttt{Report\allowbreak{}Queue\allowbreak{}Test} (9), \texttt{Backup\allowbreak{}Crypto\allowbreak{}Test} (9), \texttt{AppPinTest} (8), \texttt{Portal\allowbreak{}Notify\allowbreak{}Policy\allowbreak{}Test} (7), \texttt{Login\allowbreak{}Mapping\allowbreak{}Test} (6), \texttt{Remote\allowbreak{}Cache\allowbreak{}Store\allowbreak{}Test} (6), \texttt{RemoteTest} (6), \texttt{AppUpdaterTest} (5), \texttt{ModelsTest} (5), dan \texttt{ReporterTest} (5). Cakupan 97,25\% (602 dari 619 baris pada 65 kelas logika), melampaui ambang 80\% yang ditegakkan task \texttt{verify\allowbreak{}Logic\allowbreak{}Coverage}. Rincian per kelas ada pada Lampiran~1.
   \item \textbf{Android Instrumented Test (11 tes):} Dijalankan dengan \texttt{./\allowbreak{}gradlew connected\allowbreak{}Debug\allowbreak{}Android\allowbreak{}Test} pada ponsel fisik Infinix X6873 (Android 16): \textit{BUILD SUCCESSFUL}, 11 tes, 0 gagal, 0 dilewati (laporan 18 Desember 2026). Terdiri atas 8 skenario \texttt{Crypto\allowbreak{}Manager\allowbreak{}Instrumented\allowbreak{}Test} (enkripsi dan dekripsi AES-256 GCM, keunikan IV, deteksi ciphertext yang diubah, dan masukan tidak valid), 2 skenario \texttt{Account\allowbreak{}Store\allowbreak{}Instrumented\allowbreak{}Test} (siklus simpan, baca, ubah, hapus akun terenkripsi), dan 1 skenario \texttt{Example\allowbreak{}Instrumented\allowbreak{}Test}.
   \item \textbf{Server API Node.js (42 tes):} 35 tes pada \texttt{lib.test.js} dan 7 tes pada \texttt{app.test.js} dengan basis data tiruan dalam memori. Cakupan: \texttt{app.js} 94,08\%, \texttt{lib.js} 100,00\%, seluruh berkas 96,84\% baris, 92,15\% cabang, dan 95,45\% fungsi. Rincian ada pada Lampiran~1.
 \end{enumerate}
 
-Gambar~\ref{fig:jacoco-coverage} memperlihatkan keluaran Gradle yang menyatakan cakupan logika non-UI 556 dari 572 baris (97,20\%) dengan hasil \textit{BUILD SUCCESSFUL}. Gambar~\ref{fig:uji-jvm} adalah laporan HTML 111 tes JVM (0 gagal), dan Gambar~\ref{fig:instrumented-test} adalah laporan 11 tes instrumentasi (0 gagal) per kelas pengujian.
+Hasil di atas berasal dari kode versi 1.0.27 (commit \texttt{b1850a0}), yang menambah 6 tes JVM untuk perbaikan keamanan impor cadangan, verifikasi PIN, dan validasi alamat login WebView. Gambar~\ref{fig:jacoco-coverage} memperlihatkan keluaran Gradle yang menyatakan cakupan logika non-UI 602 dari 619 baris (97,25\%) dengan hasil \textit{BUILD SUCCESSFUL}. Gambar~\ref{fig:uji-jvm} adalah laporan HTML 117 tes JVM (0 gagal), dan Gambar~\ref{fig:instrumented-test} adalah laporan 11 tes instrumentasi (0 gagal) per kelas pengujian.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{images/jacoco-coverage.png}
-  \caption{Keluaran Gradle: Verifikasi \textit{Line Coverage} Logika Non-UI (556/572 Baris, 97,20\%)}
+  \caption[Keluaran Gradle (Ringkas): \textit{Line Coverage} Logika Non-UI 97,25\%]{Keluaran Gradle (Ringkas): Verifikasi \textit{Line Coverage} Logika Non-UI (602/619 Baris, 97,25\%)}
   \label{fig:jacoco-coverage}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{images/uji-jvm-111.png}
-  \caption{Laporan Pengujian Unit JVM: 111 Tes, 0 Gagal}
+  \includegraphics[width=0.9\textwidth]{images/uji-jvm-117.png}
+  \caption{Laporan Pengujian Unit JVM: 117 Tes, 0 Gagal}
   \label{fig:uji-jvm}
 \end{figure}
 
@@ -179,7 +183,7 @@ Gambar~\ref{fig:jacoco-coverage} memperlihatkan keluaran Gradle yang menyatakan 
   \label{fig:instrumented-test}
 \end{figure}
 
-\paragraph{Ruang lingkup angka cakupan.} Angka 97,20\% dihitung hanya pada 65 kelas logika non-UI yang menjadi sasaran \texttt{verifyLogicCoverage}. Laporan JaCoCo untuk seluruh modul aplikasi pada Gambar~\ref{fig:jacoco-modul}, yang ikut menghitung layar Jetpack Compose dan kelas pendukung sistem Android, menunjukkan cakupan instruksi 13\%, cakupan cabang 32\%, dan 566 dari 2.809 baris (sekitar 20,1\%). Selisih ini wajar karena layar Compose tidak dijalankan oleh pengujian unit JVM. Perilaku layar diuji secara empiris pada ponsel (Subbab~\ref{sec:empiris}). Laporan ini tidak mengklaim 97,20\% sebagai cakupan seluruh aplikasi.
+\paragraph{Ruang lingkup angka cakupan.} Angka 97,25\% dihitung hanya pada 65 kelas logika non-UI yang menjadi sasaran \texttt{verifyLogicCoverage}. Laporan JaCoCo untuk seluruh modul aplikasi pada Gambar~\ref{fig:jacoco-modul}, yang ikut menghitung layar Jetpack Compose dan kelas pendukung sistem Android, menunjukkan cakupan instruksi 14\%, cakupan cabang 34\%, dan 612 dari 2.993 baris (sekitar 20,4\%). Selisih ini wajar karena layar Compose tidak dijalankan oleh pengujian unit JVM. Perilaku layar diuji secara empiris pada ponsel (Subbab~\ref{sec:empiris}). Laporan ini tidak mengklaim 97,25\% sebagai cakupan seluruh aplikasi.
 
 \begin{figure}[htbp]
   \centering
@@ -222,7 +226,7 @@ Gambar~\ref{fig:uji-server} menunjukkan keluaran \texttt{npm test}: 42 tes lulus
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{images/uji-server-42.png}
+  \includegraphics[width=0.95\textwidth]{images/uji-server-42.png}
   \caption{Keluaran \texttt{npm test} pada Server: 42 Tes Lulus dan Laporan Cakupan}
   \label{fig:uji-server}
 \end{figure}
@@ -247,8 +251,8 @@ IS-05 & Verifikasi \texttt{BIOMETRIC\_\allowbreak{}STRONG} saat login & Dialog k
 IS-06 & Login manual lewat WebView & Membuka halaman portal saat formulir tidak standar & Lulus \\
 IS-07 & Ubah akun dan penghapusan akun aktif & Data terbarui; akun aktif dialihkan otomatis bila terhapus & Lulus \\
 IS-08 & Keamanan PIN: PBKDF2, penguncian, dan Lupa PIN & Isian kosong dicegat; terkunci 30 detik setelah 5 kali salah; reset lewat kunci layar & Lulus \\
-IS-09 & Ekspor dan impor terenkripsi AES-256 GCM & Berkas terenkripsi kata sandi; impor bebas duplikat dengan ID baru & Lulus \\
-IS-10 & In-app update, notifikasi portal, dan build R8 & HTTPS dan verifikasi tanda tangan APK; \textit{coverage} $\geq 80\%$; APK rilis sekitar 2,33~MiB & Lulus \\
+IS-09 & Ekspor dan impor terenkripsi AES-256 GCM & Berkas terenkripsi kata sandi; impor meminta konfirmasi domain portal dan bebas duplikat dengan ID baru & Lulus \\
+IS-10 & In-app update, notifikasi portal, dan build R8 & HTTPS dan verifikasi tanda tangan APK; \textit{coverage} $\geq 80\%$; APK rilis sekitar 2,4~MB & Lulus \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -276,18 +280,19 @@ UE-06 & Update: ubah data & Masukkan PIN, ubah Nama akun menjadi ``Contoh 2'', k
 UE-07 & Delete & Ketuk ikon tempat sampah pada akun ``Cadangan Hapus'' & Dialog ``Hapus akun?''. Setelah ``Hapus'' muncul pesan ``Akun dihapus'' dan akun hilang dari daftar & Gbr.~\ref{fig:uji-hapus}a--b \\
 UE-08 & PIN salah & Masukkan PIN yang salah & Kolom PIN bertanda merah dengan teks ``PIN salah'' & Gbr.~\ref{fig:uji-hapus}c \\
 UE-09 & Penguncian PIN & Ulangi PIN salah sampai lima kali & ``Terlalu banyak percobaan salah. Coba lagi dalam 29 detik.'' dan tombol Verifikasi nonaktif & Gbr.~\ref{fig:uji-hapus}d \\
-UE-10 & Pengaturan & Ketuk ikon roda gigi & Kartu PIN keamanan, notifikasi portal otomatis, Bantu perbaiki aplikasi, Pembaruan aplikasi (versi 1.0.26), dan Pindah perangkat & Gbr.~\ref{fig:antarmuka}d \\
+UE-10 & Pengaturan & Ketuk ikon roda gigi & Kartu PIN keamanan, notifikasi portal otomatis, Bantu perbaiki aplikasi, Pembaruan aplikasi (versi saat ini dan terbaru 1.0.27), dan Pindah perangkat & Gbr.~\ref{fig:antarmuka}d \\
 UE-11 & Ekspor terenkripsi & Ketuk Ekspor, isi kata sandi dan konfirmasi & Dialog ``Kata sandi cadangan'': berkas dienkripsi AES-256 GCM, kata sandi minimal 6 karakter, tombol ``Lanjut'' & Gbr.~\ref{fig:uji-backup}a \\
 UE-12 & Impor terenkripsi & Ketuk Impor dan pilih berkas cadangan & Dialog ``Buka file cadangan'' meminta kata sandi yang dipakai saat ekspor & Gbr.~\ref{fig:uji-backup}b \\
+UE-13 & Konfirmasi impor & Masukkan kata sandi yang benar & Dialog ``Impor akun'': ``File berisi 1 akun. Akun yang sudah ada atau tidak valid akan dilewati.'' dan ``Domain portal yang akan dipercaya'', dengan tombol ``Batal'' dan ``Impor'' & Gbr.~\ref{fig:uji-backup}c \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Validasi menolak isian kosong (UE-02), PIN wajib dibuat setelah akun pertama (UE-03), ubah dan hapus meminta verifikasi PIN pada sesi baru (UE-05, UE-07), dan PIN salah dikunci sementara (UE-08 dan UE-09). Gambar~\ref{fig:uji-create} sampai Gambar~\ref{fig:uji-backup} adalah bukti tampilannya.
+Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Validasi menolak isian kosong (UE-02), PIN wajib dibuat setelah akun pertama (UE-03), ubah dan hapus meminta verifikasi PIN pada sesi baru (UE-05, UE-07), PIN salah dikunci sementara (UE-08 dan UE-09), dan impor cadangan menampilkan domain portal untuk disetujui sebelum akun digabung (UE-13). Gambar~\ref{fig:uji-create} sampai Gambar~\ref{fig:uji-backup} adalah bukti tampilannya.
 
 \begin{figure}[htbp]
   \centering
-  \setlength{\ponselw}{0.27\textwidth}
+  \setlength{\ponselw}{0.31\textwidth}
   \ponsel{images/app-tambah-akun.jpg}{(a) Form Tambah akun}\hfill
   \ponsel{images/app-tambah-galat.jpg}{(b) Pesan validasi}\hfill
   \ponsel{images/app-pin-setup.jpg}{(c) Dialog PIN Keamanan}
@@ -297,7 +302,7 @@ Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Val
 
 \begin{figure}[htbp]
   \centering
-  \setlength{\ponselw}{0.27\textwidth}
+  \setlength{\ponselw}{0.31\textwidth}
   \ponsel{images/app-pin-verify.jpg}{(a) Verifikasi PIN}\hfill
   \ponsel{images/app-ubah-akun.jpg}{(b) Layar Ubah akun}\hfill
   \ponsel{images/app-ubah-berhasil.jpg}{(c) Daftar setelah diubah}
@@ -307,10 +312,10 @@ Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Val
 
 \begin{figure}[htbp]
   \centering
-  \setlength{\ponselw}{0.225\textwidth}
-  \ponsel{images/app-hapus-akun.jpg}{(a) Konfirmasi hapus}\hfill
-  \ponsel{images/app-hapus-berhasil.jpg}{(b) Setelah dihapus}\hfill
-  \ponsel{images/app-pin-salah.jpg}{(c) PIN salah}\hfill
+  \setlength{\ponselw}{0.31\textwidth}
+  \ponsel{images/app-hapus-akun.jpg}{(a) Konfirmasi hapus}\hspace{0.08\textwidth}
+  \ponsel{images/app-hapus-berhasil.jpg}{(b) Setelah dihapus}\\[8pt]
+  \ponsel{images/app-pin-salah.jpg}{(c) PIN salah}\hspace{0.08\textwidth}
   \ponsel{images/app-pin-terkunci.jpg}{(d) PIN terkunci}
   \caption{Bukti Pengujian Delete dan Penguncian PIN}
   \label{fig:uji-hapus}
@@ -318,26 +323,48 @@ Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Val
 
 \begin{figure}[htbp]
   \centering
-  \setlength{\ponselw}{0.27\textwidth}
-  \ponsel{images/app-ekspor.jpg}{(a) Ekspor cadangan}\hspace{0.08\textwidth}
-  \ponsel{images/app-impor.jpg}{(b) Impor cadangan}
-  \caption{Bukti Pengujian Ekspor dan Impor Cadangan Terenkripsi}
+  \setlength{\ponselw}{0.31\textwidth}
+  \ponsel{images/app-ekspor.jpg}{(a) Ekspor cadangan}\hfill
+  \ponsel{images/app-impor.jpg}{(b) Impor cadangan}\hfill
+  \ponsel{images/app-konfirmasi-impor.jpg}{(c) Konfirmasi impor}
+  \caption[Bukti Pengujian Ekspor, Impor, dan Konfirmasi Cadangan]{Bukti Pengujian Ekspor, Impor, dan Konfirmasi Impor Cadangan Terenkripsi}
   \label{fig:uji-backup}
 \end{figure}
 
 \subsection{Verifikasi CI/CD dan Produksi}
 Verifikasi dilakukan pada pipeline GitHub Actions, server produksi, dan landing page.
 \begin{itemize}[leftmargin=*]
-  \item \textbf{GitHub Actions.} Run \#26 alur \texttt{Build and Release} (\texttt{release.yml}, dipicu \textit{push} ke \texttt{main}, commit \texttt{90312dd}) berstatus \textit{Success} dengan durasi 3 menit 21 detik. Ringkasannya menunjukkan dua tugas Gradle berhasil: \texttt{testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage} dan \texttt{assembleRelease bundleRelease} (Gambar~\ref{fig:gh-actions-green}). Langkah \textit{Unit test dan coverage} (53 detik) dan \textit{Build APK dan AAB} (1 menit 43 detik) selesai sebelum langkah \textit{Buat Release} (Gambar~\ref{fig:gh-actions-steps}).
+  \item \textbf{GitHub Actions.} Run \#27 alur \texttt{Build and Release} (\texttt{release.yml}, dipicu \textit{push} ke \texttt{main} berupa penggabungan \textit{pull request} \#4 dari cabang \texttt{fix/\allowbreak{}audit-hardening-v1.0.27}, commit \texttt{b1850a0}) berstatus \textit{Success} dengan durasi 3 menit 2 detik. Ringkasannya menunjukkan dua tugas Gradle berhasil: \texttt{testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage} dan \texttt{assembleRelease bundleRelease} (Gambar~\ref{fig:gh-actions-green}). Langkah \textit{Unit test dan coverage} (44 detik) dan \textit{Build APK dan AAB} (1 menit 34 detik) selesai sebelum langkah \textit{Buat Release} (Gambar~\ref{fig:gh-actions-steps}).
   \item \textbf{Server produksi.} \texttt{GET /health} pada \texttt{panlink.alwaysdata.net} mengembalikan \texttt{\{"ok":true,"db":true,"time":...\}}, yang berarti server dan basis data aktif. \texttt{GET /portals} mengembalikan direktori portal berisi satu entri, ULBI dengan host \texttt{ypbpi.hotspot} (Gambar~\ref{fig:server-api}).
-  \item \textbf{Landing page.} \texttt{coneckin.github.io} menampilkan ``Versi terbaru: v1.0.26'', lencana ``Server API \& Database Aktif'', dan tombol unduh APK dengan keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}).
+  \item \textbf{Landing page.} \texttt{coneckin.github.io} yang tayang menampilkan lencana ``Versi terbaru: v1.0.27'' dan ``Server API \& Database Aktif'', tombol unduh APK, serta keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}). Lencana versi mengikuti rilis terbaru dan lencana server mengikuti respons \texttt{/health}, sehingga keduanya membuktikan landing page terhubung ke GitHub Releases dan server API.
 \end{itemize}
-Satu temuan dari tangkapan layar: label ukuran pada landing page tertulis ``\textasciitilde 2,32 MB'', sedangkan berkas rilis terbaru berukuran 2.444.848 byte (sekitar 2,33 MiB). Teks tersebut perlu diperbarui agar sama dengan ukuran sebenarnya.
+Satu temuan dari tangkapan layar awal: label ukuran APK pada landing page yang tayang tertulis ``\textasciitilde 2,32 MB'', sedangkan aset \texttt{coneckin.apk} pada rilis v1.0.27 berukuran 2,33 MB menurut GitHub (Gambar~\ref{fig:rilis-apk}). Berkas hasil unduhan berukuran 2.444.848 byte, atau sekitar 2,4 MB (1 MB = 1.000.000 byte). Windows menampilkannya sebagai 2,33 MB karena memakai 1 MB = 1.048.576 byte (Gambar~\ref{fig:ukuran-apk}). Hash SHA-256 berkas unduhan diawali \texttt{2A57D40C0173101DDEA92569A765A}, sama dengan awalan hash aset pada halaman rilis, sehingga berkas tersebut adalah aset rilis v1.0.27 (Gambar~\ref{fig:hash-apk}). Label ukuran lalu dikoreksi menjadi ``\textasciitilde 2,4 MB'' pada berkas \texttt{index.html} (commit \texttt{1960a09}), dan setelah dipublikasikan ke GitHub Pages label baru itu sudah tampil pada situs yang tayang (Gambar~\ref{fig:landing-live}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/rilis-apk.png}
+  \caption{Aset \texttt{coneckin.apk} (2,33 MB) pada Halaman Rilis GitHub v1.0.27}
+  \label{fig:rilis-apk}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/ukuran-apk.png}
+  \caption{Properti Berkas \texttt{coneckin.apk} Hasil Unduhan (2.444.848 Byte)}
+  \label{fig:ukuran-apk}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/hash-apk.png}
+  \caption{Hash SHA-256 Berkas \texttt{coneckin.apk} Hasil Unduhan}
+  \label{fig:hash-apk}
+\end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{images/github-actions-green.png}
-  \caption{Ringkasan Run GitHub Actions \#26 Berstatus Hijau}
+  \caption{Ringkasan Run GitHub Actions \#27 Berstatus Hijau}
   \label{fig:gh-actions-green}
 \end{figure}
 
@@ -350,14 +377,14 @@ Satu temuan dari tangkapan layar: label ukuran pada landing page tertulis ``\tex
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{images/server-api.png}
+  \includegraphics[width=0.95\textwidth]{images/server-api.png}
   \caption{Respons \texttt{/health} dan \texttt{/portals} pada Server Produksi}
   \label{fig:server-api}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{images/landing-page-live.png}
-  \caption{Landing Page \texttt{coneckin.github.io} yang Aktif}
+  \includegraphics[width=0.85\textwidth]{images/landing-page-live.png}
+  \caption{Landing Page \texttt{coneckin.github.io} yang Tayang}
   \label{fig:landing-live}
 \end{figure}

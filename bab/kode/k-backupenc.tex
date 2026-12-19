@@ -1,25 +1,25 @@
 \subsubsection{Enkripsi Berkas Cadangan (BackupCrypto.encrypt)}\label{sec:k-backupenc}
-\lstinputlisting[language=Kotlin,firstline=63,lastline=100,firstnumber=63,caption={Cuplikan \texttt{BackupCrypto.kt} baris 63--100}]{kode/BackupCrypto.kt}
+\lstinputlisting[language=Kotlin,firstline=85,lastline=122,firstnumber=85,caption={Cuplikan \texttt{BackupCrypto.kt} baris 85--122}]{kode/BackupCrypto.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Enkripsi Berkas Cadangan (BackupCrypto.encrypt)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Enkripsi Berkas Cadangan (BackupCrypto.encrypt)}\label{tab:baris-k-backupenc}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Enkripsi Berkas Cadangan (BackupCrypto.encrypt)}\label{tab:baris-k-backupenc}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
 \textbf{Masukan} & \texttt{AppData}, kata sandi, dan jumlah iterasi (bawaan 100.000). \\
 \textbf{Proses} & Memvalidasi parameter, membuat salt dan IV acak, menurunkan kunci AES-256 dari kata sandi, mengenkripsi JSON, lalu membungkusnya dalam amplop JSON. \\
 \textbf{Keluaran} & Teks JSON berisi format, versi, KDF, iterasi, salt, IV, dan ciphertext. \\ \midrule
-Baris 63--67 & Deklarasi \texttt{encrypt} dengan nilai awal iterasi \texttt{DEFAULT\_\allowbreak{}ITERATIONS}. \\
-Baris 68--70 & \texttt{require}: kata sandi minimal 6 karakter. Pelanggaran melempar galat. \\
-Baris 71--73 & \texttt{require}: iterasi harus 10.000 sampai 1.000.000, agar tidak terlalu lemah atau terlalu berat. \\
-Baris 74 & Baris kosong. \\
-Baris 75 & Pembangkit acak aman \texttt{SecureRandom}. \\
-Baris 76--77 & Salt 16 byte dan IV 12 byte acak dibuat baru tiap ekspor. \\
-Baris 78 & Kunci 256 bit diturunkan dari kata sandi dengan PBKDF2. \\
-Baris 79 & Baris kosong. \\
-Baris 80--84 & Di dalam \texttt{try}, \texttt{Cipher} AES-GCM diinisialisasi dengan kunci, tag 128 bit, dan IV, lalu \texttt{doFinal} mengenkripsi JSON akun. \\
-Baris 85--87 & Pada \texttt{finally}, byte kunci diisi nol agar tidak tertinggal di memori. \\
-Baris 88--89 & Baris kosong dan \texttt{encoder} Base64. \\
-Baris 90--99 & Amplop JSON disusun: nama format \texttt{coneckin-backup}, versi, algoritma KDF, jumlah iterasi, nama cipher, serta salt, IV, dan ciphertext dalam Base64. \\
-Baris 100 & Kurung penutup fungsi. \\
+Baris 85--89 & Deklarasi \texttt{encrypt} dengan nilai awal iterasi \texttt{DEFAULT\_\allowbreak{}ITERATIONS}. \\
+Baris 90--92 & \texttt{require}: kata sandi minimal 6 karakter. Pelanggaran melempar galat. \\
+Baris 93--95 & \texttt{require}: iterasi harus 10.000 sampai 1.000.000, agar tidak terlalu lemah atau terlalu berat. \\
+Baris 96 & Baris kosong. \\
+Baris 97 & Pembangkit acak aman \texttt{SecureRandom}. \\
+Baris 98--99 & Salt 16 byte dan IV 12 byte acak dibuat baru tiap ekspor. \\
+Baris 100 & Kunci 256 bit diturunkan dari kata sandi dengan PBKDF2. \\
+Baris 101 & Baris kosong. \\
+Baris 102--106 & Di dalam \texttt{try}, \texttt{Cipher} AES-GCM diinisialisasi dengan kunci, tag 128 bit, dan IV, lalu \texttt{doFinal} mengenkripsi JSON akun. \\
+Baris 107--109 & Pada \texttt{finally}, byte kunci diisi nol agar tidak tertinggal di memori. \\
+Baris 110--111 & Baris kosong dan \texttt{encoder} Base64. \\
+Baris 112--121 & Amplop JSON disusun: nama format \texttt{coneckin-backup}, versi, algoritma KDF, jumlah iterasi, nama cipher, serta salt, IV, dan ciphertext dalam Base64. \\
+Baris 122 & Kurung penutup fungsi. \\
 \end{longtable}
 

@@ -1,18 +1,18 @@
 \subsubsection{Validasi Kata Sandi Cadangan (checkPassphrase)}\label{sec:k-passcheck}
-\lstinputlisting[language=Kotlin,firstline=56,lastline=61,firstnumber=56,caption={Cuplikan \texttt{BackupCrypto.kt} baris 56--61}]{kode/BackupCrypto.kt}
+\lstinputlisting[language=Kotlin,firstline=78,lastline=83,firstnumber=78,caption={Cuplikan \texttt{BackupCrypto.kt} baris 78--83}]{kode/BackupCrypto.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Validasi Kata Sandi Cadangan (checkPassphrase)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Validasi Kata Sandi Cadangan (checkPassphrase)}\label{tab:baris-k-passcheck}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Validasi Kata Sandi Cadangan (checkPassphrase)}\label{tab:baris-k-passcheck}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
 \textbf{Masukan} & Kata sandi dan konfirmasinya. \\
 \textbf{Proses} & Memeriksa tidak kosong, panjang minimal 6, dan sama dengan konfirmasi. \\
 \textbf{Keluaran} & \texttt{Valid}, \texttt{Empty}, \texttt{TooShort}, atau \texttt{Mismatch}. \\ \midrule
-Baris 56 & Deklarasi fungsi. \\
-Baris 57 & Kata sandi kosong menghasilkan \texttt{Empty}. \\
-Baris 58 & Kurang dari \texttt{MIN\_\allowbreak{}PASSPHRASE\_\allowbreak{}LENGTH} (6) menghasilkan \texttt{TooShort}. \\
-Baris 59 & Tidak sama dengan konfirmasi menghasilkan \texttt{Mismatch}. \\
-Baris 60 & Lolos semua pemeriksaan: \texttt{Valid}. \\
-Baris 61 & Kurung penutup fungsi. \\
+Baris 78 & Deklarasi fungsi. \\
+Baris 79 & Kata sandi kosong menghasilkan \texttt{Empty}. \\
+Baris 80 & Kurang dari \texttt{MIN\_\allowbreak{}PASSPHRASE\_\allowbreak{}LENGTH} (6) menghasilkan \texttt{TooShort}. \\
+Baris 81 & Tidak sama dengan konfirmasi menghasilkan \texttt{Mismatch}. \\
+Baris 82 & Lolos semua pemeriksaan: \texttt{Valid}. \\
+Baris 83 & Kurung penutup fungsi. \\
 \end{longtable}
 

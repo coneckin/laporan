@@ -16,11 +16,11 @@
 \usepackage{xurl}
 \usepackage{geometry}
 % Pedoman Proyek 2: kiri 4 cm, kanan 2,5 cm, atas 3 cm, bawah 3 cm
-\geometry{left=4cm,top=3cm,right=2.5cm,bottom=3cm}
+\geometry{left=4cm,top=3cm,right=2.5cm,bottom=3cm,headheight=14.5pt}
 \usepackage{setspace}
-% Spasi baris 1,15 dan jarak antarparagraf agar tulisan tidak mepet
-\setstretch{1.15}
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
+% Spasi isi 1,5 sesuai panduan Proyek 2; tabel 1 spasi
+\setstretch{1.5}
+\setlength{\parskip}{0pt plus 1pt}
 \setlength{\parindent}{1cm}
 
 \usepackage{graphicx}
@@ -49,8 +49,8 @@
 \let\small\footnotesize
 \renewcommand{\arraystretch}{1.2}
 \setlength{\tabcolsep}{6pt}
-\AtBeginEnvironment{longtable}{\footnotesize\setstretch{1.15}\setlength{\parskip}{0pt}}
-\AtBeginEnvironment{tabular}{\setstretch{1.15}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\footnotesize\setstretch{1.0}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{tabular}{\setstretch{1.0}\setlength{\parskip}{0pt}}
 \setlist{itemsep=3pt,topsep=4pt,parsep=0pt}
 % Penempatan float yang lebih longgar agar tidak ada halaman kosong
 \renewcommand{\topfraction}{0.9}

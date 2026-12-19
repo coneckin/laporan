@@ -1,23 +1,23 @@
 \subsubsection{Pemeriksaan Amplop dan Penurunan Kunci Cadangan}\label{sec:k-backuphelp}
-\lstinputlisting[language=Kotlin,firstline=166,lastline=185,firstnumber=166,caption={Cuplikan \texttt{BackupCrypto.kt} baris 166--185}]{kode/BackupCrypto.kt}
+\lstinputlisting[language=Kotlin,firstline=188,lastline=207,firstnumber=188,caption={Cuplikan \texttt{BackupCrypto.kt} baris 188--207}]{kode/BackupCrypto.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Pemeriksaan Amplop dan Penurunan Kunci Cadangan]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemeriksaan Amplop dan Penurunan Kunci Cadangan}\label{tab:baris-k-backuphelp}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Pemeriksaan Amplop dan Penurunan Kunci Cadangan}\label{tab:baris-k-backuphelp}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
 \textbf{Masukan} & Objek JSON amplop (untuk \texttt{hasValidEncryptedEnvelope}), atau kata sandi, salt, iterasi (untuk \texttt{deriveKey}). \\
 \textbf{Proses} & Memastikan semua field amplop sesuai ketentuan, dan menurunkan kunci 256 bit dengan PBKDF2. \\
 \textbf{Keluaran} & \texttt{true} atau \texttt{false}, atau byte kunci. \\ \midrule
-Baris 166 & Deklarasi \texttt{hasValidEncryptedEnvelope}. \\
-Baris 167 & Field \texttt{format} harus \texttt{coneckin-backup}. \\
-Baris 168 & Field \texttt{version} harus 1. \\
-Baris 169 & Field \texttt{kdf} harus \texttt{PBKDF2WithHmacSHA256}. \\
-Baris 170 & Field \texttt{cipher} harus \texttt{AES/\allowbreak{}GCM/\allowbreak{}NoPadding}. \\
-Baris 171--172 & Iterasi harus berada pada rentang 10.000 sampai 1.000.000. \\
-Baris 173--175 & Field \texttt{salt}, \texttt{iv}, dan \texttt{ciphertext} tidak boleh kosong. \\
-Baris 176--177 & Penutup fungsi dan baris kosong. \\
-Baris 178--179 & Deklarasi \texttt{deriveKey} dan pembuatan \texttt{PBEKeySpec}. \\
-Baris 180--182 & \texttt{SecretKeyFactory} PBKDF2 menghasilkan byte kunci di dalam \texttt{try}. \\
-Baris 183--185 & \texttt{finally} menghapus salinan kata sandi dari memori, lalu penutup fungsi. \\
+Baris 188 & Deklarasi \texttt{hasValidEncryptedEnvelope}. \\
+Baris 189 & Field \texttt{format} harus \texttt{coneckin-backup}. \\
+Baris 190 & Field \texttt{version} harus 1. \\
+Baris 191 & Field \texttt{kdf} harus \texttt{PBKDF2WithHmacSHA256}. \\
+Baris 192 & Field \texttt{cipher} harus \texttt{AES/\allowbreak{}GCM/\allowbreak{}NoPadding}. \\
+Baris 193--194 & Iterasi harus berada pada rentang 10.000 sampai 1.000.000. \\
+Baris 195--197 & Field \texttt{salt}, \texttt{iv}, dan \texttt{ciphertext} tidak boleh kosong. \\
+Baris 198--199 & Penutup fungsi dan baris kosong. \\
+Baris 200--201 & Deklarasi \texttt{deriveKey} dan pembuatan \texttt{PBEKeySpec}. \\
+Baris 202--204 & \texttt{SecretKeyFactory} PBKDF2 menghasilkan byte kunci di dalam \texttt{try}. \\
+Baris 205--207 & \texttt{finally} menghapus salinan kata sandi dari memori, lalu penutup fungsi. \\
 \end{longtable}
 

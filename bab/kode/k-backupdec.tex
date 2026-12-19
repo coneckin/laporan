@@ -1,31 +1,31 @@
 \subsubsection{Dekripsi Berkas Cadangan (BackupCrypto.decrypt)}\label{sec:k-backupdec}
-\lstinputlisting[language=Kotlin,firstline=122,lastline=164,firstnumber=122,caption={Cuplikan \texttt{BackupCrypto.kt} baris 122--164}]{kode/BackupCrypto.kt}
+\lstinputlisting[language=Kotlin,firstline=144,lastline=186,firstnumber=144,caption={Cuplikan \texttt{BackupCrypto.kt} baris 144--186}]{kode/BackupCrypto.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Dekripsi Berkas Cadangan (BackupCrypto.decrypt)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Dekripsi Berkas Cadangan (BackupCrypto.decrypt)}\label{tab:baris-k-backupdec}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Dekripsi Berkas Cadangan (BackupCrypto.decrypt)}\label{tab:baris-k-backupdec}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
 \textbf{Masukan} & Isi berkas cadangan dan kata sandi. \\
 \textbf{Proses} & Memvalidasi amplop dan ukuran field, menurunkan kunci, mendekripsi, lalu menguraikan JSON hasilnya. \\
 \textbf{Keluaran} & \texttt{Success(\allowbreak{}data)}, \texttt{WrongPassphrase}, atau \texttt{InvalidFormat}. \\ \midrule
-Baris 122 & Deklarasi \texttt{decrypt}. \\
-Baris 123 & Kata sandi kosong dianggap salah. \\
-Baris 124--126 & Berkas kosong atau lebih dari 1 MiB menghasilkan \texttt{InvalidFormat}. \\
-Baris 127--128 & Teks diurai sebagai JSON. Gagal berarti \texttt{InvalidFormat}. \\
-Baris 129--130 & Amplop diperiksa lewat \texttt{hasValidEncryptedEnvelope}. \\
-Baris 131--132 & Jumlah iterasi dibaca dan \texttt{decoder} Base64 disiapkan. \\
-Baris 133--138 & Salt, IV, dan ciphertext didekode. Gagal pada satu field berarti \texttt{InvalidFormat}. \\
-Baris 139 & Baris kosong. \\
-Baris 140--142 & Ukuran harus tepat: salt 16 byte, IV 12 byte, ciphertext lebih dari 16 byte (ukuran tag). \\
-Baris 143 & Baris kosong. \\
-Baris 144 & Kunci diturunkan dari kata sandi dan salt dari berkas. \\
-Baris 145--149 & Di dalam \texttt{try}, cipher diinisialisasi untuk dekripsi dan \texttt{doFinal} menghasilkan JSON. Tag diverifikasi di tahap ini. \\
-Baris 150--151 & \texttt{AEADBadTagException} berarti kata sandi salah atau data diubah: \texttt{WrongPassphrase}. \\
-Baris 152--153 & Galat lain menjadi \texttt{InvalidFormat}. \\
-Baris 154--156 & Pada \texttt{finally}, byte kunci diisi nol. \\
-Baris 157 & Baris kosong. \\
-Baris 158 & JSON hasil dekripsi diurai menjadi \texttt{AppData} dengan \texttt{runCatching}. \\
-Baris 159--163 & Berhasil menjadi \texttt{Success}, gagal menjadi \texttt{InvalidFormat}. \\
-Baris 164 & Kurung penutup fungsi. \\
+Baris 144 & Deklarasi \texttt{decrypt}. \\
+Baris 145 & Kata sandi kosong dianggap salah. \\
+Baris 146--148 & Berkas kosong atau lebih dari 1 MiB menghasilkan \texttt{InvalidFormat}. \\
+Baris 149--150 & Teks diurai sebagai JSON. Gagal berarti \texttt{InvalidFormat}. \\
+Baris 151--152 & Amplop diperiksa lewat \texttt{hasValidEncryptedEnvelope}. \\
+Baris 153--154 & Jumlah iterasi dibaca dan \texttt{decoder} Base64 disiapkan. \\
+Baris 155--160 & Salt, IV, dan ciphertext didekode. Gagal pada satu field berarti \texttt{InvalidFormat}. \\
+Baris 161 & Baris kosong. \\
+Baris 162--164 & Ukuran harus tepat: salt 16 byte, IV 12 byte, ciphertext lebih dari 16 byte (ukuran tag). \\
+Baris 165 & Baris kosong. \\
+Baris 166 & Kunci diturunkan dari kata sandi dan salt dari berkas. \\
+Baris 167--171 & Di dalam \texttt{try}, cipher diinisialisasi untuk dekripsi dan \texttt{doFinal} menghasilkan JSON. Tag diverifikasi di tahap ini. \\
+Baris 172--173 & \texttt{AEADBadTagException} berarti kata sandi salah atau data diubah: \texttt{WrongPassphrase}. \\
+Baris 174--175 & Galat lain menjadi \texttt{InvalidFormat}. \\
+Baris 176--178 & Pada \texttt{finally}, byte kunci diisi nol. \\
+Baris 179 & Baris kosong. \\
+Baris 180 & JSON hasil dekripsi diurai menjadi \texttt{AppData} dengan \texttt{runCatching}. \\
+Baris 181--185 & Berhasil menjadi \texttt{Success}, gagal menjadi \texttt{InvalidFormat}. \\
+Baris 186 & Kurung penutup fungsi. \\
 \end{longtable}
 

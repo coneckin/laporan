@@ -1,31 +1,40 @@
-\subsubsection{Penggabungan Data Impor (mergeImported)}\label{sec:k-merge}
-\lstinputlisting[language=Kotlin,firstline=178,lastline=215,firstnumber=178,caption={Cuplikan \texttt{Models.kt} baris 178--215}]{kode/Models.kt}
+\subsubsection{Penggabungan Data Impor (validImportedHosts dan mergeImported)}\label{sec:k-merge}
+\lstinputlisting[language=Kotlin,firstline=184,lastline=238,firstnumber=184,caption={Cuplikan \texttt{Models.kt} baris 184--238}]{kode/Models.kt}
 \begin{longtable}{@{}p{1.9cm}p{12.1cm}@{}}
-\caption[Rincian baris: Penggabungan Data Impor (mergeImported)]{Masukan, Proses, Keluaran, dan Penjelasan Baris: Penggabungan Data Impor (mergeImported)}\label{tab:baris-k-merge}\\ \toprule
+\caption{Masukan, Proses, Keluaran, dan Penjelasan Baris: Penggabungan Data Impor (validImportedHosts dan mergeImported)}\label{tab:baris-k-merge}\\ \toprule
 \textbf{Butir} & \textbf{Uraian} \\ \midrule \endfirsthead
 \multicolumn{2}{l}{\small\textit{(Lanjutan)}} \\ \toprule \textbf{Butir} & \textbf{Uraian} \\ \midrule \endhead
 \bottomrule \endfoot
-\textbf{Masukan} & \texttt{AppData} saat ini dan \texttt{AppData} hasil impor cadangan. \\
-\textbf{Proses} & Setiap akun impor diperiksa. Yang bentrok dilewati, yang lolos diberi ID baru lalu ditambahkan beserta portalnya. \\
-\textbf{Keluaran} & Pasangan \texttt{AppData} gabungan dan jumlah akun yang benar-benar ditambahkan. \\ \midrule
-Baris 178--183 & Komentar: akun impor mendapat ID baru, dan akun duplikat dilewati. \\
-Baris 184 & Deklarasi. Kembalian \texttt{Pair<AppData, Int>} memuat data gabungan dan jumlah akun yang ditambahkan. \\
-Baris 185--186 & \texttt{current} menampung data yang sedang digabung. \texttt{addedCount} menghitung akun yang ditambahkan. \\
-Baris 187 & Baris kosong. \\
-Baris 188 & Perulangan atas setiap akun hasil impor. \\
-Baris 189--190 & Mengambil portal milik akun itu dan daftar host-nya. \\
-Baris 191 & Baris kosong. \\
-Baris 192--194 & Jika \texttt{findAccountConflict} melaporkan bentrok nama atau isi, akun dilewati. \\
-Baris 195 & Baris kosong. \\
-Baris 196--199 & \texttt{existingPairs} adalah himpunan pasangan (username, host) dari seluruh akun yang sudah ada. \\
-Baris 200--201 & \texttt{allExist} bernilai benar bila akun impor punya portal dan semua pasangan (username, host)-nya sudah ada. \\
-Baris 202 & Jika \texttt{allExist}, akun dilewati. \\
-Baris 203 & Baris kosong. \\
-Baris 204 & UUID acak baru dibuat agar ID tidak bentrok. \\
-Baris 205--206 & Salinan akun memakai ID baru, dan portalnya diarahkan ke ID baru itu. \\
-Baris 207--210 & Akun dan portal baru ditambahkan ke \texttt{current}. \\
-Baris 211--212 & \texttt{addedCount} bertambah satu dan perulangan ditutup. \\
-Baris 213 & Baris kosong. \\
-Baris 214--215 & Mengembalikan data gabungan dan jumlah akun yang ditambahkan, lalu menutup fungsi. \\
+\textbf{Masukan} & \texttt{AppData} hasil impor cadangan (untuk \texttt{validImportedHosts}), serta \texttt{AppData} saat ini dan \texttt{AppData} hasil impor (untuk \texttt{mergeImported}). \\
+\textbf{Proses} & \texttt{validImportedHosts} mengumpulkan domain portal yang valid agar dapat ditampilkan sebelum pengguna menyetujui impor. \texttt{mergeImported} membersihkan setiap akun impor, melewati akun tidak valid atau bentrok, lalu menambahkan sisanya dengan ID baru beserta portalnya. \\
+\textbf{Keluaran} & Daftar domain portal valid, atau pasangan \texttt{AppData} gabungan dan jumlah akun yang benar-benar ditambahkan. \\ \midrule
+Baris 184--187 & Komentar dokumentasi \texttt{validImportedHosts}: daftar domain portal valid milik akun valid di data impor, ditampilkan sebelum pengguna menyetujui impor. \\
+Baris 188 & Deklarasi fungsi ekstensi \texttt{validImportedHosts(\allowbreak{})} pada \texttt{AppData} dengan kembalian daftar teks. \\
+Baris 189--192 & \texttt{validAccountIds} adalah himpunan ID akun yang valid: nama dan username tidak kosong (\texttt{isNotBlank}) dan password tidak kosong. \\
+Baris 193--196 & Dari portal milik akun valid, host dinormalkan dengan \texttt{normalizeHost}. Host yang tidak valid dibuang oleh \texttt{mapNotNull}, lalu \texttt{distinct(\allowbreak{})} menghapus duplikat. \\
+Baris 197 & Kurung penutup fungsi. \\
+Baris 198 & Baris kosong. \\
+Baris 199 & Deklarasi \texttt{mergeImported}. Kembalian \texttt{Pair<AppData, Int>} memuat data gabungan dan jumlah akun yang ditambahkan. \\
+Baris 200--201 & \texttt{current} menampung data yang sedang digabung. \texttt{addedCount} menghitung akun yang ditambahkan. \\
+Baris 202 & Baris kosong. \\
+Baris 203 & Perulangan atas setiap akun hasil impor. \\
+Baris 204--205 & \texttt{cleanName} dan \texttt{cleanUsername} adalah nama dan username yang spasi di tepinya sudah dipangkas. \\
+Baris 206--208 & Akun yang nama, username, atau password-nya kosong dilewati dengan \texttt{continue}. \\
+Baris 209 & Baris kosong. \\
+Baris 210--213 & \texttt{cleanHosts} adalah host portal milik akun itu: dinormalkan, host tidak valid dibuang, dan duplikat dihapus. \\
+Baris 214 & Akun tanpa satu pun host valid dilewati. \\
+Baris 215 & Baris kosong. \\
+Baris 216--218 & Jika \texttt{findAccountConflict} melaporkan bentrok nama atau isi, akun dilewati. \\
+Baris 219 & Baris kosong. \\
+Baris 220--223 & \texttt{existingPairs} adalah himpunan pasangan (username, host) dari seluruh akun yang sudah ada, dengan username dipangkas dan host dinormalkan. \\
+Baris 224 & \texttt{allExist} bernilai benar bila semua host akun impor sudah terdaftar untuk username yang sama. \\
+Baris 225 & Jika \texttt{allExist}, akun dilewati. \\
+Baris 226 & Baris kosong. \\
+Baris 227 & UUID acak baru dibuat agar ID tidak bentrok. \\
+Baris 228--229 & Salinan akun memakai ID baru dengan nama dan username bersih, dan portal baru dibuat dari \texttt{cleanHosts} untuk ID baru itu. \\
+Baris 230--233 & Akun dan portal baru ditambahkan ke \texttt{current}. \\
+Baris 234--235 & \texttt{addedCount} bertambah satu dan perulangan ditutup. \\
+Baris 236 & Baris kosong. \\
+Baris 237--238 & Mengembalikan data gabungan dan jumlah akun yang ditambahkan, lalu menutup fungsi. \\
 \end{longtable}
 
