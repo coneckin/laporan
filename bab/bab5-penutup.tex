@@ -7,7 +7,7 @@ Dari analisis, dokumentasi, dan pengujian Coneckin pada Proyek 2, disimpulkan:
 \begin{enumerate}[leftmargin=*]
   \item Alur aplikasi telah dianalisis dan didokumentasikan lewat 15 kebutuhan fungsional, 10 non-fungsional, \textit{use case diagram}, struktur menu, rancangan antarmuka, basis data, \textit{activity diagram}, dan \textit{flowchart}.
   \item Kode inti CRUD lokal, keamanan PIN, cadangan terenkripsi, pemilihan portal, dan CRUD server dijelaskan baris demi baris (masukan, proses, keluaran).
-  \item Operasi CRUD dilengkapi pada dua sisi: Create, Read, Update (Ubah Akun), dan Delete pada penyimpanan akun terenkripsi AES-256 GCM di perangkat, serta pada endpoint \texttt{/portals}, \texttt{/config}, dan \texttt{/reports} di server.
+  \item Operasi CRUD dilengkapi pada dua sisi: Create, Read, Update (Ubah Akun), dan Delete pada penyimpanan akun terenkripsi AES-256 GCM di perangkat, serta pada endpoint \texttt{/portals}, \texttt{/config}, dan \texttt{/reports} di server yang juga dikelola melalui Dashboard Web Admin (\texttt{admin.html}) berbasis Croot.js.
   \item Pengujian otomatis mencapai 170 tes lulus: 117 unit test JVM Android dengan \textit{line coverage} 97,25\% pada 65 kelas logika non-UI (602/619 baris), 11 instrumented test, dan 42 tes server dengan \textit{line coverage} 96,84\%. 10 skenario fungsional dan keamanan juga lulus.
   \item Alur CI/CD GitHub Actions menegakkan ambang \textit{coverage} 80\% sebelum merilis APK dan AAB, dan terverifikasi berjalan di produksi.
 \end{enumerate}
@@ -15,7 +15,7 @@ Dari analisis, dokumentasi, dan pengujian Coneckin pada Proyek 2, disimpulkan:
 \section{Saran}
 Untuk pengembangan selanjutnya, disarankan:
 \begin{enumerate}[leftmargin=*]
-  \item Menambah antarmuka web admin sederhana untuk memverifikasi usulan portal dan memantau laporan gangguan lewat endpoint CRUD berotorisasi.
+  \item Menambahkan deteksi \textit{access point} palsu (misalnya pemeriksaan BSSID atau gerbang jaringan) serta evaluasi kegunaan terukur (UAT dan SUS) pada beberapa portal kampus.
   \item Menambah pengujian UI Jetpack Compose pada lapisan instrumentasi untuk dialog tambah dan ubah akun.
   \item Memperluas dukungan profil portal kampus lain lewat direktori terbuka.
   \item Menambah pengujian untuk \texttt{Remote.kt} (saat ini 63,0\% baris).

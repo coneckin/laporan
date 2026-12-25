@@ -74,13 +74,12 @@ Modul berikut dijelaskan ringkas. Logika murni di dalamnya telah diuji pada Subb
 \end{tabular}
 \end{table}
 
-\subsection{Implementasi Landing Page Croot.js}
-Repositori \texttt{coneckin.github.io} memakai konvensi modular ES6 Croot.js.
+\subsection{Implementasi Landing Page dan Dashboard Web Admin Croot.js}
+Repositori \texttt{coneckin.github.io} memakai konvensi modular ES6 Croot.js untuk dua antarmuka web yang saling melengkapi:
 \begin{itemize}[leftmargin=*]
-  \item \texttt{js/croot.js}: titik masuk modul yang menginisialisasi pengatur tema dan pemuatan data paralel.
-  \item \texttt{js/\allowbreak{}config/\allowbreak{}url.js}: konstanta endpoint produksi, tautan rilis GitHub, dan direktori cadangan lokal.
-  \item \texttt{js/lib/api.js} dan \texttt{js/lib/dom.js}: \textit{fetch} dengan batas waktu 8 detik, validasi URL APK resmi, dan manipulasi DOM tanpa \texttt{innerHTML} agar bebas XSS.
-  \item \texttt{js/\allowbreak{}controller/\allowbreak{}landing.js} dan \texttt{theme.js}: memuat \texttt{GET /config}, \texttt{GET /portals}, dan \texttt{GET /health} secara paralel, menyediakan pencarian portal, tombol salin host, mode cadangan saat server tidak terjangkau, dan pengalih tema terang dan gelap.
+  \item \textbf{Landing Page Publik (\texttt{index.html}):} titik masuk \texttt{js/croot.js}, konfigurasi \texttt{js/\allowbreak{}config/\allowbreak{}url.js}, utilitas \texttt{js/lib/api.js} dan \texttt{js/lib/dom.js} (\textit{fetch} berbatas waktu 8 detik, validasi URL APK resmi, dan manipulasi DOM tanpa \texttt{innerHTML}), serta pengontrol \texttt{js/\allowbreak{}controller/\allowbreak{}landing.js} dan \texttt{theme.js} yang memuat \texttt{GET /config}, \texttt{GET /portals}, dan \texttt{GET /health} secara paralel beserta panduan \texttt{\#panduan-alamat}.
+  \item \textbf{Dashboard Web Admin (\texttt{admin.html}):} panel pengelolaan jarak jauh dengan struktur modular serupa (\texttt{js/admin-croot.js}, \texttt{js/\allowbreak{}config/\allowbreak{}admin-url.js}, \texttt{js/lib/\allowbreak{}admin-api.js}, \texttt{js/lib/\allowbreak{}admin-dom.js}, \texttt{js/\allowbreak{}controller/\allowbreak{}admin.js}, dan \texttt{admin-theme.js}). Autentikasi memakai \texttt{Authorization: Bearer} yang hanya disimpan pada \texttt{sessionStorage} selama tab aktif dan dilindungi \texttt{adminCors} di server.
+  \item \textbf{Peran Admin terhadap Aplikasi:} pengelola dapat memperbarui pengumuman banner dan versi minimum (\texttt{PUT /config}) yang langsung dibaca aplikasi Android, memantau distribusi serta memoderasi laporan gangguan anonim (\texttt{GET/DELETE /reports}), dan mengelola direktori portal kampus terverifikasi (\texttt{GET ?all=true}, \texttt{POST}, \texttt{PUT}, \texttt{DELETE /portals}) yang tampil di landing page. Sesuai arsitektur \textit{Hybrid CRUD}, admin sama sekali tidak memiliki akses ke akun maupun kata sandi WiFi pengguna.
 \end{itemize}
 
 \section{Pengujian dan Hasil Pengujian}\label{sec:pengujian}
@@ -247,7 +246,7 @@ IS-01 & Tambah akun baru dan validasi duplikat & Akun terenkripsi tersimpan; nam
 IS-02 & Otomasi login pada portal \texttt{ypbpi.hotspot} & Berhasil masuk portal otomatis tanpa ketik manual & Lulus \\
 IS-03 & Login satu ketukan lewat Quick Settings Tile & Memicu alur login langsung dari panel notifikasi & Lulus \\
 IS-04 & Penanganan saat WiFi tidak aktif & Menampilkan pesan WiFi belum tersambung dan jalan ke pengaturan & Lulus \\
-IS-05 & Verifikasi \texttt{BIOMETRIC\_\allowbreak{}STRONG} saat login & Dialog kunci perangkat atau biometrik muncul sebelum login & Lulus \\
+IS-05 & Verifikasi biometrik atau kunci layar (aksi sensitif) & Dialog kunci perangkat atau biometrik muncul pada ubah, hapus, ekspor akun, dan Lupa PIN & Lulus \\
 IS-06 & Login manual lewat WebView & Membuka halaman portal saat formulir tidak standar & Lulus \\
 IS-07 & Ubah akun dan penghapusan akun aktif & Data terbarui; akun aktif dialihkan otomatis bila terhapus & Lulus \\
 IS-08 & Keamanan PIN: PBKDF2, penguncian, dan Lupa PIN & Isian kosong dicegat; terkunci 30 detik setelah 5 kali salah; reset lewat kunci layar & Lulus \\
@@ -336,7 +335,7 @@ Verifikasi dilakukan pada pipeline GitHub Actions, server produksi, dan landing 
 \begin{itemize}[leftmargin=*]
   \item \textbf{GitHub Actions.} Run \#27 alur \texttt{Build and Release} (\texttt{release.yml}, dipicu \textit{push} ke \texttt{main} berupa penggabungan \textit{pull request} \#4 dari cabang \texttt{fix/\allowbreak{}audit-hardening-v1.0.27}, commit \texttt{b1850a0}) berstatus \textit{Success} dengan durasi 3 menit 2 detik. Ringkasannya menunjukkan dua tugas Gradle berhasil: \texttt{testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage} dan \texttt{assembleRelease bundleRelease} (Gambar~\ref{fig:gh-actions-green}). Langkah \textit{Unit test dan coverage} (44 detik) dan \textit{Build APK dan AAB} (1 menit 34 detik) selesai sebelum langkah \textit{Buat Release} (Gambar~\ref{fig:gh-actions-steps}).
   \item \textbf{Server produksi.} \texttt{GET /health} pada \texttt{panlink.alwaysdata.net} mengembalikan \texttt{\{"ok":true,"db":true,"time":...\}}, yang berarti server dan basis data aktif. \texttt{GET /portals} mengembalikan direktori portal berisi satu entri, ULBI dengan host \texttt{ypbpi.hotspot} (Gambar~\ref{fig:server-api}).
-  \item \textbf{Landing page.} \texttt{coneckin.github.io} yang tayang menampilkan lencana ``Versi terbaru: v1.0.27'' dan ``Server API \& Database Aktif'', tombol unduh APK, serta keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}). Lencana versi mengikuti rilis terbaru dan lencana server mengikuti respons \texttt{/health}, sehingga keduanya membuktikan landing page terhubung ke GitHub Releases dan server API.
+  \item \textbf{Landing page.} \texttt{coneckin.github.io} yang tayang menampilkan lencana ``Versi terbaru: v1.0.27'' dan ``Server API \& Database Aktif'', tombol unduh APK, serta keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}). Lencana versi mengikuti rilis terbaru dan lencana server mengikuti respons \texttt{/health}, sehingga keduanya membuktikan landing page terhubung ke GitHub Releases dan server API. Halaman \texttt{admin.html} juga terpasang pada domain yang sama (\url{https://coneckin.github.io/admin.html}) dan didukung oleh middleware \texttt{adminCors} yang terverifikasi pada 42 tes server.
 \end{itemize}
 Satu temuan dari tangkapan layar awal: label ukuran APK pada landing page yang tayang tertulis ``\textasciitilde 2,32 MB'', sedangkan aset \texttt{coneckin.apk} pada rilis v1.0.27 berukuran 2,33 MB menurut GitHub (Gambar~\ref{fig:rilis-apk}). Berkas hasil unduhan berukuran 2.444.848 byte, atau sekitar 2,4 MB (1 MB = 1.000.000 byte). Windows menampilkannya sebagai 2,33 MB karena memakai 1 MB = 1.048.576 byte (Gambar~\ref{fig:ukuran-apk}). Hash SHA-256 berkas unduhan diawali \texttt{2A57D40C0173101DDEA92569A765A}, sama dengan awalan hash aset pada halaman rilis, sehingga berkas tersebut adalah aset rilis v1.0.27 (Gambar~\ref{fig:hash-apk}). Label ukuran lalu dikoreksi menjadi ``\textasciitilde 2,4 MB'' pada berkas \texttt{index.html} (commit \texttt{1960a09}), dan setelah dipublikasikan ke GitHub Pages label baru itu sudah tampil pada situs yang tayang (Gambar~\ref{fig:landing-live}).
 

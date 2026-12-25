@@ -5,9 +5,9 @@ digraph G {
   root [label="Coneckin", fillcolor="#4a6fa5", fontcolor=white];
   home [label="Beranda (HOME)"]; add [label="Tambah Akun (ADD)"]; edit [label="Ubah Akun (EDIT)"]; set [label="Pengaturan (SETTINGS)"]; man [label="Login Manual (MANUAL)"];
   root->home; root->add; root->edit; root->set; root->man;
-  h1 [label="Tombol Sambungkan"]; h2 [label="Daftar akun: pilih, ubah, hapus"]; h3 [label="Panel status dan banner info"]; h4 [label="Dialog pembaruan aplikasi"];
+  h1 [label="Tombol Login WiFi"]; h2 [label="Daftar akun: pilih, ubah, hapus"]; h3 [label="Panel status dan banner info"]; h4 [label="Dialog pembaruan aplikasi"];
   home->h1; home->h2; home->h3; home->h4;
-  s1 [label="Keamanan: PIN dan kunci perangkat"]; s2 [label="Notifikasi portal otomatis"]; s3 [label="Laporan masalah (opt-in)"]; s4 [label="Cadangan: ekspor dan impor"]; s5 [label="Direktori portal kampus"];
-  set->s1; set->s2; set->s3; set->s4; set->s5;
+  s1 [label="Keamanan: PIN dan kunci perangkat"]; s2 [label="Notifikasi portal otomatis"]; s3 [label="Laporan masalah (opt-in)"]; s4 [label="Pembaruan aplikasi"]; s5 [label="Cadangan: ekspor dan impor"]; s6 [label="Pengaturan WiFi"];
+  set->s1; set->s2; set->s3; set->s4; set->s5; set->s6;
   m1 [label="Halaman portal di WebView"]; man->m1;
 }

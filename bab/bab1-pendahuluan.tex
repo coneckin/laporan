@@ -6,7 +6,7 @@ Layanan jaringan nirkabel (WiFi) di lingkungan perguruan tinggi umumnya dilindun
 
 \textbf{Coneckin} adalah aplikasi Android native berbasis Kotlin dan Jetpack Compose yang memungkinkan pengguna masuk ke portal WiFi kampus dengan satu ketukan, baik dari layar utama aplikasi maupun dari \textit{Quick Settings Tile}. Kredensial pengguna disimpan terenkripsi di perangkat memakai AES-256 GCM melalui Android Keystore dan tidak dikirim ke server pusat \cite{android_keystore}. Portal kampus yang dipakai dalam pengujian adalah \texttt{ypbpi.hotspot}.
 
-Aplikasi ini didukung dua komponen lain. Pertama, layanan API REST berbasis Node.js (Express 5) dan MongoDB yang menyediakan direktori portal kampus, konfigurasi versi, dan penerimaan laporan masalah anonim. Kedua, halaman panduan dan unduhan berbasis konvensi modular Croot.js di \url{https://coneckin.github.io/}. Ketiganya dikembangkan dengan model inkremental disertai CI/CD: fitur ditambahkan sedikit demi sedikit, dan setiap perubahan diuji otomatis sebelum dirilis.
+Aplikasi ini didukung dua komponen lain. Pertama, layanan API REST berbasis Node.js (Express 5) dan MongoDB yang menyediakan direktori portal kampus, konfigurasi versi, dan penerimaan laporan masalah anonim. Kedua, halaman panduan, unduhan, dan dashboard web admin berbasis konvensi modular Croot.js di \url{https://coneckin.github.io/} (panel admin pada \texttt{admin.html}). Ketiganya dikembangkan dengan model inkremental disertai CI/CD: fitur ditambahkan sedikit demi sedikit, dan setiap perubahan diuji otomatis sebelum dirilis.
 
 \section{Identifikasi Masalah}
 Pada versi awal, aplikasi masih memiliki beberapa kesenjangan yang diidentifikasi sebagai masalah yang diselesaikan dan didokumentasikan pada Proyek 2:
@@ -39,7 +39,7 @@ Ekosistem Coneckin dikelola pada organisasi GitHub \url{https://github.com/conec
 \textbf{Repositori} & \textbf{Teknologi Utama} & \textbf{Peran dalam Ekosistem} \\
 \midrule
 coneckin & Kotlin, Jetpack Compose, JUnit 4, JaCoCo; Node.js, Express 5, MongoDB & Aplikasi Android native, API server REST, pengujian otomatis, dan CI/CD rilis APK/AAB. \\
-coneckin.github.io & HTML5, CSS3, ES6 Module (konvensi Croot.js) & Landing page panduan instalasi, direktori portal dinamis, status API, dan tautan rilis APK terbaru. \\
+coneckin.github.io & HTML5, CSS3, ES6 Module (konvensi Croot.js) & Landing page panduan instalasi, direktori portal dinamis, status API, tautan rilis APK, serta dashboard web admin (\texttt{admin.html}). \\
 laporan & LaTeX, GitHub Actions & Laporan akhir Proyek 2 dengan kompilasi dan rilis PDF otomatis. \\
 jurnal & LaTeX, GitHub Actions & Artikel ilmiah Proyek 2 dengan rilis PDF otomatis. \\
 presentasi & Crootss.if.co.id & Dek slide presentasi untuk demo dan sidang Proyek 2. \\
@@ -50,7 +50,7 @@ presentasi & Crootss.if.co.id & Dek slide presentasi untuk demo dan sidang Proye
 Pembagian kedalaman dokumentasi adalah sebagai berikut.
 \begin{itemize}[leftmargin=*]
   \item \textbf{Dijelaskan baris demi baris:} kode inti CRUD dan keamanan, yaitu \texttt{Models.kt}, \texttt{Account\allowbreak{}Repository.kt}, \texttt{Crypto\allowbreak{}Manager.kt}, \texttt{AppPin.kt}, \texttt{Backup\allowbreak{}Crypto.kt}, \texttt{Portal\allowbreak{}Selection.kt}, \texttt{Login\allowbreak{}Mapping.kt}, serta \texttt{lib.js} dan \texttt{app.js} pada server.
-  \item \textbf{Dijelaskan ringkas:} modul pendukung (\texttt{PortalLogin}, \texttt{PortalMonitor}, \texttt{AppUpdater}, \texttt{Reporter}, \texttt{Remote}), antarmuka Jetpack Compose (\texttt{Main\allowbreak{}Activity.kt}), dan landing page.
+  \item \textbf{Dijelaskan ringkas:} modul pendukung (\texttt{PortalLogin}, \texttt{PortalMonitor}, \texttt{AppUpdater}, \texttt{Reporter}, \texttt{Remote}), antarmuka Jetpack Compose (\texttt{Main\allowbreak{}Activity.kt}), landing page, dan dashboard web admin (\texttt{admin.html}).
   \item \textbf{Pengujian:} seluruh 170 tes otomatis dan 10 skenario fungsional dan keamanan, dengan cakupan kode lengkap pada Lampiran~1.
 \end{itemize}
 

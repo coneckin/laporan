@@ -3,7 +3,7 @@ digraph G {
   node [fontname="DejaVu Serif Condensed", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.06"];
   edge [fontname="DejaVu Serif Condensed", fontsize=9.5, arrowsize=0.7];
   s [label="", shape=circle, width=0.22, style=filled, fillcolor=black];
-  a1 [label="Pengguna menekan tombol Sambungkan\natau Quick Settings Tile"];
+  a1 [label="Pengguna menekan tombol Login WiFi\natau Quick Settings Tile"];
   a2 [label="Cari jaringan WiFi (requestWifi)"];
   d1 [label="WiFi\ntersedia?", shape=diamond, style=filled, fillcolor="#fff6dd", color="#b07a2a", margin="0.02,0.02"];
   a3 [label="Probe koneksi generate_204"];

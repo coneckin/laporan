@@ -55,8 +55,8 @@ Pembandingan token dengan operator biasa dapat berhenti lebih cepat pada karakte
 \section{Server dan Basis Data}
 \textit{Express} adalah kerangka kerja web untuk Node.js. Setiap permintaan melewati rangkaian \textit{middleware}, yaitu fungsi perantara yang dapat memeriksa, mengubah, atau menolak permintaan sebelum mencapai penangan rute \cite{express_docs}. \textit{MongoDB} adalah basis data dokumen: data disimpan sebagai dokumen JSON dalam koleksi. Dua fitur indeks yang dipakai adalah indeks unik (menolak dokumen dengan nilai kunci yang sama) dan indeks TTL (menghapus dokumen otomatis setelah umur tertentu) \cite{mongodb_node}. Pada Coneckin, indeks unik mencegah host portal ganda dan indeks TTL menghapus laporan gangguan setelah 90 hari.
 
-\section{Halaman Panduan dengan Croot.js}
-Croot.js memperkenalkan pengembangan antarmuka web statis berbasis modul ECMAScript (ES6 Modules) tanpa \textit{bundler} berat \cite{crootjs_repo}. Struktur kode dipisah menjadi direktori konfigurasi (\texttt{js/config/}), pustaka utilitas (\texttt{js/lib/}), pengontrol halaman (\texttt{js/controller/}), dan satu titik masuk (\texttt{js/croot.js}). Struktur ini cocok untuk hosting statis seperti GitHub Pages dan dipakai pada halaman panduan Coneckin.
+\section{Halaman Panduan dan Dashboard Admin dengan Croot.js}
+Croot.js memperkenalkan pengembangan antarmuka web statis berbasis modul ECMAScript (ES6 Modules) tanpa \textit{bundler} berat \cite{crootjs_repo}. Struktur kode dipisah menjadi direktori konfigurasi (\texttt{js/config/}), pustaka utilitas (\texttt{js/lib/}), pengontrol halaman (\texttt{js/controller/}), dan satu titik masuk (\texttt{js/croot.js}). Struktur ini cocok untuk hosting statis seperti GitHub Pages dan dipakai pada halaman panduan sekaligus dashboard web admin (\texttt{admin.html}) Coneckin.
 
 \section{Rekayasa Perangkat Lunak}
 \subsection{Model Pengembangan Inkremental}
