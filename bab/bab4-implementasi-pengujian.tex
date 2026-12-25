@@ -331,11 +331,12 @@ Tabel~\ref{tab:uji-empiris} menunjukkan bahwa keempat operasi CRUD berjalan. Val
 \end{figure}
 
 \subsection{Verifikasi CI/CD dan Produksi}
-Verifikasi dilakukan pada pipeline GitHub Actions, server produksi, dan landing page.
+Verifikasi dilakukan pada pipeline GitHub Actions, server produksi, landing page, dan dashboard web admin.
 \begin{itemize}[leftmargin=*]
   \item \textbf{GitHub Actions.} Run \#27 alur \texttt{Build and Release} (\texttt{release.yml}, dipicu \textit{push} ke \texttt{main} berupa penggabungan \textit{pull request} \#4 dari cabang \texttt{fix/\allowbreak{}audit-hardening-v1.0.27}, commit \texttt{b1850a0}) berstatus \textit{Success} dengan durasi 3 menit 2 detik. Ringkasannya menunjukkan dua tugas Gradle berhasil: \texttt{testDebugUnitTest createDebugUnitTestCoverageReport verifyLogicCoverage} dan \texttt{assembleRelease bundleRelease} (Gambar~\ref{fig:gh-actions-green}). Langkah \textit{Unit test dan coverage} (44 detik) dan \textit{Build APK dan AAB} (1 menit 34 detik) selesai sebelum langkah \textit{Buat Release} (Gambar~\ref{fig:gh-actions-steps}).
   \item \textbf{Server produksi.} \texttt{GET /health} pada \texttt{panlink.alwaysdata.net} mengembalikan \texttt{\{"ok":true,"db":true,"time":...\}}, yang berarti server dan basis data aktif. \texttt{GET /portals} mengembalikan direktori portal berisi satu entri, ULBI dengan host \texttt{ypbpi.hotspot} (Gambar~\ref{fig:server-api}).
-  \item \textbf{Landing page.} \texttt{coneckin.github.io} yang tayang menampilkan lencana ``Versi terbaru: v1.0.27'' dan ``Server API \& Database Aktif'', tombol unduh APK, serta keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}). Lencana versi mengikuti rilis terbaru dan lencana server mengikuti respons \texttt{/health}, sehingga keduanya membuktikan landing page terhubung ke GitHub Releases dan server API. Halaman \texttt{admin.html} juga terpasang pada domain yang sama (\url{https://coneckin.github.io/admin.html}) dan didukung oleh middleware \texttt{adminCors} yang terverifikasi pada 42 tes server.
+  \item \textbf{Landing page.} \texttt{coneckin.github.io} yang tayang menampilkan lencana ``Versi terbaru: v1.0.27'' dan ``Server API \& Database Aktif'', tombol unduh APK, serta keterangan Android 10 (API 29) ke atas (Gambar~\ref{fig:landing-live}). Lencana versi mengikuti rilis terbaru dan lencana server mengikuti respons \texttt{/health}, sehingga keduanya membuktikan landing page terhubung ke GitHub Releases dan server API.
+  \item \textbf{Dashboard web admin.} Panel \url{https://coneckin.github.io/admin.html} diverifikasi langsung terhadap server produksi \texttt{panlink.alwaysdata.net} setelah middleware \texttt{adminCors} diterapkan (respons \textit{preflight} \texttt{OPTIONS} 204 mengizinkan origin \texttt{https://coneckin.github.io} dan header \texttt{Authorization}). Setelah autentikasi token Bearer berhasil, dasbor menampilkan ringkasan KPI secara langsung: 1/1 portal kampus terverifikasi (\texttt{ULBI} dengan host \texttt{ypbpi.hotspot}), rilis terbaru \texttt{v1.0.27} (\texttt{minSupportedCode: 0}), 4 laporan anonim (retensi 90 hari), serta status server dan MongoDB aktif (Gambar~\ref{fig:admin-portal}). Pada tab Laporan Gangguan, grafik distribusi dan tabel log menampilkan 3 entri \texttt{OTHER} (\texttt{uji.hotspot}) dan 1 entri \texttt{TIMEOUT} (\texttt{ypbpi.hotspot}) lengkap dengan filter dan tombol moderasi hapus (Gambar~\ref{fig:admin-reports}).
 \end{itemize}
 Satu temuan dari tangkapan layar awal: label ukuran APK pada landing page yang tayang tertulis ``\textasciitilde 2,32 MB'', sedangkan aset \texttt{coneckin.apk} pada rilis v1.0.27 berukuran 2,33 MB menurut GitHub (Gambar~\ref{fig:rilis-apk}). Berkas hasil unduhan berukuran 2.444.848 byte, atau sekitar 2,4 MB (1 MB = 1.000.000 byte). Windows menampilkannya sebagai 2,33 MB karena memakai 1 MB = 1.048.576 byte (Gambar~\ref{fig:ukuran-apk}). Hash SHA-256 berkas unduhan diawali \texttt{2A57D40C0173101DDEA92569A765A}, sama dengan awalan hash aset pada halaman rilis, sehingga berkas tersebut adalah aset rilis v1.0.27 (Gambar~\ref{fig:hash-apk}). Label ukuran lalu dikoreksi menjadi ``\textasciitilde 2,4 MB'' pada berkas \texttt{index.html} (commit \texttt{1960a09}), dan setelah dipublikasikan ke GitHub Pages label baru itu sudah tampil pada situs yang tayang (Gambar~\ref{fig:landing-live}).
 
@@ -386,4 +387,18 @@ Satu temuan dari tangkapan layar awal: label ukuran APK pada landing page yang t
   \includegraphics[width=0.85\textwidth]{images/landing-page-live.png}
   \caption{Landing Page \texttt{coneckin.github.io} yang Tayang}
   \label{fig:landing-live}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/admin-dashboard-portal.png}
+  \caption[Dashboard Web Admin: Ringkasan KPI dan Direktori Portal]{Dashboard Web Admin (\texttt{admin.html}): Ringkasan KPI Produksi dan Tab Direktori Portal}
+  \label{fig:admin-portal}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/admin-dashboard-reports.png}
+  \caption[Dashboard Web Admin: Distribusi dan Log Laporan Gangguan]{Dashboard Web Admin (\texttt{admin.html}): Distribusi Kode/Host dan Log Moderasi Laporan Gangguan}
+  \label{fig:admin-reports}
 \end{figure}
